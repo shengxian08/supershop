@@ -1,0 +1,137 @@
+/* The agent workspace shares the storefront's warm material palette. */
+.commerce-shell { --work-ink:#27272a; --work-green:#3f3f46; --work-line:#e4e4e7; }
+.commerce-header { background:#fffdfa; border-bottom-color:#e4e4e7; gap:clamp(20px,3vw,48px); }
+.commerce-header .brand { color:var(--work-ink); letter-spacing:-.035em; }
+.commerce-header .commerce-mark { color:var(--work-green); font-size:25px; }
+.commerce-header nav { min-width:0; gap:clamp(1px,1vw,16px); }
+.commerce-header nav button { color:#68776c; font-size:14px; white-space:nowrap; padding-inline:clamp(5px,.8vw,11px); }
+.commerce-header nav button[aria-current=page] { color:var(--work-green); border-bottom-color:var(--work-green); }
+.commerce-account { gap:10px; color:var(--work-ink); }
+.commerce-account-avatar { width:33px; height:33px; display:grid; place-items:center; flex:none; border-radius:50%; background:var(--work-ink); color:#fffdfa; font-size:14px; }
+.commerce-account-copy { display:flex; flex-direction:column; line-height:1.25; }
+.commerce-account-copy strong { font-size:13px; }
+.commerce-account-copy small { color:#718078; font-size:11px; margin-top:3px; }
+.commerce-account .subtle { font-size:12px; color:#6b756f; white-space:nowrap; }
+.portfolio-banner { min-height:34px; justify-content:flex-start; padding:6px clamp(20px,3vw,56px); background:#27272a; color:#ecf0e7; border:0; font-size:12px; }
+.portfolio-banner strong { color:#d4dfce; letter-spacing:.09em; white-space:nowrap; }
+.portfolio-banner span { color:#d2ddd1; }
+.portfolio-banner button { margin-left:auto; padding:0; border:0; border-radius:0; background:none; color:#f3f1dd; font-size:12px; text-decoration:underline; text-underline-offset:3px; white-space:nowrap; }
+.portfolio-banner button:hover:not(:disabled) { background:none; color:#fff; }
+
+.commerce-agent-active { background:#f5f3ed; }
+.commerce-agent-active .commerce-agent { background:#f5f3ed; }
+.commerce-agent-active .app-shell { background:#f5f3ed; min-height:0; }
+.commerce-agent-active .workspace { grid-template-columns:250px minmax(0,1fr); }
+.commerce-agent-active .workspace.with-inspector { grid-template-columns:250px minmax(0,1fr) 320px; }
+.commerce-agent-active .session-sidebar { padding:24px 15px 18px; gap:15px; background:#27272a; border-right:0; color:#eef0e8; }
+.commerce-agent-active .session-sidebar h2 { padding:0 8px; color:#d0d9cb; font-size:12px; font-weight:600; letter-spacing:.08em; }
+.commerce-agent-active .new-session { min-height:45px; justify-content:flex-start; padding:9px 15px; background:#27272a; border:0; border-radius:4px; color:#fff; font-weight:600; }
+.commerce-agent-active .new-session:hover:not(:disabled) { background:#3f3f46; }
+.commerce-agent-active .session-list { gap:3px; }
+.commerce-agent-active .session-row { min-height:72px; color:#e4e9de; border-radius:4px; }
+.commerce-agent-active .session-row:hover:not(:disabled) { background:#3f3f46; border-color:transparent; }
+.commerce-agent-active .session-row.selected { background:#3f3f46; }
+.commerce-agent-active .session-row.selected:before { top:9px; bottom:9px; background:#a1a1aa; }
+.commerce-agent-active .session-title { color:#eff1e7; }
+.commerce-agent-active .session-row time,.commerce-agent-active .session-state { color:#b8c5b7; }
+.commerce-agent-active .session-delete { color:#c0cbc0; }
+.commerce-agent-active .session-delete:hover:not(:disabled) { color:#fff; background:#6d5147; }
+.commerce-agent-active .session-sidebar .subtle,.commerce-agent-active .pane-footnote,.commerce-agent-active .session-sidebar .empty-note { color:#c4d0c1; }
+.commerce-agent-active .session-sidebar .subtle:hover:not(:disabled) { background:#3f3f46; color:#fff; }
+.commerce-agent-active .pane-footnote { text-align:left; border-top:1px solid #52525b; padding:14px 8px 0; }
+
+.commerce-agent-active .chat-pane { padding:22px clamp(22px,3vw,46px) 20px; color:var(--work-ink); }
+.commerce-agent-active .chat-heading,.commerce-agent-active .shortcuts,.commerce-agent-active .conversation,.commerce-agent-active .composer { max-width:1050px; }
+.commerce-agent-active .chat-heading { position:relative; isolation:isolate; min-height:142px; padding:28px 32px; align-items:flex-start; overflow:hidden; border:1px solid #e4e4e7; border-radius:5px; background:#f4f4f5; }
+.commerce-agent-active .chat-heading:after { content:""; position:absolute; inset:0 0 0 auto; z-index:-1; width:39%; background:url('/assets/shop-lifestyle.png') center/cover no-repeat; }
+.commerce-agent-active .chat-heading h1 { color:#20392e; font-family:"Noto Serif SC","Songti SC",SimSun,serif; font-size:clamp(30px,2.6vw,39px); font-weight:600; line-height:1.35; }
+.commerce-agent-active .chat-heading p { max-width:520px; color:#5e6d60; font-size:15px; margin-top:8px; }
+.commerce-agent-active .heading-actions { margin-left:auto; }
+.commerce-agent-active .inspector-toggle { background:#fffdf9e8; border:1px solid #d4d4d8; color:#345846; border-radius:4px; font-size:12px; }
+.commerce-agent-active .inspector-toggle:hover:not(:disabled) { background:#fffdfa; border-color:#a1a1aa; }
+
+.commerce-agent-active .shortcuts { display:block; flex:none; padding:22px 0 14px; }
+.commerce-agent-active .shortcuts-heading { display:flex; justify-content:space-between; align-items:baseline; gap:12px; padding-bottom:10px; }
+.commerce-agent-active .shortcuts-heading strong { font-size:16px; color:#253c31; }
+.commerce-agent-active .shortcuts-heading span { font-size:12px; color:#7c877e; }
+.commerce-agent-active .shortcuts-list { display:grid; grid-template-columns:1fr; background:#fffdfa; border:1px solid var(--work-line); border-radius:5px; }
+.commerce-agent-active .shortcuts-list button { width:100%; display:flex; justify-content:flex-start; gap:14px; min-height:57px; padding:10px 17px; border:0; border-radius:0; border-bottom:1px solid #e4e4e7; background:transparent; color:#273e33; text-align:left; }
+.commerce-agent-active .shortcuts-list button:last-child { border-bottom:0; }
+.commerce-agent-active .shortcuts-list button:hover:not(:disabled) { background:#f4f4f5; }
+.commerce-agent-active .task-icon { display:grid; place-items:center; flex:none; width:31px; height:31px; color:#436b51; }
+.commerce-agent-active .task-copy { display:flex; align-items:baseline; gap:20px; min-width:0; flex:1; }
+.commerce-agent-active .task-copy strong { flex:0 0 112px; font-size:14px; font-weight:650; }
+.commerce-agent-active .task-copy small { color:#778278; font-size:12px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.commerce-agent-active .task-arrow { align-self:center; color:#718877; font-size:19px; font-weight:400; }
+.commerce-agent-active .shortcuts-compact { padding:12px 0 8px; }
+.commerce-agent-active .shortcuts-compact .shortcuts-heading { display:none; }
+.commerce-agent-active .shortcuts-compact .shortcuts-list { display:flex; gap:7px; overflow-x:auto; border:0; background:transparent; }
+.commerce-agent-active .shortcuts-compact .shortcuts-list button { flex:none; width:auto; min-height:39px; padding:6px 10px; gap:5px; border:1px solid #e4e4e7; border-radius:4px; background:#fffdfa; }
+.commerce-agent-active .shortcuts-compact .task-icon { width:20px; height:20px; }
+.commerce-agent-active .shortcuts-compact .task-icon svg { width:16px; height:16px; }
+.commerce-agent-active .shortcuts-compact .task-copy strong { flex:auto; font-size:12px; }
+.commerce-agent-active .shortcuts-compact .task-copy small,.commerce-agent-active .shortcuts-compact .task-arrow { display:none; }
+
+.commerce-agent-active .conversation { padding:10px 4px 16px 0; }
+.commerce-agent-active .conversation-empty { padding:18px 4px 30px; text-align:left; border-top:1px solid #e4e4e7; }
+.commerce-agent-active .conversation-empty p { color:#365244; font-size:15px; font-weight:600; }
+.commerce-agent-active .conversation-empty span { color:#7c887c; font-size:13px; margin-top:3px; }
+.commerce-agent-active .message { gap:13px; margin-bottom:20px; }
+.commerce-agent-active .avatar { width:30px; height:30px; border-radius:50%; background:#27272a; color:#fffdfa; font-size:12px; font-weight:700; }
+.commerce-agent-active .user .avatar { background:#f4f4f5; color:#35503c; }
+.commerce-agent-active .message-text { border-radius:5px; }
+.commerce-agent-active .user .message-text { background:#f4f4f5; }
+.commerce-agent-active .assistant .message-text { color:#273e32; line-height:1.75; padding:2px 0 11px; }
+.commerce-agent-active .result-card { border-color:#e4e4e7; border-radius:5px; }
+.commerce-agent-active .composer { border-color:#d4d4d8; border-radius:5px; background:#fffdfa; box-shadow:0 4px 20px #18181b0d; }
+.commerce-agent-active .composer:focus-within { border-color:#a1a1aa; box-shadow:0 0 0 2px #18181b; }
+.commerce-agent-active .composer label { color:#607569; }
+.commerce-agent-active .composer textarea { height:48px; }
+.commerce-agent-active .composer-actions>span { color:#8b968a; }
+.commerce-agent-active .composer .primary { background:#27272a; border-color:#27272a; border-radius:4px; }
+.commerce-agent-active .composer .primary:hover:not(:disabled) { background:#3f3f46; border-color:#3f3f46; }
+.commerce-agent-active .inline-panel,.commerce-agent-active .panel-content { background:#fffdfa; }
+
+.commerce-agent-active .proposal-entry { flex:none; gap:14px; min-height:54px; padding:9px clamp(22px,3vw,46px); border-bottom:1px solid #e7e3d8; background:#f8f4e9; color:#586959; }
+.commerce-agent-active .proposal-entry button { min-height:34px; padding:6px 11px; border-color:#d4d4d8; border-radius:4px; background:#fffdfa; color:#2e5942; font-weight:650; }
+.commerce-agent-active .proposal-entry button[aria-expanded=true] { background:#f4f4f5; border-color:#a1a1aa; }
+.commerce-agent-active .proposal-entry span { font-size:12px; }
+
+@media(max-width:1150px) {
+  .commerce-header { gap:10px 20px; }
+  .commerce-header nav { width:100%; justify-content:space-between; }
+  .commerce-agent-active .workspace,.commerce-agent-active .workspace.with-inspector { grid-template-columns:220px minmax(0,1fr); }
+  .commerce-agent-active .chat-heading:after { width:32%; }
+}
+@media(max-width:767px) {
+  .commerce-account-avatar,.commerce-account-copy { display:none; }
+  .commerce-header nav { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); width:100%; height:auto; gap:2px; }
+  .commerce-header nav button { min-width:0; min-height:37px; padding:5px 2px; font-size:12px; line-height:1.25; white-space:normal; }
+  .portfolio-banner { padding:7px 14px; gap:4px 10px; }
+  .portfolio-banner button { margin-left:0; }
+  .commerce-agent-active .workspace,.commerce-agent-active .workspace.with-inspector { grid-template-columns:minmax(0,1fr); }
+  .commerce-agent-active .chat-pane { padding:12px 14px 13px; }
+  .commerce-agent-active .chat-heading { min-height:0; padding:16px 17px; }
+  .commerce-agent-active .chat-heading:after { display:none; }
+  .commerce-agent-active .chat-heading h1 { font-size:26px; }
+  .commerce-agent-active .chat-heading p { font-size:12px; margin-top:2px; }
+  .commerce-agent-active .heading-actions { margin:0; }
+  .commerce-agent-active .shortcuts { padding:12px 0 8px; }
+  .commerce-agent-active .shortcuts-heading { padding-bottom:7px; }
+  .commerce-agent-active .shortcuts-heading strong { font-size:13px; }
+  .commerce-agent-active .shortcuts-heading span { display:none; }
+  .commerce-agent-active .shortcuts-list { display:flex; gap:7px; overflow-x:auto; border:0; background:none; }
+  .commerce-agent-active .shortcuts-list button { flex:none; width:190px; min-height:86px; align-items:flex-start; padding:11px; gap:8px; border:1px solid #e4e4e7 !important; border-radius:4px; background:#fffdfa; }
+  .commerce-agent-active .task-icon { width:23px; height:23px; }
+  .commerce-agent-active .task-icon svg { width:18px; height:18px; }
+  .commerce-agent-active .task-copy { display:flex; flex-direction:column; align-items:flex-start; gap:3px; }
+  .commerce-agent-active .task-copy strong { flex:auto; font-size:13px; }
+  .commerce-agent-active .task-copy small { white-space:normal; font-size:11px; line-height:1.4; }
+  .commerce-agent-active .task-arrow { display:none; }
+  .commerce-agent-active .shortcuts-compact .shortcuts-list button { width:auto; min-height:36px; align-items:center; }
+  .commerce-agent-active .conversation-empty { padding:15px 0; }
+  .commerce-agent-active .conversation-empty span { font-size:12px; }
+  .commerce-agent-active .composer textarea { height:49px; }
+  .commerce-agent-active .proposal-entry { padding:8px 14px; gap:8px; }
+  .commerce-agent-active .proposal-entry span { flex:1; line-height:1.4; }
+}

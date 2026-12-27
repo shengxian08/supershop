@@ -1,0 +1,44 @@
+{
+  "date": "2026-11-07",
+  "nodes": 64,
+  "branches": 8,
+  "unique_source_files": 88,
+  "all_source_paths_exist": true,
+  "source_line_numbers_in_range": true,
+  "freemind_xml_nodes": 64,
+  "project_tests_executed": false,
+  "services_started": false,
+  "model_calls": false,
+  "dom_validation": {
+    "engine": "jsdom",
+    "checks": [
+      "Loads embedded data and draws overview",
+      "Topic focus and source-backed details",
+      "Learning mark and local persistence",
+      "Search concepts and reveal matching nodes",
+      "All nodes expand; collapse restores overview",
+      "Zoom controls and keyboard activation",
+      "Reset affects learning marks only",
+      "All source and companion links resolve to local files",
+      "No external scripts, styles, images or fetch-based runtime",
+      "Works as local file with blocked browser storage"
+    ],
+    "passed": 10,
+    "errors": []
+  },
+  "browser_validation": {
+    "checked_at": "2026-11-07T15:24:48.448Z",
+    "engine": "151.0.7922.34",
+    "passed": 6,
+    "checks": [
+      "Local file opens in Chromium and draws overview",
+      "Topic details, learning mark and persistence survive reload",
+      "Search reveals source-backed nodes",
+      "All 64 nodes expand and collapse with finite layout",
+      "390px mobile layout has no horizontal page overflow",
+      "No JavaScript errors or HTTP requests"
+    ],
+    "errors": [],
+    "network_requests": []
+  }
+}

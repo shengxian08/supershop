@@ -1,0 +1,109 @@
+.atlas-live-entry { display:flex;align-items:center;gap:7px;font-size:12px;font-weight:550;color:#718079;white-space:nowrap;border-bottom:2px solid transparent;padding:0 6px; }
+.atlas-live-entry.is-selected { color:#16755f;border-bottom-color:#19836c; }
+.atlas-live-provider { display:flex;align-items:center;gap:7px;font-size:11px;color:#697d72; }
+.atlas-live-provider i,.atlas-live-badge i,.atlas-live-statusbar>span:first-child i { width:5px;height:5px;border-radius:50%;background:#218768; }
+.atlas-live-badge { display:flex;align-items:center;gap:7px;color:#397f66;background:#e8f3ed;border:1px solid #cfe5d9;padding:7px 10px;border-radius:5px;font-size:11px;white-space:nowrap; }
+.atlas-live-app { min-height:900px; }
+.atlas-live-app .atlas-main { padding-top:20px; }
+.atlas-live-app .atlas-page-heading { margin-bottom:17px; }
+.atlas-live-app .atlas-page-heading h1 { font-size:28px; }
+.atlas-live-composer,.atlas-live-login { border:1px solid #dce5e1;background:#fff;border-radius:7px;padding:13px 15px; }
+.atlas-live-composer>label { display:flex;align-items:center;gap:7px;color:#40574c;font-size:11px;font-weight:550;margin-bottom:9px; }
+.atlas-live-composer>label span { margin-left:auto;font-size:10px;color:#8a9b91;font-weight:400; }
+.atlas-live-composer>label .atlas-icon { width:14px;height:14px;color:#6b8d7e; }
+.atlas-live-input-row { display:flex;align-items:stretch;gap:12px; }
+.atlas-live-input-row textarea { resize:vertical;min-height:45px;max-height:120px;height:45px;flex:1;min-width:0;border:1px solid #e1e8e4;border-radius:5px;background:#fafcfb;padding:11px 12px;font-size:12px;line-height:1.7;color:#3b4b43; }
+.atlas-live-input-row>.atlas-play-button { min-width:130px; }
+.atlas-live-composer-foot { display:flex;align-items:center;gap:10px;margin-top:9px; }
+.atlas-live-composer-foot button { font-size:10px;color:#698375;background:none;border:0;padding:1px 3px; }
+.atlas-live-composer-foot button:hover { text-decoration:underline; }
+.atlas-live-composer-foot span { font-size:9px;color:#a0aaa5;margin-left:auto; }
+.atlas-live-login { display:flex;align-items:center;gap:13px;min-height:108px; }
+.atlas-live-login>.atlas-icon { color:#19836c; }
+.atlas-live-login strong { font-size:13px;font-weight:550; }
+.atlas-live-login p { font-size:11px;color:#819087;line-height:1.7;margin:7px 0 0; }
+.atlas-live-login>.atlas-play-button { margin-left:auto; }
+.atlas-live-statusbar { display:flex;align-items:center;gap:15px;min-height:44px;padding:8px 2px;font-size:10px;color:#8a9790; }
+.atlas-live-statusbar>span:first-child { display:flex;align-items:center;gap:6px;color:#557d67;font-weight:550;white-space:nowrap; }
+.atlas-live-statusbar>code { font-size:9px;color:#9caaa2; }
+.atlas-live-statusbar>div { margin-left:auto;display:flex;gap:10px;align-items:center; }
+.atlas-live-statusbar button { border:0;background:none;padding:4px;display:flex;align-items:center;gap:4px;font-size:10px;color:#748a7c;white-space:nowrap; }
+.atlas-live-statusbar button:hover:enabled { color:#19836c; }
+.atlas-live-statusbar button .atlas-icon { width:12px;height:12px; }
+.atlas-live-sent { margin:0 0 10px;font-size:10px;line-height:1.6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#788b7f; }
+.atlas-live-sent>span { margin-right:9px;color:#a1ada6; }
+.atlas-live-error { display:flex;align-items:center;gap:8px;border:1px solid #ead8b6;background:#fbf6ec;color:#90763f;border-radius:5px;padding:9px 12px;font-size:11px;line-height:1.6;margin-top:10px; }
+.atlas-live-error>.atlas-icon { width:15px;height:15px; }
+.atlas-live-error button { margin-left:auto;background:none;border:0;color:#947135;font-size:11px;white-space:nowrap;text-decoration:underline; }
+.atlas-live-warning { font-size:10px;color:#997c43;margin:0 0 9px; }
+.atlas-live-app .atlas-timeline-panel .atlas-panel-heading { justify-content:space-between;gap:5px; }
+.atlas-live-app .atlas-timeline-panel .atlas-panel-heading>button { border:0;border-radius:4px;background:#f0f4f1;font-size:9px;padding:4px 6px;color:#7c9183; }
+.atlas-live-app .atlas-timeline-panel .atlas-panel-heading>button.is-following { color:#26805d;background:#e7f3eb; }
+.atlas-live-timeline .atlas-step-copy strong { font-size:11px; }
+.atlas-live-timeline .atlas-step-copy small { font-size:9px; }
+.atlas-live-timeline .atlas-step-copy em { display:flex;gap:10px;justify-content:space-between;font-style:normal;font:8px/1.3 "Cascadia Code",Consolas,monospace;color:#a8b3ac; }
+.atlas-live-timeline .atlas-step-copy em b { color:#82998b;font-weight:400; }
+.atlas-live-timeline .atlas-step-copy { flex:1; }
+.atlas-live-timeline button { min-height:68px; }
+.atlas-live-timeline button:before { bottom:-32px; }
+.atlas-live-timeline .has-error .atlas-step-dot { background:#b77554;border-color:#b77554; }
+.atlas-live-empty { display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:260px;gap:14px;padding:20px;color:#a3b4a8; }
+.atlas-live-empty>.atlas-icon { width:30px;height:30px;color:#aec3b5; }
+.atlas-live-empty strong { font-size:11px;font-weight:500; }
+.atlas-live-empty p { font-size:10px;line-height:1.9;text-align:center;margin:0;color:#a4afa8; }
+.atlas-live-source-empty { background:#fff;border:1px solid #e0e5eb;border-radius:7px;padding:35px;align-items:center;justify-content:center;text-align:center; }
+.atlas-live-source-empty>.atlas-icon { width:32px;height:32px;color:#96b29f; }
+.atlas-live-source-empty h2 { font-size:13px;font-weight:550;color:#7c9183;margin:17px 0 10px; }
+.atlas-live-source-empty p { font-size:11px;line-height:1.9;color:#9aa79f;margin:0; }
+.atlas-live-source-empty code { font-size:10px;overflow-wrap:anywhere;margin-top:15px; }
+.atlas-live-app .atlas-data dd { white-space:pre-wrap;max-height:70px;overflow:auto; }
+.atlas-live-app .atlas-explanation { min-height:180px; }
+.atlas-live-footer { display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 24px;min-height:39px;border-top:1px solid #e0e5eb;background:#fcfdfc;font-size:9px;color:#99a79e; }
+.atlas-live-footer>span:first-child { display:flex;align-items:center;gap:6px; }
+.atlas-live-footer .atlas-icon { width:12px;height:12px; }
+.atlas-live-answer { width:min(700px,calc(100vw - 28px));border:1px solid #d9e5dc;border-radius:9px;padding:24px;color:#344c3e;max-height:80dvh; }
+.atlas-live-answer::backdrop { background:#162b2148; }
+.atlas-live-answer>div { display:flex;align-items:center;justify-content:space-between;margin-bottom:16px; }
+.atlas-live-answer h2 { margin:0;font-size:17px; }
+.atlas-live-answer button { border:0;background:none;color:#87978d;padding:4px; }
+.atlas-live-answer>p { white-space:pre-wrap;font-size:13px;line-height:1.9; }
+.atlas-live-answer>small { display:block;color:#a3aea7;font-size:9px;margin-top:20px;overflow-wrap:anywhere; }
+.atlas-loading { padding:40px;color:#708578; }
+@media(max-width:1150px) and (min-width:851px){
+  .atlas-live-provider{font-size:9px;}.atlas-live-timeline .atlas-step-copy strong{font-size:10px;}.atlas-live-statusbar{gap:9px;}.atlas-live-statusbar>code{display:none;}
+}
+@media(min-width:851px){.atlas-live-app .atlas-source{height:54%;}}
+@media(max-width:850px){
+  .atlas-live-app { min-height:100dvh; }
+  .atlas-live-app .atlas-main { padding-top:21px; }
+  .atlas-live-app .atlas-page-heading h1 { font-size:22px; }
+  .atlas-live-app .atlas-page-heading p { font-size:10px;line-height:1.8; }
+  .atlas-live-badge { display:none; }
+  .atlas-live-entry { font-size:10px;padding:0 2px;gap:5px; }
+  .atlas-live-composer { padding:12px; }
+  .atlas-live-composer>label { font-size:10px; }
+  .atlas-live-composer>label span { font-size:8px; }
+  .atlas-live-input-row { gap:8px;flex-direction:column; }
+  .atlas-live-input-row textarea { min-height:65px;height:65px;font-size:12px;flex:auto; }
+  .atlas-live-input-row>.atlas-play-button { width:100%;height:36px;font-size:12px; }
+  .atlas-live-composer-foot span { display:none; }
+  .atlas-live-composer-foot { margin-top:8px; }
+  .atlas-live-login { flex-wrap:wrap;padding:15px;gap:9px; }
+  .atlas-live-login>div { flex:1; }
+  .atlas-live-login p { font-size:10px; }
+  .atlas-live-login>.atlas-play-button { width:100%;height:auto;min-height:38px;font-size:11px; }
+  .atlas-live-statusbar { flex-wrap:wrap;gap:7px 12px;padding:11px 1px;font-size:9px; }
+  .atlas-live-statusbar>div { width:100%;margin:0;justify-content:space-between;gap:5px; }
+  .atlas-live-statusbar button { font-size:9px;padding:6px 0; }
+  .atlas-live-statusbar>code { font-size:8px;margin-left:auto; }
+  .atlas-live-sent { font-size:9px;margin-bottom:12px; }
+  .atlas-live-source-empty { min-height:400px; }
+  .atlas-live-app .atlas-workspace>.atlas-inspector { display:none; }
+  .atlas-live-app .atlas-workspace[data-mobile-panel=source]>.atlas-inspector { display:flex; }
+  .atlas-live-footer { padding:11px 14px;line-height:1.8;font-size:8px;align-items:flex-start; }
+  .atlas-live-footer>span:last-child { display:none; }
+  .atlas-live-timeline .atlas-step-copy strong { font-size:12px; }
+  .atlas-live-timeline .atlas-step-copy small { font-size:10px; }
+  .atlas-live-timeline .atlas-step-copy em { font-size:9px; }
+  .atlas-live-app .atlas-explanation { min-height:290px; }
+}

@@ -1,0 +1,2190 @@
+{
+  "provenance": "Actual executed T1..T7 persisted result Presentations; original T7 PUBLIC contents verbatim from diagnosis and cross-hashed original PUBLIC source. Derived variants in tests are explicitly labeled and are not natural model continuations.",
+  "cases": [
+    {
+      "turn": 1,
+      "input_path": "D:\\Docker\\shopping-dialogue-20261015\\acceptance-v57-v8-remaining\\holdout-v5-02-01.json",
+      "input_sha256": "0acfb081acc5e13d37ed3d4916b0e27c295b1a0d0b437916f0e2f5c07d6f2772",
+      "message": "想挑日用品，先给我三款不同的实用选择，目前不设价格上限。",
+      "run_id": "faa97cc1-077a-454d-ad77-f039d92836d1",
+      "presentation": {
+        "version": 1,
+        "blocks": [
+          {
+            "kind": "product_search",
+            "data": {
+              "items": [
+                {
+                  "product_id": "4f0e60aa-2bcf-52c7-906f-fa136789e096",
+                  "sku": "PF-DAILY-CUP-01",
+                  "name": "随行保温杯",
+                  "price_minor": 9900,
+                  "currency": "CNY",
+                  "specifications": {
+                    "product_type": null,
+                    "wearing_style": null,
+                    "weight_g": null,
+                    "battery_hours": null,
+                    "noise_cancelling": null,
+                    "use_cases": [],
+                    "source": null
+                  },
+                  "available": 22,
+                  "observed_at": "2026-10-18T15:33:49.192953Z",
+                  "images": [
+                    {
+                      "asset_id": "d917262c-253d-4dc3-91e9-1d73e3a90696",
+                      "alt": "带盖米白色随行保温杯"
+                    }
+                  ]
+                },
+                {
+                  "product_id": "873f8a2c-5bc8-59c6-9a44-54256a47b5c7",
+                  "sku": "PF-DAILY-TOTE-01",
+                  "name": "帆布收纳包",
+                  "price_minor": 11900,
+                  "currency": "CNY",
+                  "specifications": {
+                    "product_type": null,
+                    "wearing_style": null,
+                    "weight_g": null,
+                    "battery_hours": null,
+                    "noise_cancelling": null,
+                    "use_cases": [],
+                    "source": null
+                  },
+                  "available": 24,
+                  "observed_at": "2026-10-18T15:33:49.192953Z",
+                  "images": [
+                    {
+                      "asset_id": "98ebcb48-a06b-4a3b-89f4-bf226cc7f5ed",
+                      "alt": "木凳上的原色帆布收纳包"
+                    }
+                  ]
+                },
+                {
+                  "product_id": "41644b90-9415-5fd6-a3e2-1bb19435dc25",
+                  "sku": "PF-DAILY-UMBRELLA-01",
+                  "name": "折叠雨伞",
+                  "price_minor": 7900,
+                  "currency": "CNY",
+                  "specifications": {
+                    "product_type": null,
+                    "wearing_style": null,
+                    "weight_g": null,
+                    "battery_hours": null,
+                    "noise_cancelling": null,
+                    "use_cases": [],
+                    "source": null
+                  },
+                  "available": 24,
+                  "observed_at": "2026-10-18T15:33:49.192953Z",
+                  "images": [
+                    {
+                      "asset_id": "95d258b4-2e5c-4ff7-a82c-e7952d317d18",
+                      "alt": "收拢的鼠尾草绿折叠雨伞"
+                    }
+                  ]
+                }
+              ],
+              "has_more": false,
+              "next_offset": null,
+              "display_mode": "recommendation"
+            }
+          },
+          {
+            "kind": "agent_task",
+            "data": {
+              "task_mode": "shopping",
+              "outcome": "verified",
+              "facts": [
+                {
+                  "tool_call_id": "call_00_XCADOWGlIutmxdWDV5rX6139",
+                  "tool_name": "search_products_filtered",
+                  "path": "items.0.description",
+                  "value": "适合日常携带的保温杯。",
+                  "observed_at": null,
+                  "label": "商品说明",
+                  "display_value": "适合日常携带的保温杯。",
+                  "subject": "随行保温杯",
+                  "product_id": "4f0e60aa-2bcf-52c7-906f-fa136789e096"
+                },
+                {
+                  "tool_call_id": "call_00_XCADOWGlIutmxdWDV5rX6139",
+                  "tool_name": "search_products_filtered",
+                  "path": "items.2.description",
+                  "value": "装下随身小物的帆布包。",
+                  "observed_at": null,
+                  "label": "商品说明",
+                  "display_value": "装下随身小物的帆布包。",
+                  "subject": "帆布收纳包",
+                  "product_id": "873f8a2c-5bc8-59c6-9a44-54256a47b5c7"
+                },
+                {
+                  "tool_call_id": "call_00_XCADOWGlIutmxdWDV5rX6139",
+                  "tool_name": "search_products_filtered",
+                  "path": "items.3.description",
+                  "value": "方便收纳的轻巧雨伞。",
+                  "observed_at": null,
+                  "label": "商品说明",
+                  "display_value": "方便收纳的轻巧雨伞。",
+                  "subject": "折叠雨伞",
+                  "product_id": "41644b90-9415-5fd6-a3e2-1bb19435dc25"
+                },
+                {
+                  "tool_call_id": "call_00_XCADOWGlIutmxdWDV5rX6139",
+                  "tool_name": "search_products_filtered",
+                  "path": "items.0.price_minor",
+                  "value": 9900,
+                  "observed_at": null,
+                  "label": "当前售价",
+                  "display_value": "99.00 元",
+                  "subject": "随行保温杯",
+                  "product_id": "4f0e60aa-2bcf-52c7-906f-fa136789e096"
+                },
+                {
+                  "tool_call_id": "call_00_XCADOWGlIutmxdWDV5rX6139",
+                  "tool_name": "search_products_filtered",
+                  "path": "items.0.available",
+                  "value": 22,
+                  "observed_at": null,
+                  "label": "可用库存",
+                  "display_value": "22",
+                  "subject": "随行保温杯",
+                  "product_id": "4f0e60aa-2bcf-52c7-906f-fa136789e096"
+                },
+                {
+                  "tool_call_id": "call_00_XCADOWGlIutmxdWDV5rX6139",
+                  "tool_name": "search_products_filtered",
+                  "path": "items.2.price_minor",
+                  "value": 11900,
+                  "observed_at": null,
+                  "label": "当前售价",
+                  "display_value": "119.00 元",
+                  "subject": "帆布收纳包",
+                  "product_id": "873f8a2c-5bc8-59c6-9a44-54256a47b5c7"
+                },
+                {
+                  "tool_call_id": "call_00_XCADOWGlIutmxdWDV5rX6139",
+                  "tool_name": "search_products_filtered",
+                  "path": "items.2.available",
+                  "value": 24,
+                  "observed_at": null,
+                  "label": "可用库存",
+                  "display_value": "24",
+                  "subject": "帆布收纳包",
+                  "product_id": "873f8a2c-5bc8-59c6-9a44-54256a47b5c7"
+                },
+                {
+                  "tool_call_id": "call_00_XCADOWGlIutmxdWDV5rX6139",
+                  "tool_name": "search_products_filtered",
+                  "path": "items.3.price_minor",
+                  "value": 7900,
+                  "observed_at": null,
+                  "label": "当前售价",
+                  "display_value": "79.00 元",
+                  "subject": "折叠雨伞",
+                  "product_id": "41644b90-9415-5fd6-a3e2-1bb19435dc25"
+                },
+                {
+                  "tool_call_id": "call_00_XCADOWGlIutmxdWDV5rX6139",
+                  "tool_name": "search_products_filtered",
+                  "path": "items.3.available",
+                  "value": 24,
+                  "observed_at": null,
+                  "label": "可用库存",
+                  "display_value": "24",
+                  "subject": "折叠雨伞",
+                  "product_id": "41644b90-9415-5fd6-a3e2-1bb19435dc25"
+                },
+                {
+                  "tool_call_id": "call_00_XCADOWGlIutmxdWDV5rX6139",
+                  "tool_name": "search_products_filtered",
+                  "path": "items.3.name",
+                  "value": "折叠雨伞",
+                  "observed_at": null,
+                  "label": "商品名称",
+                  "display_value": "折叠雨伞",
+                  "subject": "折叠雨伞",
+                  "product_id": "41644b90-9415-5fd6-a3e2-1bb19435dc25"
+                },
+                {
+                  "tool_call_id": "call_00_XCADOWGlIutmxdWDV5rX6139",
+                  "tool_name": "search_products_filtered",
+                  "path": "items.3.currency",
+                  "value": "CNY",
+                  "observed_at": null,
+                  "label": "币种",
+                  "display_value": "CNY",
+                  "subject": "折叠雨伞",
+                  "product_id": "41644b90-9415-5fd6-a3e2-1bb19435dc25"
+                },
+                {
+                  "tool_call_id": "call_00_XCADOWGlIutmxdWDV5rX6139",
+                  "tool_name": "search_products_filtered",
+                  "path": "items.2.name",
+                  "value": "帆布收纳包",
+                  "observed_at": null,
+                  "label": "商品名称",
+                  "display_value": "帆布收纳包",
+                  "subject": "帆布收纳包",
+                  "product_id": "873f8a2c-5bc8-59c6-9a44-54256a47b5c7"
+                },
+                {
+                  "tool_call_id": "call_00_XCADOWGlIutmxdWDV5rX6139",
+                  "tool_name": "search_products_filtered",
+                  "path": "items.2.currency",
+                  "value": "CNY",
+                  "observed_at": null,
+                  "label": "币种",
+                  "display_value": "CNY",
+                  "subject": "帆布收纳包",
+                  "product_id": "873f8a2c-5bc8-59c6-9a44-54256a47b5c7"
+                },
+                {
+                  "tool_call_id": "call_00_XCADOWGlIutmxdWDV5rX6139",
+                  "tool_name": "search_products_filtered",
+                  "path": "items.0.name",
+                  "value": "随行保温杯",
+                  "observed_at": null,
+                  "label": "商品名称",
+                  "display_value": "随行保温杯",
+                  "subject": "随行保温杯",
+                  "product_id": "4f0e60aa-2bcf-52c7-906f-fa136789e096"
+                },
+                {
+                  "tool_call_id": "call_00_XCADOWGlIutmxdWDV5rX6139",
+                  "tool_name": "search_products_filtered",
+                  "path": "items.0.currency",
+                  "value": "CNY",
+                  "observed_at": null,
+                  "label": "币种",
+                  "display_value": "CNY",
+                  "subject": "随行保温杯",
+                  "product_id": "4f0e60aa-2bcf-52c7-906f-fa136789e096"
+                }
+              ],
+              "constraints": {
+                "category": "daily"
+              },
+              "constraint_origin": "model_interpretation",
+              "free_text_support": "unverified",
+              "draft": null,
+              "issues": [
+                "未采用模型开场中的无依据声明；已保留核对通过的商品、顺序和逐件理由。"
+              ],
+              "subtasks": [],
+              "summary": "已按当前条件核对以下3款商品，逐件推荐依据如下。",
+              "clarification_fields": [],
+              "intent": "recommend",
+              "recommended_product_id": "4f0e60aa-2bcf-52c7-906f-fa136789e096",
+              "recommendations": [
+                {
+                  "product_id": "4f0e60aa-2bcf-52c7-906f-fa136789e096",
+                  "reason": "若你需要随身补水，可看这款；公开介绍是适合日常携带的保温杯，容量、保温时长等具体参数尚未提供。",
+                  "fact_refs": [
+                    {
+                      "tool_call_id": "call_00_XCADOWGlIutmxdWDV5rX6139",
+                      "path": "items.0.description"
+                    }
+                  ]
+                },
+                {
+                  "product_id": "873f8a2c-5bc8-59c6-9a44-54256a47b5c7",
+                  "reason": "若你想整理随身小物，可考虑这款；公开介绍为装下随身小物的帆布包，尺寸与内部分隔尚未提供。",
+                  "fact_refs": [
+                    {
+                      "tool_call_id": "call_00_XCADOWGlIutmxdWDV5rX6139",
+                      "path": "items.2.description"
+                    }
+                  ]
+                },
+                {
+                  "product_id": "41644b90-9415-5fd6-a3e2-1bb19435dc25",
+                  "reason": "若有随身备伞的需要，可看这款；公开介绍为方便收纳的轻巧雨伞，防风等级和伞面尺寸尚未提供。",
+                  "fact_refs": [
+                    {
+                      "tool_call_id": "call_00_XCADOWGlIutmxdWDV5rX6139",
+                      "path": "items.3.description"
+                    }
+                  ]
+                }
+              ],
+              "comparison_details": null,
+              "recommendation_source_run_id": "faa97cc1-077a-454d-ad77-f039d92836d1",
+              "recommendation_count_mode": "specified",
+              "requested_recommendation_count": 3,
+              "selected_product_id": null,
+              "selected_order_no": null,
+              "recommendation_reasons": [
+                "若你需要随身补水，可看这款；公开介绍是适合日常携带的保温杯，容量、保温时长等具体参数尚未提供。",
+                "若你想整理随身小物，可考虑这款；公开介绍为装下随身小物的帆布包，尺寸与内部分隔尚未提供。",
+                "若有随身备伞的需要，可看这款；公开介绍为方便收纳的轻巧雨伞，防风等级和伞面尺寸尚未提供。"
+              ],
+              "assumptions": {},
+              "preference_fields": [],
+              "next_question": "use_case",
+              "answer_origin": "fallback"
+            }
+          }
+        ],
+        "truncated": false
+      },
+      "answer": "已按当前条件核对以下3款商品，逐件推荐依据如下。\n\n1. **随行保温杯，99.00 元**：若你需要随身补水，可看这款；公开介绍是适合日常携带的保温杯，容量、保温时长等具体参数尚未提供。\n\n2. **帆布收纳包，119.00 元**：若你想整理随身小物，可考虑这款；公开介绍为装下随身小物的帆布包，尺寸与内部分隔尚未提供。\n\n3. **折叠雨伞，79.00 元**：若有随身备伞的需要，可看这款；公开介绍为方便收纳的轻巧雨伞，防风等级和伞面尺寸尚未提供。\n\n你主要希望用在哪种场景？"
+    },
+    {
+      "turn": 2,
+      "input_path": "D:\\Docker\\shopping-dialogue-20261015\\acceptance-v57-v8-remaining\\holdout-v5-02-02.json",
+      "input_sha256": "d929ad61e439048ed7653a77b86e07cd8926aabf54a56b23f2b490a39ce55ba8",
+      "message": "加一条限制：每件最多130元，还是三款日用品。",
+      "run_id": "728784b9-1518-4b88-af90-5a43d32102f8",
+      "presentation": {
+        "version": 1,
+        "blocks": [
+          {
+            "kind": "product_search",
+            "data": {
+              "items": [
+                {
+                  "product_id": "4f0e60aa-2bcf-52c7-906f-fa136789e096",
+                  "sku": "PF-DAILY-CUP-01",
+                  "name": "随行保温杯",
+                  "price_minor": 9900,
+                  "currency": "CNY",
+                  "specifications": {
+                    "product_type": null,
+                    "wearing_style": null,
+                    "weight_g": null,
+                    "battery_hours": null,
+                    "noise_cancelling": null,
+                    "use_cases": [],
+                    "source": null
+                  },
+                  "available": 22,
+                  "observed_at": "2026-10-18T15:33:58.972006Z",
+                  "images": [
+                    {
+                      "asset_id": "d917262c-253d-4dc3-91e9-1d73e3a90696",
+                      "alt": "带盖米白色随行保温杯"
+                    }
+                  ]
+                },
+                {
+                  "product_id": "873f8a2c-5bc8-59c6-9a44-54256a47b5c7",
+                  "sku": "PF-DAILY-TOTE-01",
+                  "name": "帆布收纳包",
+                  "price_minor": 11900,
+                  "currency": "CNY",
+                  "specifications": {
+                    "product_type": null,
+                    "wearing_style": null,
+                    "weight_g": null,
+                    "battery_hours": null,
+                    "noise_cancelling": null,
+                    "use_cases": [],
+                    "source": null
+                  },
+                  "available": 24,
+                  "observed_at": "2026-10-18T15:33:58.972006Z",
+                  "images": [
+                    {
+                      "asset_id": "98ebcb48-a06b-4a3b-89f4-bf226cc7f5ed",
+                      "alt": "木凳上的原色帆布收纳包"
+                    }
+                  ]
+                },
+                {
+                  "product_id": "41644b90-9415-5fd6-a3e2-1bb19435dc25",
+                  "sku": "PF-DAILY-UMBRELLA-01",
+                  "name": "折叠雨伞",
+                  "price_minor": 7900,
+                  "currency": "CNY",
+                  "specifications": {
+                    "product_type": null,
+                    "wearing_style": null,
+                    "weight_g": null,
+                    "battery_hours": null,
+                    "noise_cancelling": null,
+                    "use_cases": [],
+                    "source": null
+                  },
+                  "available": 24,
+                  "observed_at": "2026-10-18T15:33:58.972006Z",
+                  "images": [
+                    {
+                      "asset_id": "95d258b4-2e5c-4ff7-a82c-e7952d317d18",
+                      "alt": "收拢的鼠尾草绿折叠雨伞"
+                    }
+                  ]
+                }
+              ],
+              "has_more": false,
+              "next_offset": null,
+              "display_mode": "recommendation"
+            }
+          },
+          {
+            "kind": "agent_task",
+            "data": {
+              "task_mode": "shopping",
+              "outcome": "verified",
+              "facts": [
+                {
+                  "tool_call_id": "call_00_PbYfx5AmrkyN0MBLiXsb9019",
+                  "tool_name": "search_products_filtered",
+                  "path": "items.0.description",
+                  "value": "适合日常携带的保温杯。",
+                  "observed_at": null,
+                  "label": "商品说明",
+                  "display_value": "适合日常携带的保温杯。",
+                  "subject": "随行保温杯",
+                  "product_id": "4f0e60aa-2bcf-52c7-906f-fa136789e096"
+                },
+                {
+                  "tool_call_id": "call_00_PbYfx5AmrkyN0MBLiXsb9019",
+                  "tool_name": "search_products_filtered",
+                  "path": "items.0.price_minor",
+                  "value": 9900,
+                  "observed_at": null,
+                  "label": "当前售价",
+                  "display_value": "99.00 元",
+                  "subject": "随行保温杯",
+                  "product_id": "4f0e60aa-2bcf-52c7-906f-fa136789e096"
+                },
+                {
+                  "tool_call_id": "call_00_PbYfx5AmrkyN0MBLiXsb9019",
+                  "tool_name": "search_products_filtered",
+                  "path": "items.1.description",
+                  "value": "装下随身小物的帆布包。",
+                  "observed_at": null,
+                  "label": "商品说明",
+                  "display_value": "装下随身小物的帆布包。",
+                  "subject": "帆布收纳包",
+                  "product_id": "873f8a2c-5bc8-59c6-9a44-54256a47b5c7"
+                },
+                {
+                  "tool_call_id": "call_00_PbYfx5AmrkyN0MBLiXsb9019",
+                  "tool_name": "search_products_filtered",
+                  "path": "items.1.price_minor",
+                  "value": 11900,
+                  "observed_at": null,
+                  "label": "当前售价",
+                  "display_value": "119.00 元",
+                  "subject": "帆布收纳包",
+                  "product_id": "873f8a2c-5bc8-59c6-9a44-54256a47b5c7"
+                },
+                {
+                  "tool_call_id": "call_00_PbYfx5AmrkyN0MBLiXsb9019",
+                  "tool_name": "search_products_filtered",
+                  "path": "items.2.description",
+                  "value": "方便收纳的轻巧雨伞。",
+                  "observed_at": null,
+                  "label": "商品说明",
+                  "display_value": "方便收纳的轻巧雨伞。",
+                  "subject": "折叠雨伞",
+                  "product_id": "41644b90-9415-5fd6-a3e2-1bb19435dc25"
+                },
+                {
+                  "tool_call_id": "call_00_PbYfx5AmrkyN0MBLiXsb9019",
+                  "tool_name": "search_products_filtered",
+                  "path": "items.2.price_minor",
+                  "value": 7900,
+                  "observed_at": null,
+                  "label": "当前售价",
+                  "display_value": "79.00 元",
+                  "subject": "折叠雨伞",
+                  "product_id": "41644b90-9415-5fd6-a3e2-1bb19435dc25"
+                },
+                {
+                  "tool_call_id": "call_00_PbYfx5AmrkyN0MBLiXsb9019",
+                  "tool_name": "search_products_filtered",
+                  "path": "items.0.available",
+                  "value": 22,
+                  "observed_at": null,
+                  "label": "可用库存",
+                  "display_value": "22",
+                  "subject": "随行保温杯",
+                  "product_id": "4f0e60aa-2bcf-52c7-906f-fa136789e096"
+                },
+                {
+                  "tool_call_id": "call_00_PbYfx5AmrkyN0MBLiXsb9019",
+                  "tool_name": "search_products_filtered",
+                  "path": "items.1.available",
+                  "value": 24,
+                  "observed_at": null,
+                  "label": "可用库存",
+                  "display_value": "24",
+                  "subject": "帆布收纳包",
+                  "product_id": "873f8a2c-5bc8-59c6-9a44-54256a47b5c7"
+                },
+                {
+                  "tool_call_id": "call_00_PbYfx5AmrkyN0MBLiXsb9019",
+                  "tool_name": "search_products_filtered",
+                  "path": "items.2.available",
+                  "value": 24,
+                  "observed_at": null,
+                  "label": "可用库存",
+                  "display_value": "24",
+                  "subject": "折叠雨伞",
+                  "product_id": "41644b90-9415-5fd6-a3e2-1bb19435dc25"
+                },
+                {
+                  "tool_call_id": "call_00_PbYfx5AmrkyN0MBLiXsb9019",
+                  "tool_name": "search_products_filtered",
+                  "path": "items.2.name",
+                  "value": "折叠雨伞",
+                  "observed_at": null,
+                  "label": "商品名称",
+                  "display_value": "折叠雨伞",
+                  "subject": "折叠雨伞",
+                  "product_id": "41644b90-9415-5fd6-a3e2-1bb19435dc25"
+                },
+                {
+                  "tool_call_id": "call_00_PbYfx5AmrkyN0MBLiXsb9019",
+                  "tool_name": "search_products_filtered",
+                  "path": "items.2.currency",
+                  "value": "CNY",
+                  "observed_at": null,
+                  "label": "币种",
+                  "display_value": "CNY",
+                  "subject": "折叠雨伞",
+                  "product_id": "41644b90-9415-5fd6-a3e2-1bb19435dc25"
+                },
+                {
+                  "tool_call_id": "call_00_PbYfx5AmrkyN0MBLiXsb9019",
+                  "tool_name": "search_products_filtered",
+                  "path": "items.1.name",
+                  "value": "帆布收纳包",
+                  "observed_at": null,
+                  "label": "商品名称",
+                  "display_value": "帆布收纳包",
+                  "subject": "帆布收纳包",
+                  "product_id": "873f8a2c-5bc8-59c6-9a44-54256a47b5c7"
+                },
+                {
+                  "tool_call_id": "call_00_PbYfx5AmrkyN0MBLiXsb9019",
+                  "tool_name": "search_products_filtered",
+                  "path": "items.1.currency",
+                  "value": "CNY",
+                  "observed_at": null,
+                  "label": "币种",
+                  "display_value": "CNY",
+                  "subject": "帆布收纳包",
+                  "product_id": "873f8a2c-5bc8-59c6-9a44-54256a47b5c7"
+                },
+                {
+                  "tool_call_id": "call_00_PbYfx5AmrkyN0MBLiXsb9019",
+                  "tool_name": "search_products_filtered",
+                  "path": "items.0.name",
+                  "value": "随行保温杯",
+                  "observed_at": null,
+                  "label": "商品名称",
+                  "display_value": "随行保温杯",
+                  "subject": "随行保温杯",
+                  "product_id": "4f0e60aa-2bcf-52c7-906f-fa136789e096"
+                },
+                {
+                  "tool_call_id": "call_00_PbYfx5AmrkyN0MBLiXsb9019",
+                  "tool_name": "search_products_filtered",
+                  "path": "items.0.currency",
+                  "value": "CNY",
+                  "observed_at": null,
+                  "label": "币种",
+                  "display_value": "CNY",
+                  "subject": "随行保温杯",
+                  "product_id": "4f0e60aa-2bcf-52c7-906f-fa136789e096"
+                }
+              ],
+              "constraints": {
+                "category": "daily",
+                "currency": "CNY",
+                "max_price_minor": 13000
+              },
+              "constraint_origin": "model_interpretation",
+              "free_text_support": "unverified",
+              "draft": null,
+              "issues": [],
+              "subtasks": [],
+              "summary": "按每件不超过130元重新筛选，这三款日用品均符合且用途各异。",
+              "clarification_fields": [],
+              "intent": "revise_recommendation",
+              "recommended_product_id": "4f0e60aa-2bcf-52c7-906f-fa136789e096",
+              "recommendations": [
+                {
+                  "product_id": "4f0e60aa-2bcf-52c7-906f-fa136789e096",
+                  "reason": "若你常随身补水，这款更实用；公开介绍为适合日常携带的保温杯，价格在限内。",
+                  "fact_refs": [
+                    {
+                      "tool_call_id": "call_00_PbYfx5AmrkyN0MBLiXsb9019",
+                      "path": "items.0.description"
+                    },
+                    {
+                      "tool_call_id": "call_00_PbYfx5AmrkyN0MBLiXsb9019",
+                      "path": "items.0.price_minor"
+                    }
+                  ]
+                },
+                {
+                  "product_id": "873f8a2c-5bc8-59c6-9a44-54256a47b5c7",
+                  "reason": "若需整理随身小物，可考虑这款；公开介绍为帆布包，价格仍在预算内。",
+                  "fact_refs": [
+                    {
+                      "tool_call_id": "call_00_PbYfx5AmrkyN0MBLiXsb9019",
+                      "path": "items.1.description"
+                    },
+                    {
+                      "tool_call_id": "call_00_PbYfx5AmrkyN0MBLiXsb9019",
+                      "path": "items.1.price_minor"
+                    }
+                  ]
+                },
+                {
+                  "product_id": "41644b90-9415-5fd6-a3e2-1bb19435dc25",
+                  "reason": "若有随身备伞需要，这款便于收纳；公开介绍为轻巧折叠雨伞，价格最低。",
+                  "fact_refs": [
+                    {
+                      "tool_call_id": "call_00_PbYfx5AmrkyN0MBLiXsb9019",
+                      "path": "items.2.description"
+                    },
+                    {
+                      "tool_call_id": "call_00_PbYfx5AmrkyN0MBLiXsb9019",
+                      "path": "items.2.price_minor"
+                    }
+                  ]
+                }
+              ],
+              "comparison_details": null,
+              "recommendation_source_run_id": "728784b9-1518-4b88-af90-5a43d32102f8",
+              "recommendation_count_mode": "specified",
+              "requested_recommendation_count": 3,
+              "selected_product_id": null,
+              "selected_order_no": null,
+              "recommendation_reasons": [
+                "若你常随身补水，这款更实用；公开介绍为适合日常携带的保温杯，价格在限内。",
+                "若需整理随身小物，可考虑这款；公开介绍为帆布包，价格仍在预算内。",
+                "若有随身备伞需要，这款便于收纳；公开介绍为轻巧折叠雨伞，价格最低。"
+              ],
+              "assumptions": {},
+              "preference_fields": [],
+              "next_question": null,
+              "answer_origin": "grounded"
+            }
+          }
+        ],
+        "truncated": false
+      },
+      "answer": "按每件不超过130元重新筛选，这三款日用品均符合且用途各异。\n\n1. **随行保温杯，99.00 元**：若你常随身补水，这款更实用；公开介绍为适合日常携带的保温杯，价格在限内。\n\n2. **帆布收纳包，119.00 元**：若需整理随身小物，可考虑这款；公开介绍为帆布包，价格仍在预算内。\n\n3. **折叠雨伞，79.00 元**：若有随身备伞需要，这款便于收纳；公开介绍为轻巧折叠雨伞，价格最低。"
+    },
+    {
+      "turn": 3,
+      "input_path": "D:\\Docker\\shopping-dialogue-20261015\\acceptance-v57-v8-remaining\\holdout-v5-02-03.json",
+      "input_sha256": "ba5d02dee6ffde547636b51bac77b8f2e63a4b37dcac2d2d5d73a14b162c82f8",
+      "message": "雨伞先排除，这次只给我两款。每件130元的上限仍然保留。",
+      "run_id": "6ebc92f2-ef91-43ee-b625-0cc826b1c56a",
+      "presentation": {
+        "version": 1,
+        "blocks": [
+          {
+            "kind": "product_search",
+            "data": {
+              "items": [
+                {
+                  "product_id": "4f0e60aa-2bcf-52c7-906f-fa136789e096",
+                  "sku": "PF-DAILY-CUP-01",
+                  "name": "随行保温杯",
+                  "price_minor": 9900,
+                  "currency": "CNY",
+                  "specifications": {
+                    "product_type": null,
+                    "wearing_style": null,
+                    "weight_g": null,
+                    "battery_hours": null,
+                    "noise_cancelling": null,
+                    "use_cases": [],
+                    "source": null
+                  },
+                  "available": 22,
+                  "observed_at": "2026-10-18T15:34:07.753924Z",
+                  "images": [
+                    {
+                      "asset_id": "d917262c-253d-4dc3-91e9-1d73e3a90696",
+                      "alt": "带盖米白色随行保温杯"
+                    }
+                  ]
+                },
+                {
+                  "product_id": "873f8a2c-5bc8-59c6-9a44-54256a47b5c7",
+                  "sku": "PF-DAILY-TOTE-01",
+                  "name": "帆布收纳包",
+                  "price_minor": 11900,
+                  "currency": "CNY",
+                  "specifications": {
+                    "product_type": null,
+                    "wearing_style": null,
+                    "weight_g": null,
+                    "battery_hours": null,
+                    "noise_cancelling": null,
+                    "use_cases": [],
+                    "source": null
+                  },
+                  "available": 24,
+                  "observed_at": "2026-10-18T15:34:07.753924Z",
+                  "images": [
+                    {
+                      "asset_id": "98ebcb48-a06b-4a3b-89f4-bf226cc7f5ed",
+                      "alt": "木凳上的原色帆布收纳包"
+                    }
+                  ]
+                }
+              ],
+              "has_more": false,
+              "next_offset": null,
+              "display_mode": "recommendation"
+            }
+          },
+          {
+            "kind": "agent_task",
+            "data": {
+              "task_mode": "shopping",
+              "outcome": "verified",
+              "facts": [
+                {
+                  "tool_call_id": "call_00_dW0UJUEJ1LFekDYWfQT39622",
+                  "tool_name": "search_products_filtered",
+                  "path": "items.0.description",
+                  "value": "适合日常携带的保温杯。",
+                  "observed_at": null,
+                  "label": "商品说明",
+                  "display_value": "适合日常携带的保温杯。",
+                  "subject": "随行保温杯",
+                  "product_id": "4f0e60aa-2bcf-52c7-906f-fa136789e096"
+                },
+                {
+                  "tool_call_id": "call_00_dW0UJUEJ1LFekDYWfQT39622",
+                  "tool_name": "search_products_filtered",
+                  "path": "items.0.price_minor",
+                  "value": 9900,
+                  "observed_at": null,
+                  "label": "当前售价",
+                  "display_value": "99.00 元",
+                  "subject": "随行保温杯",
+                  "product_id": "4f0e60aa-2bcf-52c7-906f-fa136789e096"
+                },
+                {
+                  "tool_call_id": "call_00_dW0UJUEJ1LFekDYWfQT39622",
+                  "tool_name": "search_products_filtered",
+                  "path": "items.1.description",
+                  "value": "装下随身小物的帆布包。",
+                  "observed_at": null,
+                  "label": "商品说明",
+                  "display_value": "装下随身小物的帆布包。",
+                  "subject": "帆布收纳包",
+                  "product_id": "873f8a2c-5bc8-59c6-9a44-54256a47b5c7"
+                },
+                {
+                  "tool_call_id": "call_00_dW0UJUEJ1LFekDYWfQT39622",
+                  "tool_name": "search_products_filtered",
+                  "path": "items.1.price_minor",
+                  "value": 11900,
+                  "observed_at": null,
+                  "label": "当前售价",
+                  "display_value": "119.00 元",
+                  "subject": "帆布收纳包",
+                  "product_id": "873f8a2c-5bc8-59c6-9a44-54256a47b5c7"
+                },
+                {
+                  "tool_call_id": "call_00_dW0UJUEJ1LFekDYWfQT39622",
+                  "tool_name": "search_products_filtered",
+                  "path": "items.0.available",
+                  "value": 22,
+                  "observed_at": null,
+                  "label": "可用库存",
+                  "display_value": "22",
+                  "subject": "随行保温杯",
+                  "product_id": "4f0e60aa-2bcf-52c7-906f-fa136789e096"
+                },
+                {
+                  "tool_call_id": "call_00_dW0UJUEJ1LFekDYWfQT39622",
+                  "tool_name": "search_products_filtered",
+                  "path": "items.1.available",
+                  "value": 24,
+                  "observed_at": null,
+                  "label": "可用库存",
+                  "display_value": "24",
+                  "subject": "帆布收纳包",
+                  "product_id": "873f8a2c-5bc8-59c6-9a44-54256a47b5c7"
+                },
+                {
+                  "tool_call_id": "call_00_dW0UJUEJ1LFekDYWfQT39622",
+                  "tool_name": "search_products_filtered",
+                  "path": "items.1.name",
+                  "value": "帆布收纳包",
+                  "observed_at": null,
+                  "label": "商品名称",
+                  "display_value": "帆布收纳包",
+                  "subject": "帆布收纳包",
+                  "product_id": "873f8a2c-5bc8-59c6-9a44-54256a47b5c7"
+                },
+                {
+                  "tool_call_id": "call_00_dW0UJUEJ1LFekDYWfQT39622",
+                  "tool_name": "search_products_filtered",
+                  "path": "items.1.currency",
+                  "value": "CNY",
+                  "observed_at": null,
+                  "label": "币种",
+                  "display_value": "CNY",
+                  "subject": "帆布收纳包",
+                  "product_id": "873f8a2c-5bc8-59c6-9a44-54256a47b5c7"
+                },
+                {
+                  "tool_call_id": "call_00_dW0UJUEJ1LFekDYWfQT39622",
+                  "tool_name": "search_products_filtered",
+                  "path": "items.0.name",
+                  "value": "随行保温杯",
+                  "observed_at": null,
+                  "label": "商品名称",
+                  "display_value": "随行保温杯",
+                  "subject": "随行保温杯",
+                  "product_id": "4f0e60aa-2bcf-52c7-906f-fa136789e096"
+                },
+                {
+                  "tool_call_id": "call_00_dW0UJUEJ1LFekDYWfQT39622",
+                  "tool_name": "search_products_filtered",
+                  "path": "items.0.currency",
+                  "value": "CNY",
+                  "observed_at": null,
+                  "label": "币种",
+                  "display_value": "CNY",
+                  "subject": "随行保温杯",
+                  "product_id": "4f0e60aa-2bcf-52c7-906f-fa136789e096"
+                }
+              ],
+              "constraints": {
+                "category": "daily",
+                "currency": "CNY",
+                "exclude_terms": [
+                  "雨伞"
+                ],
+                "max_price_minor": 13000
+              },
+              "constraint_origin": "model_interpretation",
+              "free_text_support": "unverified",
+              "draft": null,
+              "issues": [],
+              "subtasks": [],
+              "summary": "已排除雨伞、保留每件130元上限，符合条件且实用的日用品只剩这两款，各对应不同使用场景。",
+              "clarification_fields": [],
+              "intent": "revise_recommendation",
+              "recommended_product_id": "4f0e60aa-2bcf-52c7-906f-fa136789e096",
+              "recommendations": [
+                {
+                  "product_id": "4f0e60aa-2bcf-52c7-906f-fa136789e096",
+                  "reason": "若你常随身补水，可看这款；公开介绍为适合日常携带的保温杯，99.00元在限内；容量与保温时长尚未提供。",
+                  "fact_refs": [
+                    {
+                      "tool_call_id": "call_00_dW0UJUEJ1LFekDYWfQT39622",
+                      "path": "items.0.description"
+                    },
+                    {
+                      "tool_call_id": "call_00_dW0UJUEJ1LFekDYWfQT39622",
+                      "path": "items.0.price_minor"
+                    }
+                  ]
+                },
+                {
+                  "product_id": "873f8a2c-5bc8-59c6-9a44-54256a47b5c7",
+                  "reason": "若你想整理随身小物，可考虑这款；公开介绍为装下随身小物的帆布包，119.00元在限内；尺寸与内部分隔尚未提供。",
+                  "fact_refs": [
+                    {
+                      "tool_call_id": "call_00_dW0UJUEJ1LFekDYWfQT39622",
+                      "path": "items.1.description"
+                    },
+                    {
+                      "tool_call_id": "call_00_dW0UJUEJ1LFekDYWfQT39622",
+                      "path": "items.1.price_minor"
+                    }
+                  ]
+                }
+              ],
+              "comparison_details": null,
+              "recommendation_source_run_id": "6ebc92f2-ef91-43ee-b625-0cc826b1c56a",
+              "recommendation_count_mode": "specified",
+              "requested_recommendation_count": 2,
+              "selected_product_id": null,
+              "selected_order_no": null,
+              "recommendation_reasons": [
+                "若你常随身补水，可看这款；公开介绍为适合日常携带的保温杯，99.00元在限内；容量与保温时长尚未提供。",
+                "若你想整理随身小物，可考虑这款；公开介绍为装下随身小物的帆布包，119.00元在限内；尺寸与内部分隔尚未提供。"
+              ],
+              "assumptions": {},
+              "preference_fields": [],
+              "next_question": "use_case",
+              "answer_origin": "grounded"
+            }
+          }
+        ],
+        "truncated": false
+      },
+      "answer": "已排除雨伞、保留每件130元上限，符合条件且实用的日用品只剩这两款，各对应不同使用场景。\n\n1. **随行保温杯，99.00 元**：若你常随身补水，可看这款；公开介绍为适合日常携带的保温杯，99.00元在限内；容量与保温时长尚未提供。\n\n2. **帆布收纳包，119.00 元**：若你想整理随身小物，可考虑这款；公开介绍为装下随身小物的帆布包，119.00元在限内；尺寸与内部分隔尚未提供。\n\n你主要希望用在哪种场景？"
+    },
+    {
+      "turn": 4,
+      "input_path": "D:\\Docker\\shopping-dialogue-20261015\\acceptance-v57-v8-remaining\\holdout-v5-02-04.json",
+      "input_sha256": "ee65e1b0d3b7def4d466652852a01af8c7338f83c3b9e420f9a8005df46ddd73",
+      "message": "雨伞可以重新考虑，撤销刚才那条排除；每件仍不超过130元，继续给我两款日用品。",
+      "run_id": "d488ebd3-729a-4c2a-91f6-58d448bcce96",
+      "presentation": {
+        "version": 1,
+        "blocks": [
+          {
+            "kind": "product_search",
+            "data": {
+              "items": [
+                {
+                  "product_id": "4f0e60aa-2bcf-52c7-906f-fa136789e096",
+                  "sku": "PF-DAILY-CUP-01",
+                  "name": "随行保温杯",
+                  "price_minor": 9900,
+                  "currency": "CNY",
+                  "specifications": {
+                    "product_type": null,
+                    "wearing_style": null,
+                    "weight_g": null,
+                    "battery_hours": null,
+                    "noise_cancelling": null,
+                    "use_cases": [],
+                    "source": null
+                  },
+                  "available": 22,
+                  "observed_at": "2026-10-18T15:34:14.881794Z",
+                  "images": [
+                    {
+                      "asset_id": "d917262c-253d-4dc3-91e9-1d73e3a90696",
+                      "alt": "带盖米白色随行保温杯"
+                    }
+                  ]
+                },
+                {
+                  "product_id": "41644b90-9415-5fd6-a3e2-1bb19435dc25",
+                  "sku": "PF-DAILY-UMBRELLA-01",
+                  "name": "折叠雨伞",
+                  "price_minor": 7900,
+                  "currency": "CNY",
+                  "specifications": {
+                    "product_type": null,
+                    "wearing_style": null,
+                    "weight_g": null,
+                    "battery_hours": null,
+                    "noise_cancelling": null,
+                    "use_cases": [],
+                    "source": null
+                  },
+                  "available": 24,
+                  "observed_at": "2026-10-18T15:34:14.881794Z",
+                  "images": [
+                    {
+                      "asset_id": "95d258b4-2e5c-4ff7-a82c-e7952d317d18",
+                      "alt": "收拢的鼠尾草绿折叠雨伞"
+                    }
+                  ]
+                }
+              ],
+              "has_more": false,
+              "next_offset": null,
+              "display_mode": "recommendation"
+            }
+          },
+          {
+            "kind": "agent_task",
+            "data": {
+              "task_mode": "shopping",
+              "outcome": "verified",
+              "facts": [
+                {
+                  "tool_call_id": "call_00_HHwAOyKZv28JSa56m8bR0999",
+                  "tool_name": "search_products_filtered",
+                  "path": "items.0.description",
+                  "value": "适合日常携带的保温杯。",
+                  "observed_at": null,
+                  "label": "商品说明",
+                  "display_value": "适合日常携带的保温杯。",
+                  "subject": "随行保温杯",
+                  "product_id": "4f0e60aa-2bcf-52c7-906f-fa136789e096"
+                },
+                {
+                  "tool_call_id": "call_00_HHwAOyKZv28JSa56m8bR0999",
+                  "tool_name": "search_products_filtered",
+                  "path": "items.0.price_minor",
+                  "value": 9900,
+                  "observed_at": null,
+                  "label": "当前售价",
+                  "display_value": "99.00 元",
+                  "subject": "随行保温杯",
+                  "product_id": "4f0e60aa-2bcf-52c7-906f-fa136789e096"
+                },
+                {
+                  "tool_call_id": "call_00_HHwAOyKZv28JSa56m8bR0999",
+                  "tool_name": "search_products_filtered",
+                  "path": "items.2.description",
+                  "value": "方便收纳的轻巧雨伞。",
+                  "observed_at": null,
+                  "label": "商品说明",
+                  "display_value": "方便收纳的轻巧雨伞。",
+                  "subject": "折叠雨伞",
+                  "product_id": "41644b90-9415-5fd6-a3e2-1bb19435dc25"
+                },
+                {
+                  "tool_call_id": "call_00_HHwAOyKZv28JSa56m8bR0999",
+                  "tool_name": "search_products_filtered",
+                  "path": "items.2.price_minor",
+                  "value": 7900,
+                  "observed_at": null,
+                  "label": "当前售价",
+                  "display_value": "79.00 元",
+                  "subject": "折叠雨伞",
+                  "product_id": "41644b90-9415-5fd6-a3e2-1bb19435dc25"
+                },
+                {
+                  "tool_call_id": "call_00_HHwAOyKZv28JSa56m8bR0999",
+                  "tool_name": "search_products_filtered",
+                  "path": "items.0.available",
+                  "value": 22,
+                  "observed_at": null,
+                  "label": "可用库存",
+                  "display_value": "22",
+                  "subject": "随行保温杯",
+                  "product_id": "4f0e60aa-2bcf-52c7-906f-fa136789e096"
+                },
+                {
+                  "tool_call_id": "call_00_HHwAOyKZv28JSa56m8bR0999",
+                  "tool_name": "search_products_filtered",
+                  "path": "items.2.available",
+                  "value": 24,
+                  "observed_at": null,
+                  "label": "可用库存",
+                  "display_value": "24",
+                  "subject": "折叠雨伞",
+                  "product_id": "41644b90-9415-5fd6-a3e2-1bb19435dc25"
+                },
+                {
+                  "tool_call_id": "call_00_HHwAOyKZv28JSa56m8bR0999",
+                  "tool_name": "search_products_filtered",
+                  "path": "items.2.name",
+                  "value": "折叠雨伞",
+                  "observed_at": null,
+                  "label": "商品名称",
+                  "display_value": "折叠雨伞",
+                  "subject": "折叠雨伞",
+                  "product_id": "41644b90-9415-5fd6-a3e2-1bb19435dc25"
+                },
+                {
+                  "tool_call_id": "call_00_HHwAOyKZv28JSa56m8bR0999",
+                  "tool_name": "search_products_filtered",
+                  "path": "items.2.currency",
+                  "value": "CNY",
+                  "observed_at": null,
+                  "label": "币种",
+                  "display_value": "CNY",
+                  "subject": "折叠雨伞",
+                  "product_id": "41644b90-9415-5fd6-a3e2-1bb19435dc25"
+                },
+                {
+                  "tool_call_id": "call_00_HHwAOyKZv28JSa56m8bR0999",
+                  "tool_name": "search_products_filtered",
+                  "path": "items.0.name",
+                  "value": "随行保温杯",
+                  "observed_at": null,
+                  "label": "商品名称",
+                  "display_value": "随行保温杯",
+                  "subject": "随行保温杯",
+                  "product_id": "4f0e60aa-2bcf-52c7-906f-fa136789e096"
+                },
+                {
+                  "tool_call_id": "call_00_HHwAOyKZv28JSa56m8bR0999",
+                  "tool_name": "search_products_filtered",
+                  "path": "items.0.currency",
+                  "value": "CNY",
+                  "observed_at": null,
+                  "label": "币种",
+                  "display_value": "CNY",
+                  "subject": "随行保温杯",
+                  "product_id": "4f0e60aa-2bcf-52c7-906f-fa136789e096"
+                }
+              ],
+              "constraints": {
+                "category": "daily",
+                "currency": "CNY",
+                "exclude_terms": [],
+                "max_price_minor": 13000
+              },
+              "constraint_origin": "model_interpretation",
+              "free_text_support": "unverified",
+              "draft": null,
+              "issues": [],
+              "subtasks": [],
+              "summary": "已撤销雨伞排除，仍在每件130元上限内，按两种不同日常用途给出两款。",
+              "clarification_fields": [],
+              "intent": "revise_recommendation",
+              "recommended_product_id": "4f0e60aa-2bcf-52c7-906f-fa136789e096",
+              "recommendations": [
+                {
+                  "product_id": "4f0e60aa-2bcf-52c7-906f-fa136789e096",
+                  "reason": "若你常随身补水，可看这款；公开介绍为适合日常携带的保温杯，99.00元在限内；容量与保温时长尚未提供。",
+                  "fact_refs": [
+                    {
+                      "tool_call_id": "call_00_HHwAOyKZv28JSa56m8bR0999",
+                      "path": "items.0.description"
+                    },
+                    {
+                      "tool_call_id": "call_00_HHwAOyKZv28JSa56m8bR0999",
+                      "path": "items.0.price_minor"
+                    }
+                  ]
+                },
+                {
+                  "product_id": "41644b90-9415-5fd6-a3e2-1bb19435dc25",
+                  "reason": "若有随身备伞的需要，可看这款；公开介绍为方便收纳的轻巧雨伞，79.00元在限内；防风等级和伞面尺寸尚未提供。",
+                  "fact_refs": [
+                    {
+                      "tool_call_id": "call_00_HHwAOyKZv28JSa56m8bR0999",
+                      "path": "items.2.description"
+                    },
+                    {
+                      "tool_call_id": "call_00_HHwAOyKZv28JSa56m8bR0999",
+                      "path": "items.2.price_minor"
+                    }
+                  ]
+                }
+              ],
+              "comparison_details": null,
+              "recommendation_source_run_id": "d488ebd3-729a-4c2a-91f6-58d448bcce96",
+              "recommendation_count_mode": "specified",
+              "requested_recommendation_count": 2,
+              "selected_product_id": null,
+              "selected_order_no": null,
+              "recommendation_reasons": [
+                "若你常随身补水，可看这款；公开介绍为适合日常携带的保温杯，99.00元在限内；容量与保温时长尚未提供。",
+                "若有随身备伞的需要，可看这款；公开介绍为方便收纳的轻巧雨伞，79.00元在限内；防风等级和伞面尺寸尚未提供。"
+              ],
+              "assumptions": {},
+              "preference_fields": [],
+              "next_question": null,
+              "answer_origin": "grounded"
+            }
+          }
+        ],
+        "truncated": false
+      },
+      "answer": "已撤销雨伞排除，仍在每件130元上限内，按两种不同日常用途给出两款。\n\n1. **随行保温杯，99.00 元**：若你常随身补水，可看这款；公开介绍为适合日常携带的保温杯，99.00元在限内；容量与保温时长尚未提供。\n\n2. **折叠雨伞，79.00 元**：若有随身备伞的需要，可看这款；公开介绍为方便收纳的轻巧雨伞，79.00元在限内；防风等级和伞面尺寸尚未提供。"
+    },
+    {
+      "turn": 5,
+      "input_path": "D:\\Docker\\shopping-dialogue-20261015\\acceptance-v57-v8-remaining\\holdout-v5-02-05.json",
+      "input_sha256": "9c589b9d3db4bc9e7093532335922ce8a832e917c81336bdda545e7f12324cb2",
+      "message": "现在把价格上限也取消，数量也不用固定两款了。仍在日用品里按合适程度给我建议。",
+      "run_id": "4eb2a98d-6132-4cb7-a7d8-03275d74f532",
+      "presentation": {
+        "version": 1,
+        "blocks": [
+          {
+            "kind": "product_search",
+            "data": {
+              "items": [
+                {
+                  "product_id": "4f0e60aa-2bcf-52c7-906f-fa136789e096",
+                  "sku": "PF-DAILY-CUP-01",
+                  "name": "随行保温杯",
+                  "price_minor": 9900,
+                  "currency": "CNY",
+                  "specifications": {
+                    "product_type": null,
+                    "wearing_style": null,
+                    "weight_g": null,
+                    "battery_hours": null,
+                    "noise_cancelling": null,
+                    "use_cases": [],
+                    "source": null
+                  },
+                  "available": 22,
+                  "observed_at": "2026-10-18T15:34:29.777517Z",
+                  "images": [
+                    {
+                      "asset_id": "d917262c-253d-4dc3-91e9-1d73e3a90696",
+                      "alt": "带盖米白色随行保温杯"
+                    }
+                  ]
+                },
+                {
+                  "product_id": "873f8a2c-5bc8-59c6-9a44-54256a47b5c7",
+                  "sku": "PF-DAILY-TOTE-01",
+                  "name": "帆布收纳包",
+                  "price_minor": 11900,
+                  "currency": "CNY",
+                  "specifications": {
+                    "product_type": null,
+                    "wearing_style": null,
+                    "weight_g": null,
+                    "battery_hours": null,
+                    "noise_cancelling": null,
+                    "use_cases": [],
+                    "source": null
+                  },
+                  "available": 24,
+                  "observed_at": "2026-10-18T15:34:29.777517Z",
+                  "images": [
+                    {
+                      "asset_id": "98ebcb48-a06b-4a3b-89f4-bf226cc7f5ed",
+                      "alt": "木凳上的原色帆布收纳包"
+                    }
+                  ]
+                },
+                {
+                  "product_id": "41644b90-9415-5fd6-a3e2-1bb19435dc25",
+                  "sku": "PF-DAILY-UMBRELLA-01",
+                  "name": "折叠雨伞",
+                  "price_minor": 7900,
+                  "currency": "CNY",
+                  "specifications": {
+                    "product_type": null,
+                    "wearing_style": null,
+                    "weight_g": null,
+                    "battery_hours": null,
+                    "noise_cancelling": null,
+                    "use_cases": [],
+                    "source": null
+                  },
+                  "available": 24,
+                  "observed_at": "2026-10-18T15:34:29.777517Z",
+                  "images": [
+                    {
+                      "asset_id": "95d258b4-2e5c-4ff7-a82c-e7952d317d18",
+                      "alt": "收拢的鼠尾草绿折叠雨伞"
+                    }
+                  ]
+                },
+                {
+                  "product_id": "c1a2331e-b635-57f7-bee5-ebfe3d452e86",
+                  "sku": "PF-DAILY-DIFFUSER-01",
+                  "name": "香氛扩香器",
+                  "price_minor": 14900,
+                  "currency": "CNY",
+                  "specifications": {
+                    "product_type": null,
+                    "wearing_style": null,
+                    "weight_g": null,
+                    "battery_hours": null,
+                    "noise_cancelling": null,
+                    "use_cases": [],
+                    "source": null
+                  },
+                  "available": 20,
+                  "observed_at": "2026-10-18T15:34:29.777517Z",
+                  "images": [
+                    {
+                      "asset_id": "c6bfda5b-3734-468e-8aef-3f3a9b979d64",
+                      "alt": "浅色玻璃瓶与藤条香氛扩香器"
+                    }
+                  ]
+                }
+              ],
+              "has_more": false,
+              "next_offset": null,
+              "display_mode": "recommendation"
+            }
+          },
+          {
+            "kind": "agent_task",
+            "data": {
+              "task_mode": "shopping",
+              "outcome": "verified",
+              "facts": [
+                {
+                  "tool_call_id": "call_00_8q8Sw3mvdGEtlNS4Oort3031",
+                  "tool_name": "search_products_filtered",
+                  "path": "items.0.description",
+                  "value": "适合日常携带的保温杯。",
+                  "observed_at": null,
+                  "label": "商品说明",
+                  "display_value": "适合日常携带的保温杯。",
+                  "subject": "随行保温杯",
+                  "product_id": "4f0e60aa-2bcf-52c7-906f-fa136789e096"
+                },
+                {
+                  "tool_call_id": "call_00_8q8Sw3mvdGEtlNS4Oort3031",
+                  "tool_name": "search_products_filtered",
+                  "path": "items.0.price_minor",
+                  "value": 9900,
+                  "observed_at": null,
+                  "label": "当前售价",
+                  "display_value": "99.00 元",
+                  "subject": "随行保温杯",
+                  "product_id": "4f0e60aa-2bcf-52c7-906f-fa136789e096"
+                },
+                {
+                  "tool_call_id": "call_00_8q8Sw3mvdGEtlNS4Oort3031",
+                  "tool_name": "search_products_filtered",
+                  "path": "items.2.description",
+                  "value": "装下随身小物的帆布包。",
+                  "observed_at": null,
+                  "label": "商品说明",
+                  "display_value": "装下随身小物的帆布包。",
+                  "subject": "帆布收纳包",
+                  "product_id": "873f8a2c-5bc8-59c6-9a44-54256a47b5c7"
+                },
+                {
+                  "tool_call_id": "call_00_8q8Sw3mvdGEtlNS4Oort3031",
+                  "tool_name": "search_products_filtered",
+                  "path": "items.2.price_minor",
+                  "value": 11900,
+                  "observed_at": null,
+                  "label": "当前售价",
+                  "display_value": "119.00 元",
+                  "subject": "帆布收纳包",
+                  "product_id": "873f8a2c-5bc8-59c6-9a44-54256a47b5c7"
+                },
+                {
+                  "tool_call_id": "call_00_8q8Sw3mvdGEtlNS4Oort3031",
+                  "tool_name": "search_products_filtered",
+                  "path": "items.3.description",
+                  "value": "方便收纳的轻巧雨伞。",
+                  "observed_at": null,
+                  "label": "商品说明",
+                  "display_value": "方便收纳的轻巧雨伞。",
+                  "subject": "折叠雨伞",
+                  "product_id": "41644b90-9415-5fd6-a3e2-1bb19435dc25"
+                },
+                {
+                  "tool_call_id": "call_00_8q8Sw3mvdGEtlNS4Oort3031",
+                  "tool_name": "search_products_filtered",
+                  "path": "items.3.price_minor",
+                  "value": 7900,
+                  "observed_at": null,
+                  "label": "当前售价",
+                  "display_value": "79.00 元",
+                  "subject": "折叠雨伞",
+                  "product_id": "41644b90-9415-5fd6-a3e2-1bb19435dc25"
+                },
+                {
+                  "tool_call_id": "call_00_8q8Sw3mvdGEtlNS4Oort3031",
+                  "tool_name": "search_products_filtered",
+                  "path": "items.1.description",
+                  "value": "简洁外形的家用扩香器。",
+                  "observed_at": null,
+                  "label": "商品说明",
+                  "display_value": "简洁外形的家用扩香器。",
+                  "subject": "香氛扩香器",
+                  "product_id": "c1a2331e-b635-57f7-bee5-ebfe3d452e86"
+                },
+                {
+                  "tool_call_id": "call_00_8q8Sw3mvdGEtlNS4Oort3031",
+                  "tool_name": "search_products_filtered",
+                  "path": "items.1.price_minor",
+                  "value": 14900,
+                  "observed_at": null,
+                  "label": "当前售价",
+                  "display_value": "149.00 元",
+                  "subject": "香氛扩香器",
+                  "product_id": "c1a2331e-b635-57f7-bee5-ebfe3d452e86"
+                },
+                {
+                  "tool_call_id": "call_00_8q8Sw3mvdGEtlNS4Oort3031",
+                  "tool_name": "search_products_filtered",
+                  "path": "items.0.available",
+                  "value": 22,
+                  "observed_at": null,
+                  "label": "可用库存",
+                  "display_value": "22",
+                  "subject": "随行保温杯",
+                  "product_id": "4f0e60aa-2bcf-52c7-906f-fa136789e096"
+                },
+                {
+                  "tool_call_id": "call_00_8q8Sw3mvdGEtlNS4Oort3031",
+                  "tool_name": "search_products_filtered",
+                  "path": "items.1.available",
+                  "value": 20,
+                  "observed_at": null,
+                  "label": "可用库存",
+                  "display_value": "20",
+                  "subject": "香氛扩香器",
+                  "product_id": "c1a2331e-b635-57f7-bee5-ebfe3d452e86"
+                },
+                {
+                  "tool_call_id": "call_00_8q8Sw3mvdGEtlNS4Oort3031",
+                  "tool_name": "search_products_filtered",
+                  "path": "items.2.available",
+                  "value": 24,
+                  "observed_at": null,
+                  "label": "可用库存",
+                  "display_value": "24",
+                  "subject": "帆布收纳包",
+                  "product_id": "873f8a2c-5bc8-59c6-9a44-54256a47b5c7"
+                },
+                {
+                  "tool_call_id": "call_00_8q8Sw3mvdGEtlNS4Oort3031",
+                  "tool_name": "search_products_filtered",
+                  "path": "items.3.available",
+                  "value": 24,
+                  "observed_at": null,
+                  "label": "可用库存",
+                  "display_value": "24",
+                  "subject": "折叠雨伞",
+                  "product_id": "41644b90-9415-5fd6-a3e2-1bb19435dc25"
+                },
+                {
+                  "tool_call_id": "call_00_8q8Sw3mvdGEtlNS4Oort3031",
+                  "tool_name": "search_products_filtered",
+                  "path": "items.3.name",
+                  "value": "折叠雨伞",
+                  "observed_at": null,
+                  "label": "商品名称",
+                  "display_value": "折叠雨伞",
+                  "subject": "折叠雨伞",
+                  "product_id": "41644b90-9415-5fd6-a3e2-1bb19435dc25"
+                },
+                {
+                  "tool_call_id": "call_00_8q8Sw3mvdGEtlNS4Oort3031",
+                  "tool_name": "search_products_filtered",
+                  "path": "items.3.currency",
+                  "value": "CNY",
+                  "observed_at": null,
+                  "label": "币种",
+                  "display_value": "CNY",
+                  "subject": "折叠雨伞",
+                  "product_id": "41644b90-9415-5fd6-a3e2-1bb19435dc25"
+                },
+                {
+                  "tool_call_id": "call_00_8q8Sw3mvdGEtlNS4Oort3031",
+                  "tool_name": "search_products_filtered",
+                  "path": "items.1.name",
+                  "value": "香氛扩香器",
+                  "observed_at": null,
+                  "label": "商品名称",
+                  "display_value": "香氛扩香器",
+                  "subject": "香氛扩香器",
+                  "product_id": "c1a2331e-b635-57f7-bee5-ebfe3d452e86"
+                },
+                {
+                  "tool_call_id": "call_00_8q8Sw3mvdGEtlNS4Oort3031",
+                  "tool_name": "search_products_filtered",
+                  "path": "items.1.currency",
+                  "value": "CNY",
+                  "observed_at": null,
+                  "label": "币种",
+                  "display_value": "CNY",
+                  "subject": "香氛扩香器",
+                  "product_id": "c1a2331e-b635-57f7-bee5-ebfe3d452e86"
+                },
+                {
+                  "tool_call_id": "call_00_8q8Sw3mvdGEtlNS4Oort3031",
+                  "tool_name": "search_products_filtered",
+                  "path": "items.2.name",
+                  "value": "帆布收纳包",
+                  "observed_at": null,
+                  "label": "商品名称",
+                  "display_value": "帆布收纳包",
+                  "subject": "帆布收纳包",
+                  "product_id": "873f8a2c-5bc8-59c6-9a44-54256a47b5c7"
+                },
+                {
+                  "tool_call_id": "call_00_8q8Sw3mvdGEtlNS4Oort3031",
+                  "tool_name": "search_products_filtered",
+                  "path": "items.2.currency",
+                  "value": "CNY",
+                  "observed_at": null,
+                  "label": "币种",
+                  "display_value": "CNY",
+                  "subject": "帆布收纳包",
+                  "product_id": "873f8a2c-5bc8-59c6-9a44-54256a47b5c7"
+                },
+                {
+                  "tool_call_id": "call_00_8q8Sw3mvdGEtlNS4Oort3031",
+                  "tool_name": "search_products_filtered",
+                  "path": "items.0.name",
+                  "value": "随行保温杯",
+                  "observed_at": null,
+                  "label": "商品名称",
+                  "display_value": "随行保温杯",
+                  "subject": "随行保温杯",
+                  "product_id": "4f0e60aa-2bcf-52c7-906f-fa136789e096"
+                },
+                {
+                  "tool_call_id": "call_00_8q8Sw3mvdGEtlNS4Oort3031",
+                  "tool_name": "search_products_filtered",
+                  "path": "items.0.currency",
+                  "value": "CNY",
+                  "observed_at": null,
+                  "label": "币种",
+                  "display_value": "CNY",
+                  "subject": "随行保温杯",
+                  "product_id": "4f0e60aa-2bcf-52c7-906f-fa136789e096"
+                }
+              ],
+              "constraints": {
+                "category": "daily",
+                "currency": "CNY",
+                "exclude_terms": []
+              },
+              "constraint_origin": "model_interpretation",
+              "free_text_support": "unverified",
+              "draft": null,
+              "issues": [],
+              "subtasks": [],
+              "summary": "已取消价格上限和固定数量，按日常实用程度给出以下4款日用品选择。",
+              "clarification_fields": [],
+              "intent": "revise_recommendation",
+              "recommended_product_id": "4f0e60aa-2bcf-52c7-906f-fa136789e096",
+              "recommendations": [
+                {
+                  "product_id": "4f0e60aa-2bcf-52c7-906f-fa136789e096",
+                  "reason": "若你常随身补水，可优先看这款；公开介绍为适合日常携带的保温杯，99.00元，容量与保温时长尚未提供。",
+                  "fact_refs": [
+                    {
+                      "tool_call_id": "call_00_8q8Sw3mvdGEtlNS4Oort3031",
+                      "path": "items.0.description"
+                    },
+                    {
+                      "tool_call_id": "call_00_8q8Sw3mvdGEtlNS4Oort3031",
+                      "path": "items.0.price_minor"
+                    }
+                  ]
+                },
+                {
+                  "product_id": "873f8a2c-5bc8-59c6-9a44-54256a47b5c7",
+                  "reason": "若你想整理随身小物，可考虑这款；公开介绍为装下随身小物的帆布包，119.00元，尺寸与内部分隔尚未提供。",
+                  "fact_refs": [
+                    {
+                      "tool_call_id": "call_00_8q8Sw3mvdGEtlNS4Oort3031",
+                      "path": "items.2.description"
+                    },
+                    {
+                      "tool_call_id": "call_00_8q8Sw3mvdGEtlNS4Oort3031",
+                      "path": "items.2.price_minor"
+                    }
+                  ]
+                },
+                {
+                  "product_id": "41644b90-9415-5fd6-a3e2-1bb19435dc25",
+                  "reason": "若有随身备伞的需要，可看这款；公开介绍为方便收纳的轻巧雨伞，79.00元，防风等级与伞面尺寸尚未提供。",
+                  "fact_refs": [
+                    {
+                      "tool_call_id": "call_00_8q8Sw3mvdGEtlNS4Oort3031",
+                      "path": "items.3.description"
+                    },
+                    {
+                      "tool_call_id": "call_00_8q8Sw3mvdGEtlNS4Oort3031",
+                      "path": "items.3.price_minor"
+                    }
+                  ]
+                },
+                {
+                  "product_id": "c1a2331e-b635-57f7-bee5-ebfe3d452e86",
+                  "reason": "若你希望改善室内气味，可考虑这款；公开介绍为简洁外形的家用扩香器，149.00元，香型与留香时长尚未提供。",
+                  "fact_refs": [
+                    {
+                      "tool_call_id": "call_00_8q8Sw3mvdGEtlNS4Oort3031",
+                      "path": "items.1.description"
+                    },
+                    {
+                      "tool_call_id": "call_00_8q8Sw3mvdGEtlNS4Oort3031",
+                      "path": "items.1.price_minor"
+                    }
+                  ]
+                }
+              ],
+              "comparison_details": null,
+              "recommendation_source_run_id": "4eb2a98d-6132-4cb7-a7d8-03275d74f532",
+              "recommendation_count_mode": "unlimited",
+              "selected_product_id": null,
+              "selected_order_no": null,
+              "recommendation_reasons": [
+                "若你常随身补水，可优先看这款；公开介绍为适合日常携带的保温杯，99.00元，容量与保温时长尚未提供。",
+                "若你想整理随身小物，可考虑这款；公开介绍为装下随身小物的帆布包，119.00元，尺寸与内部分隔尚未提供。",
+                "若有随身备伞的需要，可看这款；公开介绍为方便收纳的轻巧雨伞，79.00元，防风等级与伞面尺寸尚未提供。",
+                "若你希望改善室内气味，可考虑这款；公开介绍为简洁外形的家用扩香器，149.00元，香型与留香时长尚未提供。"
+              ],
+              "assumptions": {},
+              "preference_fields": [],
+              "next_question": null,
+              "answer_origin": "grounded"
+            }
+          }
+        ],
+        "truncated": false
+      },
+      "answer": "已取消价格上限和固定数量，按日常实用程度给出以下4款日用品选择。\n\n1. **随行保温杯，99.00 元**：若你常随身补水，可优先看这款；公开介绍为适合日常携带的保温杯，99.00元，容量与保温时长尚未提供。\n\n2. **帆布收纳包，119.00 元**：若你想整理随身小物，可考虑这款；公开介绍为装下随身小物的帆布包，119.00元，尺寸与内部分隔尚未提供。\n\n3. **折叠雨伞，79.00 元**：若有随身备伞的需要，可看这款；公开介绍为方便收纳的轻巧雨伞，79.00元，防风等级与伞面尺寸尚未提供。\n\n4. **香氛扩香器，149.00 元**：若你希望改善室内气味，可考虑这款；公开介绍为简洁外形的家用扩香器，149.00元，香型与留香时长尚未提供。"
+    },
+    {
+      "turn": 6,
+      "input_path": "D:\\Docker\\shopping-dialogue-20261015\\acceptance-v57-v8-remaining\\holdout-v5-02-06.json",
+      "input_sha256": "2239152880f283f0ec425540cfd320651f95b31db48495f6592e01281ccbbddb",
+      "message": "把你刚刚这份不限预算的新清单中第2款和第1款对比，按我说的这个顺序。",
+      "run_id": "cebd8f38-5cfd-42dc-bcae-3d1215185294",
+      "presentation": {
+        "version": 1,
+        "blocks": [
+          {
+            "kind": "product_comparison",
+            "data": {
+              "items": [
+                {
+                  "product_id": "873f8a2c-5bc8-59c6-9a44-54256a47b5c7",
+                  "sku": "PF-DAILY-TOTE-01",
+                  "name": "帆布收纳包",
+                  "price_minor": 11900,
+                  "currency": "CNY",
+                  "specifications": {
+                    "product_type": null,
+                    "wearing_style": null,
+                    "weight_g": null,
+                    "battery_hours": null,
+                    "noise_cancelling": null,
+                    "use_cases": [],
+                    "source": null
+                  },
+                  "available": 24,
+                  "observed_at": "2026-10-18T15:34:39.976830Z",
+                  "images": [
+                    {
+                      "asset_id": "98ebcb48-a06b-4a3b-89f4-bf226cc7f5ed",
+                      "alt": "木凳上的原色帆布收纳包"
+                    }
+                  ]
+                },
+                {
+                  "product_id": "4f0e60aa-2bcf-52c7-906f-fa136789e096",
+                  "sku": "PF-DAILY-CUP-01",
+                  "name": "随行保温杯",
+                  "price_minor": 9900,
+                  "currency": "CNY",
+                  "specifications": {
+                    "product_type": null,
+                    "wearing_style": null,
+                    "weight_g": null,
+                    "battery_hours": null,
+                    "noise_cancelling": null,
+                    "use_cases": [],
+                    "source": null
+                  },
+                  "available": 22,
+                  "observed_at": "2026-10-18T15:34:39.976830Z",
+                  "images": [
+                    {
+                      "asset_id": "d917262c-253d-4dc3-91e9-1d73e3a90696",
+                      "alt": "带盖米白色随行保温杯"
+                    }
+                  ]
+                }
+              ],
+              "has_more": false,
+              "observed_at": "2026-10-18T15:34:39.976830Z"
+            }
+          },
+          {
+            "kind": "agent_task",
+            "data": {
+              "task_mode": "shopping",
+              "outcome": "verified",
+              "facts": [
+                {
+                  "tool_call_id": "call_00_Msjt4PsHSmCBdx29EaoK0341",
+                  "tool_name": "compare_products",
+                  "path": "items.0.description",
+                  "value": "装下随身小物的帆布包。",
+                  "observed_at": null,
+                  "label": "商品说明",
+                  "display_value": "装下随身小物的帆布包。",
+                  "subject": "帆布收纳包",
+                  "product_id": null
+                },
+                {
+                  "tool_call_id": "call_00_Msjt4PsHSmCBdx29EaoK0341",
+                  "tool_name": "compare_products",
+                  "path": "items.0.price_minor",
+                  "value": 11900,
+                  "observed_at": null,
+                  "label": "当前售价",
+                  "display_value": "119.00 元",
+                  "subject": "帆布收纳包",
+                  "product_id": null
+                },
+                {
+                  "tool_call_id": "call_00_Msjt4PsHSmCBdx29EaoK0341",
+                  "tool_name": "compare_products",
+                  "path": "items.1.description",
+                  "value": "适合日常携带的保温杯。",
+                  "observed_at": null,
+                  "label": "商品说明",
+                  "display_value": "适合日常携带的保温杯。",
+                  "subject": "随行保温杯",
+                  "product_id": null
+                },
+                {
+                  "tool_call_id": "call_00_Msjt4PsHSmCBdx29EaoK0341",
+                  "tool_name": "compare_products",
+                  "path": "items.1.price_minor",
+                  "value": 9900,
+                  "observed_at": null,
+                  "label": "当前售价",
+                  "display_value": "99.00 元",
+                  "subject": "随行保温杯",
+                  "product_id": null
+                },
+                {
+                  "tool_call_id": "call_00_Msjt4PsHSmCBdx29EaoK0341",
+                  "tool_name": "compare_products",
+                  "path": "items.1.currency",
+                  "value": "CNY",
+                  "observed_at": null,
+                  "label": "币种",
+                  "display_value": "CNY",
+                  "subject": "随行保温杯",
+                  "product_id": null
+                },
+                {
+                  "tool_call_id": "call_00_Msjt4PsHSmCBdx29EaoK0341",
+                  "tool_name": "compare_products",
+                  "path": "items.0.currency",
+                  "value": "CNY",
+                  "observed_at": null,
+                  "label": "币种",
+                  "display_value": "CNY",
+                  "subject": "帆布收纳包",
+                  "product_id": null
+                }
+              ],
+              "constraints": {
+                "category": "daily",
+                "currency": "CNY",
+                "exclude_terms": []
+              },
+              "constraint_origin": "model_interpretation",
+              "free_text_support": "unverified",
+              "draft": null,
+              "issues": [],
+              "subtasks": [],
+              "summary": "比较说明",
+              "clarification_fields": [],
+              "intent": "compare",
+              "recommended_product_id": null,
+              "recommendations": [],
+              "comparison_details": {
+                "groups": [
+                  {
+                    "tool_call_id": "call_00_Msjt4PsHSmCBdx29EaoK0341",
+                    "items": [
+                      {
+                        "product_id": "873f8a2c-5bc8-59c6-9a44-54256a47b5c7",
+                        "reason": "若你主要是整理随身小物，可考虑这款；公开描述为“装下随身小物的帆布包”，当前标价119.00元。",
+                        "fact_refs": [
+                          {
+                            "tool_call_id": "call_00_Msjt4PsHSmCBdx29EaoK0341",
+                            "path": "items.0.description"
+                          },
+                          {
+                            "tool_call_id": "call_00_Msjt4PsHSmCBdx29EaoK0341",
+                            "path": "items.0.price_minor"
+                          }
+                        ],
+                        "preferences": []
+                      },
+                      {
+                        "product_id": "4f0e60aa-2bcf-52c7-906f-fa136789e096",
+                        "reason": "若你常随身补水，可看这款；公开描述为“适合日常携带的保温杯”，当前标价99.00元。",
+                        "fact_refs": [
+                          {
+                            "tool_call_id": "call_00_Msjt4PsHSmCBdx29EaoK0341",
+                            "path": "items.1.description"
+                          },
+                          {
+                            "tool_call_id": "call_00_Msjt4PsHSmCBdx29EaoK0341",
+                            "path": "items.1.price_minor"
+                          }
+                        ],
+                        "preferences": [
+                          {
+                            "kind": "lower_price",
+                            "against_product_id": "873f8a2c-5bc8-59c6-9a44-54256a47b5c7"
+                          }
+                        ]
+                      }
+                    ],
+                    "differences": [
+                      {
+                        "field": "price_minor",
+                        "left_product_id": "873f8a2c-5bc8-59c6-9a44-54256a47b5c7",
+                        "right_product_id": "4f0e60aa-2bcf-52c7-906f-fa136789e096"
+                      }
+                    ],
+                    "unknowns": [
+                      {
+                        "field": "weight_g",
+                        "product_ids": [
+                          "873f8a2c-5bc8-59c6-9a44-54256a47b5c7",
+                          "4f0e60aa-2bcf-52c7-906f-fa136789e096"
+                        ]
+                      },
+                      {
+                        "field": "use_cases",
+                        "product_ids": [
+                          "873f8a2c-5bc8-59c6-9a44-54256a47b5c7",
+                          "4f0e60aa-2bcf-52c7-906f-fa136789e096"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              "recommendation_source_run_id": null,
+              "recommendation_count_mode": "unlimited",
+              "selected_product_id": null,
+              "selected_order_no": null,
+              "recommendation_reasons": [],
+              "assumptions": {},
+              "preference_fields": [],
+              "next_question": null,
+              "answer_origin": "grounded"
+            }
+          }
+        ],
+        "truncated": false
+      },
+      "answer": "比较说明\n\n1. **帆布收纳包**：若你主要是整理随身小物，可考虑这款；公开描述为“装下随身小物的帆布包”，当前标价119.00元。\n\n2. **随行保温杯**：若你常随身补水，可看这款；公开描述为“适合日常携带的保温杯”，当前标价99.00元。\n\n   如果更看重控制预算，相较帆布收纳包，可以考虑这款。\n\n帆布收纳包的当前售价比随行保温杯高20.00元。\n\n帆布收纳包、随行保温杯的当前公开资料尚未提供可核验的重量，暂不能据此比较。\n\n帆布收纳包、随行保温杯的当前公开资料尚未提供可核验的用途规格，暂不能据此比较。"
+    },
+    {
+      "turn": 7,
+      "input_path": "D:\\Docker\\shopping-dialogue-20261015\\acceptance-v57-v8-remaining\\holdout-v5-02-07.json",
+      "input_sha256": "394aacb5bf0df1a4622765046791e79c608a478e83260a213e2deed1f7ee8601",
+      "message": "我想回看那份已经允许重新考虑雨伞、但还保留130元上限的两款推荐。只按那份清单原顺序解释为什么选它们，不用重挑，也别把现在的预算限制加回来。",
+      "run_id": "1d752d71-9f48-4e68-b02c-38af2bb98d4c",
+      "presentation": {
+        "version": 1,
+        "blocks": [
+          {
+            "kind": "agent_task",
+            "data": {
+              "task_mode": "shopping",
+              "outcome": "verified",
+              "facts": [
+                {
+                  "tool_call_id": "call_00_8q8Sw3mvdGEtlNS4Oort3031",
+                  "tool_name": "search_products_filtered",
+                  "path": "items.0.description",
+                  "value": "适合日常携带的保温杯。",
+                  "observed_at": null,
+                  "label": "商品说明",
+                  "display_value": "适合日常携带的保温杯。",
+                  "subject": "随行保温杯",
+                  "product_id": "4f0e60aa-2bcf-52c7-906f-fa136789e096"
+                },
+                {
+                  "tool_call_id": "call_00_8q8Sw3mvdGEtlNS4Oort3031",
+                  "tool_name": "search_products_filtered",
+                  "path": "items.0.price_minor",
+                  "value": 9900,
+                  "observed_at": null,
+                  "label": "当前售价",
+                  "display_value": "99.00 元",
+                  "subject": "随行保温杯",
+                  "product_id": "4f0e60aa-2bcf-52c7-906f-fa136789e096"
+                },
+                {
+                  "tool_call_id": "call_00_8q8Sw3mvdGEtlNS4Oort3031",
+                  "tool_name": "search_products_filtered",
+                  "path": "items.2.description",
+                  "value": "装下随身小物的帆布包。",
+                  "observed_at": null,
+                  "label": "商品说明",
+                  "display_value": "装下随身小物的帆布包。",
+                  "subject": "帆布收纳包",
+                  "product_id": "873f8a2c-5bc8-59c6-9a44-54256a47b5c7"
+                },
+                {
+                  "tool_call_id": "call_00_8q8Sw3mvdGEtlNS4Oort3031",
+                  "tool_name": "search_products_filtered",
+                  "path": "items.2.price_minor",
+                  "value": 11900,
+                  "observed_at": null,
+                  "label": "当前售价",
+                  "display_value": "119.00 元",
+                  "subject": "帆布收纳包",
+                  "product_id": "873f8a2c-5bc8-59c6-9a44-54256a47b5c7"
+                },
+                {
+                  "tool_call_id": "call_00_8q8Sw3mvdGEtlNS4Oort3031",
+                  "tool_name": "search_products_filtered",
+                  "path": "items.3.description",
+                  "value": "方便收纳的轻巧雨伞。",
+                  "observed_at": null,
+                  "label": "商品说明",
+                  "display_value": "方便收纳的轻巧雨伞。",
+                  "subject": "折叠雨伞",
+                  "product_id": "41644b90-9415-5fd6-a3e2-1bb19435dc25"
+                },
+                {
+                  "tool_call_id": "call_00_8q8Sw3mvdGEtlNS4Oort3031",
+                  "tool_name": "search_products_filtered",
+                  "path": "items.3.price_minor",
+                  "value": 7900,
+                  "observed_at": null,
+                  "label": "当前售价",
+                  "display_value": "79.00 元",
+                  "subject": "折叠雨伞",
+                  "product_id": "41644b90-9415-5fd6-a3e2-1bb19435dc25"
+                },
+                {
+                  "tool_call_id": "call_00_8q8Sw3mvdGEtlNS4Oort3031",
+                  "tool_name": "search_products_filtered",
+                  "path": "items.1.description",
+                  "value": "简洁外形的家用扩香器。",
+                  "observed_at": null,
+                  "label": "商品说明",
+                  "display_value": "简洁外形的家用扩香器。",
+                  "subject": "香氛扩香器",
+                  "product_id": "c1a2331e-b635-57f7-bee5-ebfe3d452e86"
+                },
+                {
+                  "tool_call_id": "call_00_8q8Sw3mvdGEtlNS4Oort3031",
+                  "tool_name": "search_products_filtered",
+                  "path": "items.1.price_minor",
+                  "value": 14900,
+                  "observed_at": null,
+                  "label": "当前售价",
+                  "display_value": "149.00 元",
+                  "subject": "香氛扩香器",
+                  "product_id": "c1a2331e-b635-57f7-bee5-ebfe3d452e86"
+                },
+                {
+                  "tool_call_id": "call_00_8q8Sw3mvdGEtlNS4Oort3031",
+                  "tool_name": "search_products_filtered",
+                  "path": "items.0.available",
+                  "value": 22,
+                  "observed_at": null,
+                  "label": "可用库存",
+                  "display_value": "22",
+                  "subject": "随行保温杯",
+                  "product_id": "4f0e60aa-2bcf-52c7-906f-fa136789e096"
+                },
+                {
+                  "tool_call_id": "call_00_8q8Sw3mvdGEtlNS4Oort3031",
+                  "tool_name": "search_products_filtered",
+                  "path": "items.1.available",
+                  "value": 20,
+                  "observed_at": null,
+                  "label": "可用库存",
+                  "display_value": "20",
+                  "subject": "香氛扩香器",
+                  "product_id": "c1a2331e-b635-57f7-bee5-ebfe3d452e86"
+                },
+                {
+                  "tool_call_id": "call_00_8q8Sw3mvdGEtlNS4Oort3031",
+                  "tool_name": "search_products_filtered",
+                  "path": "items.2.available",
+                  "value": 24,
+                  "observed_at": null,
+                  "label": "可用库存",
+                  "display_value": "24",
+                  "subject": "帆布收纳包",
+                  "product_id": "873f8a2c-5bc8-59c6-9a44-54256a47b5c7"
+                },
+                {
+                  "tool_call_id": "call_00_8q8Sw3mvdGEtlNS4Oort3031",
+                  "tool_name": "search_products_filtered",
+                  "path": "items.3.available",
+                  "value": 24,
+                  "observed_at": null,
+                  "label": "可用库存",
+                  "display_value": "24",
+                  "subject": "折叠雨伞",
+                  "product_id": "41644b90-9415-5fd6-a3e2-1bb19435dc25"
+                },
+                {
+                  "tool_call_id": "call_00_8q8Sw3mvdGEtlNS4Oort3031",
+                  "tool_name": "search_products_filtered",
+                  "path": "items.3.name",
+                  "value": "折叠雨伞",
+                  "observed_at": null,
+                  "label": "商品名称",
+                  "display_value": "折叠雨伞",
+                  "subject": "折叠雨伞",
+                  "product_id": "41644b90-9415-5fd6-a3e2-1bb19435dc25"
+                },
+                {
+                  "tool_call_id": "call_00_8q8Sw3mvdGEtlNS4Oort3031",
+                  "tool_name": "search_products_filtered",
+                  "path": "items.3.currency",
+                  "value": "CNY",
+                  "observed_at": null,
+                  "label": "币种",
+                  "display_value": "CNY",
+                  "subject": "折叠雨伞",
+                  "product_id": "41644b90-9415-5fd6-a3e2-1bb19435dc25"
+                },
+                {
+                  "tool_call_id": "call_00_8q8Sw3mvdGEtlNS4Oort3031",
+                  "tool_name": "search_products_filtered",
+                  "path": "items.1.name",
+                  "value": "香氛扩香器",
+                  "observed_at": null,
+                  "label": "商品名称",
+                  "display_value": "香氛扩香器",
+                  "subject": "香氛扩香器",
+                  "product_id": "c1a2331e-b635-57f7-bee5-ebfe3d452e86"
+                },
+                {
+                  "tool_call_id": "call_00_8q8Sw3mvdGEtlNS4Oort3031",
+                  "tool_name": "search_products_filtered",
+                  "path": "items.1.currency",
+                  "value": "CNY",
+                  "observed_at": null,
+                  "label": "币种",
+                  "display_value": "CNY",
+                  "subject": "香氛扩香器",
+                  "product_id": "c1a2331e-b635-57f7-bee5-ebfe3d452e86"
+                },
+                {
+                  "tool_call_id": "call_00_8q8Sw3mvdGEtlNS4Oort3031",
+                  "tool_name": "search_products_filtered",
+                  "path": "items.2.name",
+                  "value": "帆布收纳包",
+                  "observed_at": null,
+                  "label": "商品名称",
+                  "display_value": "帆布收纳包",
+                  "subject": "帆布收纳包",
+                  "product_id": "873f8a2c-5bc8-59c6-9a44-54256a47b5c7"
+                },
+                {
+                  "tool_call_id": "call_00_8q8Sw3mvdGEtlNS4Oort3031",
+                  "tool_name": "search_products_filtered",
+                  "path": "items.2.currency",
+                  "value": "CNY",
+                  "observed_at": null,
+                  "label": "币种",
+                  "display_value": "CNY",
+                  "subject": "帆布收纳包",
+                  "product_id": "873f8a2c-5bc8-59c6-9a44-54256a47b5c7"
+                },
+                {
+                  "tool_call_id": "call_00_8q8Sw3mvdGEtlNS4Oort3031",
+                  "tool_name": "search_products_filtered",
+                  "path": "items.0.name",
+                  "value": "随行保温杯",
+                  "observed_at": null,
+                  "label": "商品名称",
+                  "display_value": "随行保温杯",
+                  "subject": "随行保温杯",
+                  "product_id": "4f0e60aa-2bcf-52c7-906f-fa136789e096"
+                },
+                {
+                  "tool_call_id": "call_00_8q8Sw3mvdGEtlNS4Oort3031",
+                  "tool_name": "search_products_filtered",
+                  "path": "items.0.currency",
+                  "value": "CNY",
+                  "observed_at": null,
+                  "label": "币种",
+                  "display_value": "CNY",
+                  "subject": "随行保温杯",
+                  "product_id": "4f0e60aa-2bcf-52c7-906f-fa136789e096"
+                }
+              ],
+              "constraints": {
+                "category": "daily",
+                "currency": "CNY",
+                "exclude_terms": []
+              },
+              "constraint_origin": "model_interpretation",
+              "free_text_support": "unverified",
+              "draft": null,
+              "issues": [
+                "未采用模型解释：包含上次记录不支持的商品承诺、数值或历史声明；已回放上次依据。"
+              ],
+              "subtasks": [],
+              "summary": "以下回放上次记录的推荐依据，不代表对当前需求的新推荐。",
+              "clarification_fields": [],
+              "intent": "explain_recommendation",
+              "recommended_product_id": "4f0e60aa-2bcf-52c7-906f-fa136789e096",
+              "recommendations": [
+                {
+                  "product_id": "4f0e60aa-2bcf-52c7-906f-fa136789e096",
+                  "reason": "若你常随身补水，可优先看这款；公开介绍为适合日常携带的保温杯，99.00元，容量与保温时长尚未提供。",
+                  "fact_refs": [
+                    {
+                      "tool_call_id": "call_00_8q8Sw3mvdGEtlNS4Oort3031",
+                      "path": "items.0.description"
+                    },
+                    {
+                      "tool_call_id": "call_00_8q8Sw3mvdGEtlNS4Oort3031",
+                      "path": "items.0.price_minor"
+                    }
+                  ]
+                },
+                {
+                  "product_id": "873f8a2c-5bc8-59c6-9a44-54256a47b5c7",
+                  "reason": "若你想整理随身小物，可考虑这款；公开介绍为装下随身小物的帆布包，119.00元，尺寸与内部分隔尚未提供。",
+                  "fact_refs": [
+                    {
+                      "tool_call_id": "call_00_8q8Sw3mvdGEtlNS4Oort3031",
+                      "path": "items.2.description"
+                    },
+                    {
+                      "tool_call_id": "call_00_8q8Sw3mvdGEtlNS4Oort3031",
+                      "path": "items.2.price_minor"
+                    }
+                  ]
+                },
+                {
+                  "product_id": "41644b90-9415-5fd6-a3e2-1bb19435dc25",
+                  "reason": "若有随身备伞的需要，可看这款；公开介绍为方便收纳的轻巧雨伞，79.00元，防风等级与伞面尺寸尚未提供。",
+                  "fact_refs": [
+                    {
+                      "tool_call_id": "call_00_8q8Sw3mvdGEtlNS4Oort3031",
+                      "path": "items.3.description"
+                    },
+                    {
+                      "tool_call_id": "call_00_8q8Sw3mvdGEtlNS4Oort3031",
+                      "path": "items.3.price_minor"
+                    }
+                  ]
+                },
+                {
+                  "product_id": "c1a2331e-b635-57f7-bee5-ebfe3d452e86",
+                  "reason": "若你希望改善室内气味，可考虑这款；公开介绍为简洁外形的家用扩香器，149.00元，香型与留香时长尚未提供。",
+                  "fact_refs": [
+                    {
+                      "tool_call_id": "call_00_8q8Sw3mvdGEtlNS4Oort3031",
+                      "path": "items.1.description"
+                    },
+                    {
+                      "tool_call_id": "call_00_8q8Sw3mvdGEtlNS4Oort3031",
+                      "path": "items.1.price_minor"
+                    }
+                  ]
+                }
+              ],
+              "comparison_details": null,
+              "recommendation_source_run_id": "4eb2a98d-6132-4cb7-a7d8-03275d74f532",
+              "recommendation_count_mode": "unlimited",
+              "selected_product_id": null,
+              "selected_order_no": null,
+              "recommendation_reasons": [
+                "若你常随身补水，可优先看这款；公开介绍为适合日常携带的保温杯，99.00元，容量与保温时长尚未提供。",
+                "若你想整理随身小物，可考虑这款；公开介绍为装下随身小物的帆布包，119.00元，尺寸与内部分隔尚未提供。",
+                "若有随身备伞的需要，可看这款；公开介绍为方便收纳的轻巧雨伞，79.00元，防风等级与伞面尺寸尚未提供。",
+                "若你希望改善室内气味，可考虑这款；公开介绍为简洁外形的家用扩香器，149.00元，香型与留香时长尚未提供。"
+              ],
+              "assumptions": {},
+              "preference_fields": [],
+              "next_question": null,
+              "answer_origin": "fallback"
+            }
+          }
+        ],
+        "truncated": false
+      },
+      "answer": "以下回放上次记录的推荐依据，不代表对当前需求的新推荐。\n\n1. **随行保温杯**：上次的理由是「若你常随身补水，可优先看这款；公开介绍为适合日常携带的保温杯，99.00元，容量与保温时长尚未提供。」\n\n2. **帆布收纳包**：上次的理由是「若你想整理随身小物，可考虑这款；公开介绍为装下随身小物的帆布包，119.00元，尺寸与内部分隔尚未提供。」\n\n3. **折叠雨伞**：上次的理由是「若有随身备伞的需要，可看这款；公开介绍为方便收纳的轻巧雨伞，79.00元，防风等级与伞面尺寸尚未提供。」\n\n4. **香氛扩香器**：上次的理由是「若你希望改善室内气味，可考虑这款；公开介绍为简洁外形的家用扩香器，149.00元，香型与留香时长尚未提供。」"
+    }
+  ],
+  "original_public": [
+    "{\n  \"outcome\": \"answer\",\n  \"content\": \"以下按你指定的那份清单的原顺序说明当时的取舍：那次撤回了对雨伞的排除，只保留每件130元上限，因此清单只列出这两款。两件分工不同：一件解决随身补水，一件应对随身备伞；当时两款报价分别为99.00元和79.00元，都在当时的130元限价内。这里只回顾当时的公开介绍与理由，没有重新挑选，也没有把130元上限重新加回到你现在的条件里；当前价格和库存如需确认，可另行查询。\",\n  \"facts\": [],\n  \"recommendations\": [\n    {\n      \"product_id\": \"4f0e60aa-2bcf-52c7-906f-fa136789e096\",\n      \"reason\": \"当时把它排在第一，是因为它对应随身喝水这一日常用途；公开介绍写明“适合日常携带的保温杯”，当时报价99.00元，在每件130元的限价内。若你常随身补水，这类随身杯更贴合；容量与保温时长当时未提供。\",\n      \"fact_refs\": [\n        {\n          \"tool_call_id\": \"call_00_8q8Sw3mvdGEtlNS4Oort3031\",\n          \"path\": \"items.0.description\"\n        },\n        {\n          \"tool_call_id\": \"call_00_8q8Sw3mvdGEtlNS4Oort3031\",\n          \"path\": \"items.0.price_minor\"\n        }\n      ]\n    },\n    {\n      \"product_id\": \"41644b90-9415-5fd6-a3e2-1bb19435dc25\",\n      \"reason\": \"当时把它排在第二，是因为它补上清单中“随身备伞”的用途，和随身杯不重复；公开介绍为“方便收纳的轻巧雨伞”，当时报价79.00元，也在限价内。若你有随身带伞的需要，这款更实用；防风等级与伞面尺寸当时未提供。\",\n      \"fact_refs\": [\n        {\n          \"tool_call_id\": \"call_00_8q8Sw3mvdGEtlNS4Oort3031\",\n          \"path\": \"items.3.description\"\n        },\n        {\n          \"tool_call_id\": \"call_00_8q8Sw3mvdGEtlNS4Oort3031\",\n          \"path\": \"items.3.price_minor\"\n        }\n      ]\n    }\n  ],\n  \"next_question\": null,\n  \"dialogue\": {\n    \"decision_version\": 2,\n    \"intent\": \"explain_recommendation\",\n    \"updates\": {},\n    \"evidence\": {},\n    \"evidence_source\": \"current_user_message\",\n    \"answer_scope\": \"recommendations\",\n    \"revision_mode\": null,\n    \"revision_reference\": null,\n    \"revision_target\": null,\n    \"selection\": null,\n    \"count_mode\": null\n  }\n}",
+    "{\"outcome\":\"answer\",\"content\":\"按那份清单的原顺序回顾：当时保留每件130元上限，同时撤销了对雨伞的排除，所以这份清单只列出这两款。它们分别对应随身补水和随身备伞两种日常用途；容量、保温时长、防风等级和伞面尺寸当时都没有提供。这里只解释当时的取舍，没有重新挑选，也不把当时的预算上限当成你现在的条件。\",\"facts\":[],\"recommendations\":[{\"product_id\":\"4f0e60aa-2bcf-52c7-906f-fa136789e096\",\"reason\":\"当时排第一，因为它对应随身补水：公开介绍为适合日常携带的保温杯，当时99.00元，在每件130元限内；容量与保温时长未提供。\",\"fact_refs\":[{\"tool_call_id\":\"call_00_8q8Sw3mvdGEtlNS4Oort3031\",\"path\":\"items.0.description\"},{\"tool_call_id\":\"call_00_8q8Sw3mvdGEtlNS4Oort3031\",\"path\":\"items.0.price_minor\"}]},{\"product_id\":\"41644b90-9415-5fd6-a3e2-1bb19435dc25\",\"reason\":\"当时排第二，因为它补上随身备伞的用途、不与水杯重复：公开介绍为方便收纳的轻巧雨伞，当时79.00元，也在130元限内；防风等级与伞面尺寸未提供。\",\"fact_refs\":[{\"tool_call_id\":\"call_00_8q8Sw3mvdGEtlNS4Oort3031\",\"path\":\"items.3.description\"},{\"tool_call_id\":\"call_00_8q8Sw3mvdGEtlNS4Oort3031\",\"path\":\"items.3.price_minor\"}]}],\"next_question\":null,\"dialogue\":{\"decision_version\":2,\"intent\":\"explain_recommendation\",\"updates\":{},\"evidence\":{},\"evidence_source\":\"current_user_message\",\"revision_mode\":null,\"revision_reference\":null,\"revision_target\":null,\"answer_scope\":\"recommendations\"}}"
+  ]
+}

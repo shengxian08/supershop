@@ -1,0 +1,9 @@
+# ADR-012：仅在完成轮次之间恢复
+
+接受：Session、Run与完成的user/assistant文本保存到PostgreSQL；Runtime仍是一次请求内的有界循环。Application通过SessionStore Port在模型前后使用短事务；数据库唯一约束、Session行锁/version和一个running Run的部分索引保证并发仲裁。
+
+client_request_id只针对只读聊天请求去重，不能描述成支付/退款的副作用幂等。已完成请求可重放，进行中返回冲突；摘要不一致拒绝。隐藏reasoning、工具Observation、Provider continuation不持久化。
+
+启动扫描只中断超过明确执行截止时间的running记录；其他实例可能仍在执行的记录保持busy，后续准入重复检查截止时间。终态提交使用状态/version/deadline护栏防止迟到执行覆盖。正常取消尽力终止，硬崩溃后不会伪造恢复成功，不提供模型步骤级resume。
+
+内容和上下文以字节/轮次数有界；独立显式维护命令清除保留期外非活跃Session，无额外队列/worker。数据库中的会话正文属于业务数据，必须受访问与备份保留策略控制。

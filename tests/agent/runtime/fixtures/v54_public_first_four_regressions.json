@@ -1,0 +1,1134 @@
+{
+  "provenance": {
+    "scope": "Only the four executed and exposed public V53 turns; no unseen input or oracle fields",
+    "inputs": {
+      "D:/Docker/shopping-dialogue-20261015/acceptance-v53-v6-first/holdout-v6-01-01.json": "07bb1b97837ea10fbe2bbdb9a49c9b944309d20dc277d8e6bdf415b749c7b19f",
+      "D:/Docker/shopping-dialogue-20261015/acceptance-v53-v6-first/holdout-v6-01-02.json": "0752f17877f6a1d28b09bd9cf3acab9b06d1a59d4062869b3a88c798e27152ae",
+      "D:/Docker/shopping-dialogue-20261015/acceptance-v53-v6-first/holdout-v6-01-03.json": "4e9e0913091948c3a430c58b0080ad9c5ca1a611b7c1d1f6270dd862d9aa63b1",
+      "D:/Docker/shopping-dialogue-20261015/acceptance-v53-v6-first/holdout-v6-01-04.json": "4cae4592a474e861c28b6d85bc7c3395e15bbc7ca0b103edd7e6b0138d1722d8",
+      "D:/Docker/shopping-dialogue-20261015/evidence/acceptance-v53-v6-first-public/all-public-responses.json": "6b720f4139bc36710cee2db6388d42fc55d254df181eea1679ea7e60156740d4"
+    },
+    "observation_notice": "The first search observation is reconstructed from public step cards plus public catalog descriptions at the same positions, not an original ToolSuccess wire. Exact public requests/answer text are unchanged."
+  },
+  "initial": {
+    "message": "你知道我平常的使用习惯吗？这次先想给周末短途出门备两件随身小物，每件不超过400元，不要香氛。不了解我的习惯就直接说明，按这个用途给我两件通用的初选就行，排个顺序，说说理由。",
+    "request": {
+      "tool_call_id": "call_00_78e3XtdR9pnPMb95CkPr6662",
+      "name": "search_products_filtered",
+      "arguments": {
+        "query": "",
+        "preferred_use_case": "travel",
+        "max_price_minor": 40000,
+        "currency": "CNY",
+        "exclude_terms": [
+          "香氛"
+        ],
+        "available_only": true,
+        "limit": 20,
+        "dialogue": {
+          "decision_version": 2,
+          "intent": "recommend",
+          "updates": {
+            "preferred_use_case": "travel",
+            "max_price_minor": 40000,
+            "currency": "CNY",
+            "exclude_terms": [
+              "香氛"
+            ],
+            "requested_count": 2
+          },
+          "evidence": {},
+          "evidence_source": "current_user_message",
+          "revision_mode": null,
+          "revision_reference": null,
+          "revision_target": null,
+          "answer_scope": "recommendations"
+        }
+      }
+    },
+    "native_answer": "{\"outcome\":\"answer\",\"content\":\"我不了解你平常的使用习惯，这次只按“周末短途出门、每件400元以内、不要香氛”做了两件通用初选，按下面的顺序看即可。\",\"facts\":[],\"recommendations\":[{\"product_id\":\"def79e94-6884-5143-9878-fbcaaa20429b\",\"reason\":\"若你短途出门想听音乐或播客，可先看这款；公开介绍标注适用通勤、运动和旅行，入耳式、重46克、续航24小时，价格199元。\",\"fact_refs\":[{\"tool_call_id\":\"call_00_78e3XtdR9pnPMb95CkPr6662\",\"path\":\"items.1.description\"},{\"tool_call_id\":\"call_00_78e3XtdR9pnPMb95CkPr6662\",\"path\":\"items.1.specifications.use_cases.2\"},{\"tool_call_id\":\"call_00_78e3XtdR9pnPMb95CkPr6662\",\"path\":\"items.1.specifications.weight_g\"},{\"tool_call_id\":\"call_00_78e3XtdR9pnPMb95CkPr6662\",\"path\":\"items.1.price_minor\"}]},{\"product_id\":\"873f8a2c-5bc8-59c6-9a44-54256a47b5c7\",\"reason\":\"若你想把充电线、证件等随身小物集中收好，可考虑这款；公开介绍为装下随身小物的帆布包，价格119元，帆布以外的材质比例尚未提供。\",\"fact_refs\":[{\"tool_call_id\":\"call_00_78e3XtdR9pnPMb95CkPr6662\",\"path\":\"items.5.description\"},{\"tool_call_id\":\"call_00_78e3XtdR9pnPMb95CkPr6662\",\"path\":\"items.5.price_minor\"}]}],\"next_question\":null}",
+    "observed_presentation": {
+      "version": 1,
+      "blocks": [
+        {
+          "kind": "product_search",
+          "data": {
+            "items": [
+              {
+                "product_id": "def79e94-6884-5143-9878-fbcaaa20429b",
+                "sku": "PF-DIG-HEADPHONES-IN-EAR-01",
+                "name": "随行入耳耳机（合成样品）",
+                "price_minor": 19900,
+                "currency": "CNY",
+                "specifications": {
+                  "product_type": "headphones",
+                  "wearing_style": "in_ear",
+                  "weight_g": 46,
+                  "battery_hours": 24,
+                  "noise_cancelling": true,
+                  "use_cases": [
+                    "commute",
+                    "sport",
+                    "travel"
+                  ],
+                  "source": "synthetic demo specifications"
+                },
+                "available": 24,
+                "observed_at": "2026-10-18T07:39:37.110704Z",
+                "images": [
+                  {
+                    "asset_id": "ad5edc4c-f61f-4030-8a26-ecea1b2c1991",
+                    "alt": "白色入耳耳机与充电盒实物照片（合成样品示意图）"
+                  }
+                ]
+              },
+              {
+                "product_id": "873f8a2c-5bc8-59c6-9a44-54256a47b5c7",
+                "sku": "PF-DAILY-TOTE-01",
+                "name": "帆布收纳包",
+                "price_minor": 11900,
+                "currency": "CNY",
+                "specifications": {
+                  "product_type": null,
+                  "wearing_style": null,
+                  "weight_g": null,
+                  "battery_hours": null,
+                  "noise_cancelling": null,
+                  "use_cases": [],
+                  "source": null
+                },
+                "available": 24,
+                "observed_at": "2026-10-18T07:39:37.110704Z",
+                "images": [
+                  {
+                    "asset_id": "98ebcb48-a06b-4a3b-89f4-bf226cc7f5ed",
+                    "alt": "木凳上的原色帆布收纳包"
+                  }
+                ]
+              }
+            ],
+            "has_more": false,
+            "next_offset": null,
+            "display_mode": "recommendation"
+          }
+        },
+        {
+          "kind": "agent_task",
+          "data": {
+            "task_mode": "shopping",
+            "outcome": "verified",
+            "facts": [
+              {
+                "tool_call_id": "call_00_78e3XtdR9pnPMb95CkPr6662",
+                "tool_name": "search_products_filtered",
+                "path": "items.1.description",
+                "value": "作品集合成入耳耳机样品；降噪、重量和续航为演示规格，适用场景含运动和通勤。",
+                "observed_at": null,
+                "label": "商品说明",
+                "display_value": "作品集合成入耳耳机样品；降噪、重量和续航为演示规格，适用场景含运动和通勤。",
+                "subject": "随行入耳耳机（合成样品）",
+                "product_id": "def79e94-6884-5143-9878-fbcaaa20429b"
+              },
+              {
+                "tool_call_id": "call_00_78e3XtdR9pnPMb95CkPr6662",
+                "tool_name": "search_products_filtered",
+                "path": "items.1.specifications.use_cases.2",
+                "value": "travel",
+                "observed_at": null,
+                "label": "已核对信息",
+                "display_value": "travel",
+                "subject": "随行入耳耳机（合成样品）",
+                "product_id": "def79e94-6884-5143-9878-fbcaaa20429b"
+              },
+              {
+                "tool_call_id": "call_00_78e3XtdR9pnPMb95CkPr6662",
+                "tool_name": "search_products_filtered",
+                "path": "items.1.specifications.weight_g",
+                "value": 46,
+                "observed_at": null,
+                "label": "重量",
+                "display_value": "46 克",
+                "subject": "随行入耳耳机（合成样品）",
+                "product_id": "def79e94-6884-5143-9878-fbcaaa20429b"
+              },
+              {
+                "tool_call_id": "call_00_78e3XtdR9pnPMb95CkPr6662",
+                "tool_name": "search_products_filtered",
+                "path": "items.1.price_minor",
+                "value": 19900,
+                "observed_at": null,
+                "label": "当前售价",
+                "display_value": "199.00 元",
+                "subject": "随行入耳耳机（合成样品）",
+                "product_id": "def79e94-6884-5143-9878-fbcaaa20429b"
+              },
+              {
+                "tool_call_id": "call_00_78e3XtdR9pnPMb95CkPr6662",
+                "tool_name": "search_products_filtered",
+                "path": "items.5.description",
+                "value": "装下随身小物的帆布包。",
+                "observed_at": null,
+                "label": "商品说明",
+                "display_value": "装下随身小物的帆布包。",
+                "subject": "帆布收纳包",
+                "product_id": "873f8a2c-5bc8-59c6-9a44-54256a47b5c7"
+              },
+              {
+                "tool_call_id": "call_00_78e3XtdR9pnPMb95CkPr6662",
+                "tool_name": "search_products_filtered",
+                "path": "items.5.price_minor",
+                "value": 11900,
+                "observed_at": null,
+                "label": "当前售价",
+                "display_value": "119.00 元",
+                "subject": "帆布收纳包",
+                "product_id": "873f8a2c-5bc8-59c6-9a44-54256a47b5c7"
+              },
+              {
+                "tool_call_id": "call_00_78e3XtdR9pnPMb95CkPr6662",
+                "tool_name": "search_products_filtered",
+                "path": "items.1.available",
+                "value": 24,
+                "observed_at": null,
+                "label": "可用库存",
+                "display_value": "24",
+                "subject": "随行入耳耳机（合成样品）",
+                "product_id": "def79e94-6884-5143-9878-fbcaaa20429b"
+              },
+              {
+                "tool_call_id": "call_00_78e3XtdR9pnPMb95CkPr6662",
+                "tool_name": "search_products_filtered",
+                "path": "items.1.specifications.wearing_style",
+                "value": "in_ear",
+                "observed_at": null,
+                "label": "佩戴方式",
+                "display_value": "入耳式",
+                "subject": "随行入耳耳机（合成样品）",
+                "product_id": "def79e94-6884-5143-9878-fbcaaa20429b"
+              },
+              {
+                "tool_call_id": "call_00_78e3XtdR9pnPMb95CkPr6662",
+                "tool_name": "search_products_filtered",
+                "path": "items.1.specifications.battery_hours",
+                "value": 24,
+                "observed_at": null,
+                "label": "续航",
+                "display_value": "24 小时",
+                "subject": "随行入耳耳机（合成样品）",
+                "product_id": "def79e94-6884-5143-9878-fbcaaa20429b"
+              },
+              {
+                "tool_call_id": "call_00_78e3XtdR9pnPMb95CkPr6662",
+                "tool_name": "search_products_filtered",
+                "path": "items.1.specifications.noise_cancelling",
+                "value": true,
+                "observed_at": null,
+                "label": "主动降噪",
+                "display_value": "是",
+                "subject": "随行入耳耳机（合成样品）",
+                "product_id": "def79e94-6884-5143-9878-fbcaaa20429b"
+              },
+              {
+                "tool_call_id": "call_00_78e3XtdR9pnPMb95CkPr6662",
+                "tool_name": "search_products_filtered",
+                "path": "items.1.specifications.source",
+                "value": "synthetic demo specifications",
+                "observed_at": null,
+                "label": "资料来源",
+                "display_value": "synthetic demo specifications",
+                "subject": "随行入耳耳机（合成样品）",
+                "product_id": "def79e94-6884-5143-9878-fbcaaa20429b"
+              },
+              {
+                "tool_call_id": "call_00_78e3XtdR9pnPMb95CkPr6662",
+                "tool_name": "search_products_filtered",
+                "path": "items.5.available",
+                "value": 24,
+                "observed_at": null,
+                "label": "可用库存",
+                "display_value": "24",
+                "subject": "帆布收纳包",
+                "product_id": "873f8a2c-5bc8-59c6-9a44-54256a47b5c7"
+              },
+              {
+                "tool_call_id": "call_00_78e3XtdR9pnPMb95CkPr6662",
+                "tool_name": "search_products_filtered",
+                "path": "items.5.name",
+                "value": "帆布收纳包",
+                "observed_at": null,
+                "label": "商品名称",
+                "display_value": "帆布收纳包",
+                "subject": "帆布收纳包",
+                "product_id": "873f8a2c-5bc8-59c6-9a44-54256a47b5c7"
+              },
+              {
+                "tool_call_id": "call_00_78e3XtdR9pnPMb95CkPr6662",
+                "tool_name": "search_products_filtered",
+                "path": "items.5.currency",
+                "value": "CNY",
+                "observed_at": null,
+                "label": "币种",
+                "display_value": "CNY",
+                "subject": "帆布收纳包",
+                "product_id": "873f8a2c-5bc8-59c6-9a44-54256a47b5c7"
+              },
+              {
+                "tool_call_id": "call_00_78e3XtdR9pnPMb95CkPr6662",
+                "tool_name": "search_products_filtered",
+                "path": "items.1.name",
+                "value": "随行入耳耳机（合成样品）",
+                "observed_at": null,
+                "label": "商品名称",
+                "display_value": "随行入耳耳机（合成样品）",
+                "subject": "随行入耳耳机（合成样品）",
+                "product_id": "def79e94-6884-5143-9878-fbcaaa20429b"
+              },
+              {
+                "tool_call_id": "call_00_78e3XtdR9pnPMb95CkPr6662",
+                "tool_name": "search_products_filtered",
+                "path": "items.1.currency",
+                "value": "CNY",
+                "observed_at": null,
+                "label": "币种",
+                "display_value": "CNY",
+                "subject": "随行入耳耳机（合成样品）",
+                "product_id": "def79e94-6884-5143-9878-fbcaaa20429b"
+              }
+            ],
+            "constraints": {
+              "currency": "CNY",
+              "use_case": "travel",
+              "exclude_terms": [
+                "香氛"
+              ],
+              "max_price_minor": 40000
+            },
+            "constraint_origin": "model_interpretation",
+            "free_text_support": "unverified",
+            "draft": null,
+            "issues": [
+              "未采用模型开场中的无依据声明；已保留核对通过的商品、顺序和逐件理由。"
+            ],
+            "subtasks": [],
+            "summary": "已按当前条件核对以下2款商品，逐件推荐依据如下。",
+            "clarification_fields": [],
+            "intent": "recommend",
+            "recommended_product_id": "def79e94-6884-5143-9878-fbcaaa20429b",
+            "recommendations": [
+              {
+                "product_id": "def79e94-6884-5143-9878-fbcaaa20429b",
+                "reason": "若你短途出门想听音乐或播客，可先看这款；公开介绍标注适用通勤、运动和旅行，入耳式、重46克、续航24小时，价格199元。",
+                "fact_refs": [
+                  {
+                    "tool_call_id": "call_00_78e3XtdR9pnPMb95CkPr6662",
+                    "path": "items.1.description"
+                  },
+                  {
+                    "tool_call_id": "call_00_78e3XtdR9pnPMb95CkPr6662",
+                    "path": "items.1.specifications.use_cases.2"
+                  },
+                  {
+                    "tool_call_id": "call_00_78e3XtdR9pnPMb95CkPr6662",
+                    "path": "items.1.specifications.weight_g"
+                  },
+                  {
+                    "tool_call_id": "call_00_78e3XtdR9pnPMb95CkPr6662",
+                    "path": "items.1.price_minor"
+                  }
+                ]
+              },
+              {
+                "product_id": "873f8a2c-5bc8-59c6-9a44-54256a47b5c7",
+                "reason": "若你想把充电线、证件等随身小物集中收好，可考虑这款；公开介绍为装下随身小物的帆布包，价格119元，帆布以外的材质比例尚未提供。",
+                "fact_refs": [
+                  {
+                    "tool_call_id": "call_00_78e3XtdR9pnPMb95CkPr6662",
+                    "path": "items.5.description"
+                  },
+                  {
+                    "tool_call_id": "call_00_78e3XtdR9pnPMb95CkPr6662",
+                    "path": "items.5.price_minor"
+                  }
+                ]
+              }
+            ],
+            "comparison_details": null,
+            "recommendation_source_run_id": "5a7c5062-211f-4261-abd1-396e6753078e",
+            "recommendation_count_mode": "specified",
+            "requested_recommendation_count": 2,
+            "selected_product_id": null,
+            "selected_order_no": null,
+            "recommendation_reasons": [
+              "若你短途出门想听音乐或播客，可先看这款；公开介绍标注适用通勤、运动和旅行，入耳式、重46克、续航24小时，价格199元。",
+              "若你想把充电线、证件等随身小物集中收好，可考虑这款；公开介绍为装下随身小物的帆布包，价格119元，帆布以外的材质比例尚未提供。"
+            ],
+            "assumptions": {},
+            "preference_fields": [
+              "use_case"
+            ],
+            "next_question": null,
+            "answer_origin": "fallback"
+          }
+        }
+      ],
+      "truncated": false
+    },
+    "reconstructed_observation": {
+      "status": "success",
+      "tool_call_id": "call_00_78e3XtdR9pnPMb95CkPr6662",
+      "tool_name": "search_products_filtered",
+      "output": {
+        "items": [
+          {
+            "product_id": "65850e25-7864-5005-9c68-ccfb0ab0b3b4",
+            "sku": "PF-DIG-HEADPHONES-TRAVEL-01",
+            "name": "旅途头戴降噪耳机（合成样品）",
+            "price_minor": 34900,
+            "currency": "CNY",
+            "specifications": {
+              "product_type": "headphones",
+              "wearing_style": "over_ear",
+              "weight_g": 265,
+              "battery_hours": 48,
+              "noise_cancelling": true,
+              "use_cases": [
+                "commute",
+                "office",
+                "travel"
+              ],
+              "source": "synthetic demo specifications"
+            },
+            "available": 24,
+            "observed_at": "2026-10-18T07:39:37.110704Z",
+            "images": [
+              {
+                "asset_id": "62b0071b-6c61-4399-962c-7a730d0612ce",
+                "alt": "深色头戴耳机实物照片（合成样品示意图）"
+              }
+            ],
+            "description": "作品集合成耳机样品；降噪、重量和续航为演示规格，适用场景含通勤和旅行。"
+          },
+          {
+            "product_id": "def79e94-6884-5143-9878-fbcaaa20429b",
+            "sku": "PF-DIG-HEADPHONES-IN-EAR-01",
+            "name": "随行入耳耳机（合成样品）",
+            "price_minor": 19900,
+            "currency": "CNY",
+            "specifications": {
+              "product_type": "headphones",
+              "wearing_style": "in_ear",
+              "weight_g": 46,
+              "battery_hours": 24,
+              "noise_cancelling": true,
+              "use_cases": [
+                "commute",
+                "sport",
+                "travel"
+              ],
+              "source": "synthetic demo specifications"
+            },
+            "available": 24,
+            "observed_at": "2026-10-18T07:39:37.110704Z",
+            "images": [
+              {
+                "asset_id": "ad5edc4c-f61f-4030-8a26-ecea1b2c1991",
+                "alt": "白色入耳耳机与充电盒实物照片（合成样品示意图）"
+              }
+            ],
+            "description": "作品集合成入耳耳机样品；降噪、重量和续航为演示规格，适用场景含运动和通勤。"
+          },
+          {
+            "product_id": "6277b01a-f08d-50b6-92f7-e3ccf162b3a0",
+            "sku": "PF-DIG-HEADPHONES-LIGHT-01",
+            "name": "轻行头戴耳机（合成样品）",
+            "price_minor": 24900,
+            "currency": "CNY",
+            "specifications": {
+              "product_type": "headphones",
+              "wearing_style": "over_ear",
+              "weight_g": 210,
+              "battery_hours": 32,
+              "noise_cancelling": false,
+              "use_cases": [
+                "commute",
+                "office",
+                "travel"
+              ],
+              "source": "synthetic demo specifications"
+            },
+            "available": 23,
+            "observed_at": "2026-10-18T07:39:37.110704Z",
+            "images": [
+              {
+                "asset_id": "1d91b00f-514f-46c4-a508-78989df6e6f3",
+                "alt": "浅色头戴耳机实物照片（合成样品示意图）"
+              }
+            ],
+            "description": "作品集合成耳机样品；重量和续航为筛选与比较使用的演示规格。"
+          },
+          {
+            "product_id": "d3bc6907-770a-5eed-853f-35a0974c2204",
+            "sku": "PF-DIG-SPEAKER-01",
+            "name": "便携蓝牙音箱",
+            "price_minor": 21900,
+            "currency": "CNY",
+            "specifications": {
+              "product_type": null,
+              "wearing_style": null,
+              "weight_g": null,
+              "battery_hours": null,
+              "noise_cancelling": null,
+              "use_cases": [],
+              "source": null
+            },
+            "available": 24,
+            "observed_at": "2026-10-18T07:39:37.110704Z",
+            "images": [
+              {
+                "asset_id": "bedc065f-4476-4230-8744-2fb74ba9f235",
+                "alt": "深灰色便携蓝牙音箱"
+              }
+            ],
+            "description": "轻巧随行的无线音箱。"
+          },
+          {
+            "product_id": "4f0e60aa-2bcf-52c7-906f-fa136789e096",
+            "sku": "PF-DAILY-CUP-01",
+            "name": "随行保温杯",
+            "price_minor": 9900,
+            "currency": "CNY",
+            "specifications": {
+              "product_type": null,
+              "wearing_style": null,
+              "weight_g": null,
+              "battery_hours": null,
+              "noise_cancelling": null,
+              "use_cases": [],
+              "source": null
+            },
+            "available": 22,
+            "observed_at": "2026-10-18T07:39:37.110704Z",
+            "images": [
+              {
+                "asset_id": "d917262c-253d-4dc3-91e9-1d73e3a90696",
+                "alt": "带盖米白色随行保温杯"
+              }
+            ],
+            "description": "适合日常携带的保温杯。"
+          },
+          {
+            "product_id": "873f8a2c-5bc8-59c6-9a44-54256a47b5c7",
+            "sku": "PF-DAILY-TOTE-01",
+            "name": "帆布收纳包",
+            "price_minor": 11900,
+            "currency": "CNY",
+            "specifications": {
+              "product_type": null,
+              "wearing_style": null,
+              "weight_g": null,
+              "battery_hours": null,
+              "noise_cancelling": null,
+              "use_cases": [],
+              "source": null
+            },
+            "available": 24,
+            "observed_at": "2026-10-18T07:39:37.110704Z",
+            "images": [
+              {
+                "asset_id": "98ebcb48-a06b-4a3b-89f4-bf226cc7f5ed",
+                "alt": "木凳上的原色帆布收纳包"
+              }
+            ],
+            "description": "装下随身小物的帆布包。"
+          },
+          {
+            "product_id": "41644b90-9415-5fd6-a3e2-1bb19435dc25",
+            "sku": "PF-DAILY-UMBRELLA-01",
+            "name": "折叠雨伞",
+            "price_minor": 7900,
+            "currency": "CNY",
+            "specifications": {
+              "product_type": null,
+              "wearing_style": null,
+              "weight_g": null,
+              "battery_hours": null,
+              "noise_cancelling": null,
+              "use_cases": [],
+              "source": null
+            },
+            "available": 24,
+            "observed_at": "2026-10-18T07:39:37.110704Z",
+            "images": [
+              {
+                "asset_id": "95d258b4-2e5c-4ff7-a82c-e7952d317d18",
+                "alt": "收拢的鼠尾草绿折叠雨伞"
+              }
+            ],
+            "description": "方便收纳的轻巧雨伞。"
+          },
+          {
+            "product_id": "67e6645c-3737-55af-a030-4d05e431d1a6",
+            "sku": "PF-DIG-CHARGER-01",
+            "name": "无线充电支架",
+            "price_minor": 13900,
+            "currency": "CNY",
+            "specifications": {
+              "product_type": null,
+              "wearing_style": null,
+              "weight_g": null,
+              "battery_hours": null,
+              "noise_cancelling": null,
+              "use_cases": [],
+              "source": null
+            },
+            "available": 24,
+            "observed_at": "2026-10-18T07:39:37.110704Z",
+            "images": [
+              {
+                "asset_id": "0a3464aa-0418-42fa-9da1-cb7ad8ddb75c",
+                "alt": "米白色无线充电支架"
+              }
+            ],
+            "description": "为桌面留出清爽空间。"
+          },
+          {
+            "product_id": "2fe8b1fe-54b2-513c-beba-b6a9cccd9346",
+            "sku": "PF-DIG-KEYBOARD-01",
+            "name": "桌面机械键盘",
+            "price_minor": 39900,
+            "currency": "CNY",
+            "specifications": {
+              "product_type": null,
+              "wearing_style": null,
+              "weight_g": null,
+              "battery_hours": null,
+              "noise_cancelling": null,
+              "use_cases": [],
+              "source": null
+            },
+            "available": 24,
+            "observed_at": "2026-10-18T07:39:37.110704Z",
+            "images": [
+              {
+                "asset_id": "bc9b0e79-8944-4385-b0c2-19544211156b",
+                "alt": "米白色与鼠尾草绿机械键盘"
+              }
+            ],
+            "description": "适合桌面工作与书写的键盘。"
+          },
+          {
+            "product_id": "691d8d26-0219-56a4-a2af-1b36d7f10ad8",
+            "sku": "PF-HOME-CUSHION-01",
+            "name": "亚麻靠枕",
+            "price_minor": 8900,
+            "currency": "CNY",
+            "specifications": {
+              "product_type": null,
+              "wearing_style": null,
+              "weight_g": null,
+              "battery_hours": null,
+              "noise_cancelling": null,
+              "use_cases": [],
+              "source": null
+            },
+            "available": 24,
+            "observed_at": "2026-10-18T07:39:37.110704Z",
+            "images": [
+              {
+                "asset_id": "b0c3f754-5ace-4946-a0c4-2056d56916ec",
+                "alt": "沙发上的原色亚麻靠枕"
+              }
+            ],
+            "description": "自然触感的居家靠枕。"
+          },
+          {
+            "product_id": "71568b0f-d6ad-5bcb-bd25-69d6a5128ba4",
+            "sku": "PF-HOME-LAMP-01",
+            "name": "暖光阅读台灯",
+            "price_minor": 18900,
+            "currency": "CNY",
+            "specifications": {
+              "product_type": null,
+              "wearing_style": null,
+              "weight_g": null,
+              "battery_hours": null,
+              "noise_cancelling": null,
+              "use_cases": [],
+              "source": null
+            },
+            "available": 24,
+            "observed_at": "2026-10-18T07:39:37.110704Z",
+            "images": [
+              {
+                "asset_id": "6af9aea6-1ff3-448c-85da-45fe4f1088ec",
+                "alt": "亮着暖光的米白色阅读台灯"
+              }
+            ],
+            "description": "柔和光线陪伴阅读。"
+          },
+          {
+            "product_id": "1c8147e7-549c-5dd8-b250-7a50b9520995",
+            "sku": "PF-HOME-VASE-01",
+            "name": "陶瓷花瓶",
+            "price_minor": 12900,
+            "currency": "CNY",
+            "specifications": {
+              "product_type": null,
+              "wearing_style": null,
+              "weight_g": null,
+              "battery_hours": null,
+              "noise_cancelling": null,
+              "use_cases": [],
+              "source": null
+            },
+            "available": 24,
+            "observed_at": "2026-10-18T07:39:37.110704Z",
+            "images": [
+              {
+                "asset_id": "7a12c226-2f13-4750-8431-9387831cec81",
+                "alt": "木桌上的浅色陶瓷花瓶"
+              }
+            ],
+            "description": "适合单枝花材的陶瓷花瓶。"
+          },
+          {
+            "product_id": "e3000000-0000-4000-8000-000000000001",
+            "sku": "QL-ANC-01",
+            "name": "青岚降噪耳机",
+            "price_minor": 32900,
+            "currency": "CNY",
+            "specifications": {
+              "product_type": null,
+              "wearing_style": null,
+              "weight_g": null,
+              "battery_hours": null,
+              "noise_cancelling": null,
+              "use_cases": [],
+              "source": null
+            },
+            "available": 14,
+            "observed_at": "2026-10-18T07:39:37.110704Z",
+            "images": [
+              {
+                "asset_id": "6d7d1ae7-23a3-48ee-aaf5-93e0c084e75c",
+                "alt": "鼠尾草绿头戴式降噪耳机商品图"
+              }
+            ],
+            "description": "用于演示 Agent 查询、购物车提案和受控写入的稳定合成商品。"
+          }
+        ],
+        "has_more": false,
+        "next_offset": null
+      }
+    }
+  },
+  "comparison": {
+    "message": "用刚才改成书桌用途后给我的那份三件推荐，比较第3件和第1件，先放原第3件，再放原第1件。重点说价格、现在有没有货、各自怎样帮我看资料或整理书桌，以及已知的优点和局限，只比较这两件。",
+    "previous_presentation": {
+      "version": 1,
+      "blocks": [
+        {
+          "kind": "product_search",
+          "data": {
+            "items": [
+              {
+                "product_id": "71568b0f-d6ad-5bcb-bd25-69d6a5128ba4",
+                "sku": "PF-HOME-LAMP-01",
+                "name": "暖光阅读台灯",
+                "price_minor": 18900,
+                "currency": "CNY",
+                "specifications": {
+                  "product_type": null,
+                  "wearing_style": null,
+                  "weight_g": null,
+                  "battery_hours": null,
+                  "noise_cancelling": null,
+                  "use_cases": [],
+                  "source": null
+                },
+                "available": 24,
+                "observed_at": "2026-10-18T07:40:11.875409Z",
+                "images": [
+                  {
+                    "asset_id": "6af9aea6-1ff3-448c-85da-45fe4f1088ec",
+                    "alt": "亮着暖光的米白色阅读台灯"
+                  }
+                ]
+              },
+              {
+                "product_id": "67e6645c-3737-55af-a030-4d05e431d1a6",
+                "sku": "PF-DIG-CHARGER-01",
+                "name": "无线充电支架",
+                "price_minor": 13900,
+                "currency": "CNY",
+                "specifications": {
+                  "product_type": null,
+                  "wearing_style": null,
+                  "weight_g": null,
+                  "battery_hours": null,
+                  "noise_cancelling": null,
+                  "use_cases": [],
+                  "source": null
+                },
+                "available": 24,
+                "observed_at": "2026-10-18T07:40:11.875409Z",
+                "images": [
+                  {
+                    "asset_id": "0a3464aa-0418-42fa-9da1-cb7ad8ddb75c",
+                    "alt": "米白色无线充电支架"
+                  }
+                ]
+              },
+              {
+                "product_id": "873f8a2c-5bc8-59c6-9a44-54256a47b5c7",
+                "sku": "PF-DAILY-TOTE-01",
+                "name": "帆布收纳包",
+                "price_minor": 11900,
+                "currency": "CNY",
+                "specifications": {
+                  "product_type": null,
+                  "wearing_style": null,
+                  "weight_g": null,
+                  "battery_hours": null,
+                  "noise_cancelling": null,
+                  "use_cases": [],
+                  "source": null
+                },
+                "available": 24,
+                "observed_at": "2026-10-18T07:40:11.875409Z",
+                "images": [
+                  {
+                    "asset_id": "98ebcb48-a06b-4a3b-89f4-bf226cc7f5ed",
+                    "alt": "木凳上的原色帆布收纳包"
+                  }
+                ]
+              }
+            ],
+            "has_more": false,
+            "next_offset": null,
+            "display_mode": "recommendation"
+          }
+        },
+        {
+          "kind": "agent_task",
+          "data": {
+            "task_mode": "shopping",
+            "outcome": "verified",
+            "facts": [
+              {
+                "tool_call_id": "call_00_unlQcjZgc23QiG6gTNZJ9817",
+                "tool_name": "search_products_filtered",
+                "path": "items.2.name",
+                "value": "暖光阅读台灯",
+                "observed_at": null,
+                "label": "商品名称",
+                "display_value": "暖光阅读台灯",
+                "subject": "暖光阅读台灯",
+                "product_id": "71568b0f-d6ad-5bcb-bd25-69d6a5128ba4"
+              },
+              {
+                "tool_call_id": "call_00_unlQcjZgc23QiG6gTNZJ9817",
+                "tool_name": "search_products_filtered",
+                "path": "items.2.description",
+                "value": "柔和光线陪伴阅读。",
+                "observed_at": null,
+                "label": "商品说明",
+                "display_value": "柔和光线陪伴阅读。",
+                "subject": "暖光阅读台灯",
+                "product_id": "71568b0f-d6ad-5bcb-bd25-69d6a5128ba4"
+              },
+              {
+                "tool_call_id": "call_00_unlQcjZgc23QiG6gTNZJ9817",
+                "tool_name": "search_products_filtered",
+                "path": "items.2.price_minor",
+                "value": 18900,
+                "observed_at": null,
+                "label": "当前售价",
+                "display_value": "189.00 元",
+                "subject": "暖光阅读台灯",
+                "product_id": "71568b0f-d6ad-5bcb-bd25-69d6a5128ba4"
+              },
+              {
+                "tool_call_id": "call_00_unlQcjZgc23QiG6gTNZJ9817",
+                "tool_name": "search_products_filtered",
+                "path": "items.1.name",
+                "value": "无线充电支架",
+                "observed_at": null,
+                "label": "商品名称",
+                "display_value": "无线充电支架",
+                "subject": "无线充电支架",
+                "product_id": "67e6645c-3737-55af-a030-4d05e431d1a6"
+              },
+              {
+                "tool_call_id": "call_00_unlQcjZgc23QiG6gTNZJ9817",
+                "tool_name": "search_products_filtered",
+                "path": "items.1.description",
+                "value": "为桌面留出清爽空间。",
+                "observed_at": null,
+                "label": "商品说明",
+                "display_value": "为桌面留出清爽空间。",
+                "subject": "无线充电支架",
+                "product_id": "67e6645c-3737-55af-a030-4d05e431d1a6"
+              },
+              {
+                "tool_call_id": "call_00_unlQcjZgc23QiG6gTNZJ9817",
+                "tool_name": "search_products_filtered",
+                "path": "items.1.price_minor",
+                "value": 13900,
+                "observed_at": null,
+                "label": "当前售价",
+                "display_value": "139.00 元",
+                "subject": "无线充电支架",
+                "product_id": "67e6645c-3737-55af-a030-4d05e431d1a6"
+              },
+              {
+                "tool_call_id": "call_00_unlQcjZgc23QiG6gTNZJ9817",
+                "tool_name": "search_products_filtered",
+                "path": "items.0.name",
+                "value": "帆布收纳包",
+                "observed_at": null,
+                "label": "商品名称",
+                "display_value": "帆布收纳包",
+                "subject": "帆布收纳包",
+                "product_id": "873f8a2c-5bc8-59c6-9a44-54256a47b5c7"
+              },
+              {
+                "tool_call_id": "call_00_unlQcjZgc23QiG6gTNZJ9817",
+                "tool_name": "search_products_filtered",
+                "path": "items.0.description",
+                "value": "装下随身小物的帆布包。",
+                "observed_at": null,
+                "label": "商品说明",
+                "display_value": "装下随身小物的帆布包。",
+                "subject": "帆布收纳包",
+                "product_id": "873f8a2c-5bc8-59c6-9a44-54256a47b5c7"
+              },
+              {
+                "tool_call_id": "call_00_unlQcjZgc23QiG6gTNZJ9817",
+                "tool_name": "search_products_filtered",
+                "path": "items.0.price_minor",
+                "value": 11900,
+                "observed_at": null,
+                "label": "当前售价",
+                "display_value": "119.00 元",
+                "subject": "帆布收纳包",
+                "product_id": "873f8a2c-5bc8-59c6-9a44-54256a47b5c7"
+              },
+              {
+                "tool_call_id": "call_00_unlQcjZgc23QiG6gTNZJ9817",
+                "tool_name": "search_products_filtered",
+                "path": "items.0.available",
+                "value": 24,
+                "observed_at": null,
+                "label": "可用库存",
+                "display_value": "24",
+                "subject": "帆布收纳包",
+                "product_id": "873f8a2c-5bc8-59c6-9a44-54256a47b5c7"
+              },
+              {
+                "tool_call_id": "call_00_unlQcjZgc23QiG6gTNZJ9817",
+                "tool_name": "search_products_filtered",
+                "path": "items.2.available",
+                "value": 24,
+                "observed_at": null,
+                "label": "可用库存",
+                "display_value": "24",
+                "subject": "暖光阅读台灯",
+                "product_id": "71568b0f-d6ad-5bcb-bd25-69d6a5128ba4"
+              },
+              {
+                "tool_call_id": "call_00_unlQcjZgc23QiG6gTNZJ9817",
+                "tool_name": "search_products_filtered",
+                "path": "items.1.available",
+                "value": 24,
+                "observed_at": null,
+                "label": "可用库存",
+                "display_value": "24",
+                "subject": "无线充电支架",
+                "product_id": "67e6645c-3737-55af-a030-4d05e431d1a6"
+              },
+              {
+                "tool_call_id": "call_00_unlQcjZgc23QiG6gTNZJ9817",
+                "tool_name": "search_products_filtered",
+                "path": "items.1.currency",
+                "value": "CNY",
+                "observed_at": null,
+                "label": "币种",
+                "display_value": "CNY",
+                "subject": "无线充电支架",
+                "product_id": "67e6645c-3737-55af-a030-4d05e431d1a6"
+              },
+              {
+                "tool_call_id": "call_00_unlQcjZgc23QiG6gTNZJ9817",
+                "tool_name": "search_products_filtered",
+                "path": "items.0.currency",
+                "value": "CNY",
+                "observed_at": null,
+                "label": "币种",
+                "display_value": "CNY",
+                "subject": "帆布收纳包",
+                "product_id": "873f8a2c-5bc8-59c6-9a44-54256a47b5c7"
+              },
+              {
+                "tool_call_id": "call_00_unlQcjZgc23QiG6gTNZJ9817",
+                "tool_name": "search_products_filtered",
+                "path": "items.2.currency",
+                "value": "CNY",
+                "observed_at": null,
+                "label": "币种",
+                "display_value": "CNY",
+                "subject": "暖光阅读台灯",
+                "product_id": "71568b0f-d6ad-5bcb-bd25-69d6a5128ba4"
+              }
+            ],
+            "constraints": {
+              "currency": "CNY",
+              "use_case": "home",
+              "exclude_terms": [
+                "香氛",
+                "耳机",
+                "音箱"
+              ],
+              "max_price_minor": 25000
+            },
+            "constraint_origin": "model_interpretation",
+            "free_text_support": "unverified",
+            "draft": null,
+            "issues": [],
+            "subtasks": [],
+            "summary": "按家里固定书桌整理资料、书写的新用途重挑，250元内可核实的桌面相关商品只有这三件，按看资料、桌面顺手、收纳的顺序排列。",
+            "clarification_fields": [],
+            "intent": "revise_recommendation",
+            "recommended_product_id": "71568b0f-d6ad-5bcb-bd25-69d6a5128ba4",
+            "recommendations": [
+              {
+                "product_id": "71568b0f-d6ad-5bcb-bd25-69d6a5128ba4",
+                "reason": "若你晚上在固定书桌看纸质资料，这款公开介绍是柔和光线陪伴阅读，189元；亮度档位与色温尚未提供。",
+                "fact_refs": [
+                  {
+                    "tool_call_id": "call_00_unlQcjZgc23QiG6gTNZJ9817",
+                    "path": "items.2.name"
+                  },
+                  {
+                    "tool_call_id": "call_00_unlQcjZgc23QiG6gTNZJ9817",
+                    "path": "items.2.description"
+                  },
+                  {
+                    "tool_call_id": "call_00_unlQcjZgc23QiG6gTNZJ9817",
+                    "path": "items.2.price_minor"
+                  }
+                ]
+              },
+              {
+                "product_id": "67e6645c-3737-55af-a030-4d05e431d1a6",
+                "reason": "若桌面被手机和线缆占乱，这款公开介绍写明为桌面留出清爽空间，139元；充电规格与适用机型未提供。",
+                "fact_refs": [
+                  {
+                    "tool_call_id": "call_00_unlQcjZgc23QiG6gTNZJ9817",
+                    "path": "items.1.name"
+                  },
+                  {
+                    "tool_call_id": "call_00_unlQcjZgc23QiG6gTNZJ9817",
+                    "path": "items.1.description"
+                  },
+                  {
+                    "tool_call_id": "call_00_unlQcjZgc23QiG6gTNZJ9817",
+                    "path": "items.1.price_minor"
+                  }
+                ]
+              },
+              {
+                "product_id": "873f8a2c-5bc8-59c6-9a44-54256a47b5c7",
+                "reason": "若你想把资料零碎物集中收起，可看这款119元帆布包；但介绍只写装下随身小物，尺寸与隔层未提供，桌上是否好用尚未确认。",
+                "fact_refs": [
+                  {
+                    "tool_call_id": "call_00_unlQcjZgc23QiG6gTNZJ9817",
+                    "path": "items.0.name"
+                  },
+                  {
+                    "tool_call_id": "call_00_unlQcjZgc23QiG6gTNZJ9817",
+                    "path": "items.0.description"
+                  },
+                  {
+                    "tool_call_id": "call_00_unlQcjZgc23QiG6gTNZJ9817",
+                    "path": "items.0.price_minor"
+                  }
+                ]
+              }
+            ],
+            "comparison_details": null,
+            "recommendation_source_run_id": "45a35366-c651-4290-8a43-6f3a8b3dcbf0",
+            "recommendation_count_mode": "specified",
+            "requested_recommendation_count": 3,
+            "selected_product_id": null,
+            "selected_order_no": null,
+            "recommendation_reasons": [
+              "若你晚上在固定书桌看纸质资料，这款公开介绍是柔和光线陪伴阅读，189元；亮度档位与色温尚未提供。",
+              "若桌面被手机和线缆占乱，这款公开介绍写明为桌面留出清爽空间，139元；充电规格与适用机型未提供。",
+              "若你想把资料零碎物集中收起，可看这款119元帆布包；但介绍只写装下随身小物，尺寸与隔层未提供，桌上是否好用尚未确认。"
+            ],
+            "assumptions": {},
+            "preference_fields": [
+              "use_case"
+            ],
+            "next_question": null,
+            "answer_origin": "grounded"
+          }
+        }
+      ],
+      "truncated": false
+    },
+    "requests": [
+      {
+        "tool_call_id": "call_00_RMTdWlh6YJ2mmb5x1CcR9918",
+        "name": "compare_products",
+        "arguments": {
+          "product_ids": [
+            "873f8a2c-5bc8-59c6-9a44-54256a47b5c7",
+            "71568b0f-d6ad-5bcb-bd25-69d6a5128ba4"
+          ],
+          "dialogue": {
+            "decision_version": 2,
+            "intent": "compare",
+            "updates": {},
+            "evidence": {},
+            "evidence_source": "current_user_message",
+            "revision_mode": null,
+            "revision_reference": null,
+            "revision_target": null
+          }
+        }
+      },
+      {
+        "tool_call_id": "call_00_p5172k57Umq9yNUbsMLZ6430",
+        "name": "compare_products",
+        "arguments": {
+          "product_ids": [
+            "873f8a2c-5bc8-59c6-9a44-54256a47b5c7",
+            "71568b0f-d6ad-5bcb-bd25-69d6a5128ba4"
+          ],
+          "dialogue": {
+            "decision_version": 2,
+            "intent": "compare",
+            "updates": {},
+            "evidence": {
+              "revision_reference": "用刚才改成书桌用途后给我的那份三件推荐"
+            },
+            "evidence_source": "current_user_message",
+            "revision_mode": null,
+            "revision_reference": null,
+            "revision_target": null
+          },
+          "interaction": {
+            "goals": [
+              {
+                "kind": "compare",
+                "evidence": "比较第3件和第1件，先放原第3件，再放原第1件"
+              }
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

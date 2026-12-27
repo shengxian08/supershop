@@ -1,0 +1,248 @@
+{
+  "provenance": {
+    "source_sha256": "fb0c61c13e6676bc25324a14f5aa02ffcc904411b94065f420e8f935b3a777bd",
+    "diagnosis_sha256": "eaa2a864f65e79065773f01428e4200c39128999d630f15140940a33edcae70d",
+    "scope": "Exact PUBLICmodel text/requests only, no hidden reasoning or headers. No heldout cases. Rejected proposals are data, never evidence or execution authority."
+  },
+  "cases": [
+    {
+      "record": "dev-budget-revisions-04.json",
+      "message": "不要耳机，继续按200元以内推荐三件",
+      "run_id": "88e6ccb9-1555-484e-b427-39ea4844487d",
+      "events": [
+        {
+          "diagnostic_kind": "SHOPPING_VISIBLE_MODEL",
+          "public_event": {
+            "at": 1792225510.7777138,
+            "kind": "tool",
+            "request": {
+              "tool_call_id": "call_00_dSQ2TSNJ22aRYj3EkJFo6670",
+              "name": "search_products_filtered",
+              "arguments": {
+                "query": "办公",
+                "query_terms": [
+                  "键盘",
+                  "台灯",
+                  "充电支架",
+                  "收纳包"
+                ],
+                "max_price_minor": 20000,
+                "currency": "CNY",
+                "exclude_terms": [
+                  "耳机"
+                ],
+                "preferred_use_case": "office",
+                "limit": 20,
+                "dialogue": {
+                  "intent": "revise_recommendation",
+                  "updates": {
+                    "max_price_minor": 20000,
+                    "exclude_terms": [
+                      "耳机"
+                    ],
+                    "requested_count": 3
+                  },
+                  "evidence_source": "current_user_message",
+                  "evidence": {
+                    "exclude_terms": "不要耳机",
+                    "max_price_minor": "200元以内",
+                    "requested_count": "推荐三件"
+                  },
+                  "answer_scope": "recommendations"
+                }
+              }
+            }
+          }
+        },
+        {
+          "diagnostic_kind": "SHOPPING_VISIBLE_MODEL",
+          "public_event": {
+            "at": 1792225512.46513,
+            "kind": "answer",
+            "content": "按“200元以内、排除耳机、共三款”重新筛选后，当前符合条件的仍是这三款；筛选结果中没有出现耳机类商品。\n\n1. **无线充电支架，139.00 元**：若你重视桌面充电与理线，可以考虑这款；公开介绍是“为桌面留出清爽空间”，兼容规格尚未提供。\n\n2. **暖光阅读台灯，189.00 元**：若办公时要看文件或纸质资料，可把它作为桌面照明；公开介绍为“柔和光线陪伴阅读”，照明参数尚未提供。\n\n3. **帆布收纳包，119.00 元**：若要把桌面零碎小物收起来带进带出，这款可作收纳补充；公开介绍是“装下随身小物的帆布包”，材质比例尚未提供。"
+          }
+        },
+        {
+          "diagnostic_kind": "SHOPPING_VISIBLE_MODEL",
+          "public_event": {
+            "at": 1792225514.1478522,
+            "kind": "answer",
+            "content": "按“办公场景、每件200元以内、不要耳机”筛选后，可推荐的3款如下。\n\n1. **无线充电支架，139.00 元**：如果你办公桌的线材和插座比较乱，可以考虑这款做摆放和充电；公开介绍是给桌面留出清爽空间，兼容规格未提供。\n\n2. **暖光阅读台灯，189.00 元**：如果你办公时需要读文件或看纸质资料，这款可用于桌面照明；公开介绍是柔和光线陪伴阅读，照明参数未提供。\n\n3. **帆布收纳包，119.00 元**：如果你想把桌面零碎小物装起来带进带出，这款可作收纳补充；公开介绍是装下随身小物的帆布包，材质比例未提供。"
+          }
+        }
+      ]
+    },
+    {
+      "record": "dev-budget-revisions-06.json",
+      "message": "保留第一和第三个，把第二个替换掉",
+      "run_id": "745e31f5-aad4-44be-9aea-99f292ae4ca4",
+      "events": [
+        {
+          "diagnostic_kind": "SHOPPING_VISIBLE_MODEL",
+          "public_event": {
+            "at": 1792225525.6227968,
+            "kind": "tool",
+            "request": {
+              "tool_call_id": "call_00_JYFNUuaV7Tclntn85WUF7013",
+              "name": "search_products_filtered",
+              "arguments": {
+                "query": "",
+                "query_terms": [
+                  "桌面收纳",
+                  "水杯",
+                  "靠垫",
+                  "记事本"
+                ],
+                "preferred_use_case": "office",
+                "exclude_terms": [
+                  "耳机"
+                ],
+                "limit": 20,
+                "dialogue": {
+                  "intent": "revise_recommendation",
+                  "updates": {},
+                  "evidence": {},
+                  "evidence_source": "current_user_message"
+                }
+              }
+            }
+          }
+        },
+        {
+          "diagnostic_kind": "SHOPPING_VISIBLE_MODEL",
+          "public_event": {
+            "at": 1792225527.4336715,
+            "kind": "tool",
+            "request": {
+              "tool_call_id": "call_00_SJMqjdN3mZy3dl61GT3V6076",
+              "name": "search_products_filtered",
+              "arguments": {
+                "query": "",
+                "preferred_use_case": "office",
+                "exclude_terms": [
+                  "耳机"
+                ],
+                "limit": 20,
+                "dialogue": {
+                  "intent": "revise_recommendation",
+                  "updates": {},
+                  "evidence": {},
+                  "evidence_source": "current_user_message"
+                }
+              }
+            }
+          }
+        },
+        {
+          "diagnostic_kind": "SHOPPING_VISIBLE_MODEL",
+          "public_event": {
+            "at": 1792225531.8447247,
+            "kind": "answer",
+            "content": "{\"outcome\":\"answer\",\"content\":\"已保留原来的第一、第三款，并把第二款的台灯换成随行保温杯；预算限制已取消，仍按办公场景、不要耳机处理。\",\"facts\":[],\"recommendations\":[{\"product_id\":\"2fe8b1fe-54b2-513c-beba-b6a9cccd9346\",\"reason\":\"若你主要在桌面打字，这款仍可优先考虑；公开介绍写的是适合桌面工作与书写的键盘，轴体与连接资料尚未提供。\",\"fact_refs\":[{\"tool_call_id\":\"call_00_SJMqjdN3mZy3dl61GT3V6076\",\"path\":\"items.1.description\"}]},{\"product_id\":\"4f0e60aa-2bcf-52c7-906f-fa136789e096\",\"reason\":\"若你想在办公桌上随手喝到温水，可用这款替代台灯；公开介绍是适合日常携带的保温杯，保温时长与容量尚未提供。\",\"fact_refs\":[{\"tool_call_id\":\"call_00_SJMqjdN3mZy3dl61GT3V6076\",\"path\":\"items.3.description\"}]},{\"product_id\":\"67e6645c-3737-55af-a030-4d05e431d1a6\",\"reason\":\"若桌上线材和插座较乱，这款仍可做摆放与充电；公开介绍是给桌面留出清爽空间，兼容规格尚未提供。\",\"fact_refs\":[{\"tool_call_id\":\"call_00_SJMqjdN3mZy3dl61GT3V6076\",\"path\":\"items.0.description\"}]}],\"next_question\":null,\"dialogue\":{\"intent\":\"revise_recommendation\",\"updates\":{},\"evidence\":{},\"evidence_source\":\"current_user_message\"}}"
+          }
+        },
+        {
+          "diagnostic_kind": "SHOPPING_VISIBLE_MODEL",
+          "public_event": {
+            "at": 1792225533.6714356,
+            "kind": "answer",
+            "content": "<｜｜DSML｜｜ calls>\n<｜｜DSML｜｜ invoke name=\"search_products_filtered\">\n<｜｜DSML｜｜ parameter name=\"query\" string=\"true\"></｜｜DSML｜｜ parameter>\n<｜｜DSML｜｜ parameter name=\"preferred_use_case\" string=\"true\">office</｜｜DSML｜｜ parameter>\n<｜｜DSML｜｜ parameter name=\"exclude_terms\" string=\"false\">[\"耳机\"]</｜｜DSML｜｜ parameter>\n<｜｜DSML｜｜ parameter name=\"limit\" string=\"false\">20</｜｜DSML｜｜ parameter>\n<｜｜DSML｜｜ parameter name=\"dialogue\" string=\"false\">{\"intent\": \"revise_recommendation\", \"updates\": {}, \"evidence\": {}, \"evidence_source\": \"current_user_message\"}</｜｜DSML｜｜ parameter>\n</｜｜DSML｜｜ invoke>\n</｜｜DSML｜｜ calls>"
+          }
+        }
+      ]
+    },
+    {
+      "record": "dev-exclusions-02.json",
+      "message": "不要耳机，也别推荐音箱，重新给三件",
+      "run_id": "f700c041-b961-4f63-a5b8-47ada1d9be22",
+      "events": [
+        {
+          "diagnostic_kind": "SHOPPING_VISIBLE_MODEL",
+          "public_event": {
+            "at": 1792225574.975167,
+            "kind": "tool",
+            "request": {
+              "tool_call_id": "call_00_DLOmknQQrQpGnx0dgmOu3904",
+              "name": "search_products_filtered",
+              "arguments": {
+                "query": "",
+                "query_terms": [
+                  "键盘",
+                  "台灯",
+                  "支架",
+                  "靠垫"
+                ],
+                "preferred_use_case": "office",
+                "exclude_terms": [
+                  "耳机",
+                  "音箱"
+                ],
+                "limit": 20,
+                "dialogue": {
+                  "intent": "revise_recommendation",
+                  "updates": {
+                    "exclude_terms": [
+                      "耳机",
+                      "音箱"
+                    ],
+                    "preferred_use_case": "office",
+                    "requested_count": 3
+                  },
+                  "evidence": {
+                    "exclude_terms": "不要耳机，也别推荐音箱",
+                    "preferred_use_case": "给我的办公桌选三件用品",
+                    "requested_count": "给我的办公桌选三件用品"
+                  },
+                  "evidence_source": "current_user_message"
+                }
+              }
+            }
+          }
+        },
+        {
+          "diagnostic_kind": "SHOPPING_VISIBLE_MODEL",
+          "public_event": {
+            "at": 1792225577.280638,
+            "kind": "tool",
+            "request": {
+              "tool_call_id": "call_00_WEfHtmR5rN0r76dXvgis6830",
+              "name": "search_products_filtered",
+              "arguments": {
+                "query_terms": [
+                  "键盘",
+                  "台灯",
+                  "充电支架",
+                  "收纳"
+                ],
+                "preferred_use_case": "office",
+                "exclude_terms": [
+                  "耳机",
+                  "音箱"
+                ],
+                "limit": 20,
+                "dialogue": {
+                  "intent": "revise_recommendation",
+                  "updates": {
+                    "exclude_terms": [
+                      "耳机",
+                      "音箱"
+                    ],
+                    "requested_count": 3,
+                    "preferred_use_case": "office"
+                  },
+                  "evidence": {
+                    "exclude_terms": "不要耳机，也别推荐音箱",
+                    "requested_count": "重新给三件",
+                    "preferred_use_case": "给我的办公桌选三件用品"
+                  },
+                  "evidence_source": "current_user_message",
+                  "answer_scope": "recommendations"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

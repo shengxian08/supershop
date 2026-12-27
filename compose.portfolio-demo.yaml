@@ -1,0 +1,110 @@
+services:
+  portfolio-postgres:
+    image: postgres:16-alpine@sha256:cf78e76683b9ca8c5733cbbdce6c9262b45b6767934dd0a95e671f9a0fc20685
+    networks: [portfolio-demo]
+    environment:
+      POSTGRES_DB: portfolio_demo
+      POSTGRES_USER: portfolio_demo
+      POSTGRES_PASSWORD: ${PORTFOLIO_POSTGRES_PASSWORD:?Portfolio Demo password is required.}
+    volumes:
+      - portfolio_demo_postgres:/var/lib/postgresql/data
+    labels: &portfolio_labels
+      com.ecommerce-agent.purpose: portfolio-demo
+      com.ecommerce-agent.workspace: ${PORTFOLIO_DEMO_WORKSPACE_ID:?Workspace identity is required.}
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+      start_period: 5s
+
+  portfolio-migrate:
+    image: ${PORTFOLIO_DEMO_IMAGE:-enterprise-ecommerce-agent:portfolio-demo}
+    build: &portfolio_build
+      context: .
+      dockerfile: Dockerfile
+      target: portfolio-demo
+    networks: [portfolio-demo]
+    labels: *portfolio_labels
+    depends_on:
+      portfolio-postgres:
+        condition: service_healthy
+    environment: &portfolio_database
+      ECOMMERCE_AGENT_DATABASE_URL: postgresql+asyncpg://portfolio_demo:${PORTFOLIO_POSTGRES_PASSWORD}@portfolio-postgres:5432/portfolio_demo
+      ECOMMERCE_AGENT_ENVIRONMENT: demo
+      APP_ENV: portfolio-demo
+    command: ["alembic", "upgrade", "head"]
+    restart: "no"
+
+  portfolio-seed:
+    image: ${PORTFOLIO_DEMO_IMAGE:-enterprise-ecommerce-agent:portfolio-demo}
+    build: *portfolio_build
+    networks: [portfolio-demo]
+    labels: *portfolio_labels
+    depends_on:
+      portfolio-migrate:
+        condition: service_completed_successfully
+    environment:
+      <<: *portfolio_database
+      PORTFOLIO_QUALITY_PROFILE: ${PORTFOLIO_QUALITY_PROFILE:-false}
+      ECOMMERCE_AGENT_IMAGE_STORAGE_DIR: /var/lib/ecommerce/portfolio-images
+    volumes:
+      - portfolio_demo_images:/var/lib/ecommerce/portfolio-images
+    command: ["python", "scripts/seed_portfolio_demo.py"]
+    restart: "no"
+
+  portfolio-app:
+    image: ${PORTFOLIO_DEMO_IMAGE:-enterprise-ecommerce-agent:portfolio-demo}
+    build: *portfolio_build
+    networks: [portfolio-demo]
+    labels: *portfolio_labels
+    depends_on:
+      portfolio-seed:
+        condition: service_completed_successfully
+    environment:
+      <<: *portfolio_database
+      PORTFOLIO_QUALITY_PROFILE: ${PORTFOLIO_QUALITY_PROFILE:-false}
+      PORTFOLIO_QUALITY_STRATEGY: ${PORTFOLIO_QUALITY_STRATEGY:-A}
+      PORTFOLIO_QUALITY_OPENAI_API_KEY: ${PORTFOLIO_QUALITY_OPENAI_API_KEY:-}
+      PORTFOLIO_QUALITY_OPENAI_REGION: ${PORTFOLIO_QUALITY_OPENAI_REGION:-singapore}
+      PORTFOLIO_QUALITY_OPENAI_MODEL: ${PORTFOLIO_QUALITY_OPENAI_MODEL:-qwen3.8-flash}
+      PORTFOLIO_QUALITY_SOURCE_SHA256: ${PORTFOLIO_QUALITY_SOURCE_SHA256:-}
+      PORTFOLIO_QUALITY_COMPACT_SHOPPING_PAYLOAD: ${PORTFOLIO_QUALITY_COMPACT_SHOPPING_PAYLOAD:-false}
+      ECOMMERCE_AGENT_AGENT_CONVERSATION_ENABLED: ${PORTFOLIO_CONVERSATION_ENABLED:-true}
+      ECOMMERCE_AGENT_AGENT_SHOPPING_DIALOGUE_V2_ENABLED: ${PORTFOLIO_SHOPPING_DIALOGUE_V2_ENABLED:-false}
+      ECOMMERCE_AGENT_DEMO_PROVIDER: ${PORTFOLIO_MODEL_PROVIDER:-deterministic}
+      ECOMMERCE_AGENT_PORTFOLIO_DEEPSEEK_API_KEY: ${PORTFOLIO_DEEPSEEK_API_KEY:-}
+      ECOMMERCE_AGENT_IMAGE_STORAGE_DIR: /var/lib/ecommerce/portfolio-images
+      ECOMMERCE_AGENT_DEMO_STATIC_DIR: /app/frontend/dist
+      ECOMMERCE_AGENT_PORTFOLIO_DEMO_ORIGIN: http://127.0.0.1:${PORTFOLIO_DEMO_PORT:-8002}
+      ECOMMERCE_AGENT_PORTFOLIO_DEMO_SESSION_KEY: ${PORTFOLIO_DEMO_SESSION_KEY:?Session key is required.}
+      ECOMMERCE_AGENT_AGENT_TENANT_DAILY_TOKENS: 1000000000
+      ECOMMERCE_AGENT_AGENT_OWNER_DAILY_TOKENS: 1000000000
+      ECOMMERCE_AGENT_AGENT_MAX_STEPS: ${PORTFOLIO_AGENT_MAX_STEPS:-24}
+      ECOMMERCE_AGENT_AGENT_MAX_TOOL_CALLS: ${PORTFOLIO_AGENT_MAX_TOOL_CALLS:-16}
+      ECOMMERCE_AGENT_AGENT_RUN_TIMEOUT_SECONDS: ${PORTFOLIO_AGENT_RUN_TIMEOUT_SECONDS:-120}
+      ECOMMERCE_AGENT_AGENT_MODEL_TIMEOUT_SECONDS: ${PORTFOLIO_AGENT_MODEL_TIMEOUT_SECONDS:-45}
+      ECOMMERCE_AGENT_OPENAI_MAX_OUTPUT_TOKENS: ${PORTFOLIO_AGENT_MAX_OUTPUT_TOKENS:-4096}
+      PORTFOLIO_QUALITY_MAX_RESERVED_TOKENS: ${PORTFOLIO_QUALITY_MAX_RESERVED_TOKENS:-1000000}
+    command: ["uvicorn", "ecommerce_agent.entrypoints.portfolio_demo:create_app", "--factory", "--host", "0.0.0.0", "--port", "8000", "--no-access-log"]
+    ports:
+      - "127.0.0.1:${PORTFOLIO_DEMO_PORT:-8002}:8000"
+    volumes:
+      - portfolio_demo_images:/var/lib/ecommerce/portfolio-images
+    stop_grace_period: 20s
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health/ready', timeout=2).read()"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+      start_period: 5s
+
+volumes:
+  portfolio_demo_images:
+    labels: *portfolio_labels
+  portfolio_demo_postgres:
+    labels: *portfolio_labels
+
+networks:
+  portfolio-demo:
+    labels: *portfolio_labels

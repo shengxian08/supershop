@@ -1,0 +1,70 @@
+{
+  "provenance": {
+    "case": "dev-original-office-01",
+    "run_id": "5791352c-a339-4b42-b4d0-da08e0b189a3",
+    "source": "evidence/diagnostic-v48-development/all-public-responses.json",
+    "source_sha256": "0dc842ca69c04381efd2a076c66cdad5f0b2583d6fbea018f39de0af51a6be0b",
+    "scope": "Exact first-run PUBLIC outputs only. Controlled successful continuation is authored in the test and is not a recorded model response."
+  },
+  "message": "你好，根据我的习惯推荐几款商品",
+  "public_events": [
+    {
+      "diagnostic_kind": "SHOPPING_PROTOCOL_SHAPE",
+      "public_event": {
+        "at": 1792263693.8635473,
+        "kind": "request_controls",
+        "configured_model": "deepseek-flash",
+        "tool_count": 5,
+        "tool_choice": "auto",
+        "text_format": "json_schema",
+        "reasoning_effort": "high",
+        "max_output_tokens": 4096,
+        "has_canonical_schema_data": false
+      }
+    },
+    {
+      "diagnostic_kind": "SHOPPING_VISIBLE_MODEL",
+      "public_event": {
+        "at": 1792263696.9187782,
+        "kind": "tool",
+        "request": {
+          "tool_call_id": "call_00_eO0NuxDnAQ99MAgghhnp7838",
+          "name": "get_cart",
+          "arguments": {
+            "offset": 0,
+            "limit": 10,
+            "dialogue": {
+              "intent": "recommend",
+              "updates": {},
+              "evidence": {},
+              "evidence_source": "current_user_message",
+              "answer_scope": "constraints"
+            }
+          }
+        }
+      }
+    },
+    {
+      "diagnostic_kind": "SHOPPING_PROTOCOL_SHAPE",
+      "public_event": {
+        "at": 1792263696.9631352,
+        "kind": "request_controls",
+        "configured_model": "deepseek-flash",
+        "tool_count": 0,
+        "tool_choice": "none",
+        "text_format": "json_object",
+        "reasoning_effort": "high",
+        "max_output_tokens": 4096,
+        "has_canonical_schema_data": true
+      }
+    },
+    {
+      "diagnostic_kind": "SHOPPING_VISIBLE_MODEL",
+      "public_event": {
+        "at": 1792263700.436187,
+        "kind": "answer",
+        "content": "{\"outcome\":\"needs_input\",\"content\":\"我这边还没有你过往喜好或使用场景的记录，所以暂时没法按“习惯”给出有依据的推荐。可以先告诉我主要用途吗？另外预算范围如果有也一并说下，我再按条件挑选。\",\"facts\":[],\"clarification_fields\":[\"use_case\",\"budget\"],\"next_question\":\"use_case\",\"recommendations\":[],\"dialogue\":{\"intent\":\"recommend\",\"updates\":{},\"evidence\":{},\"evidence_source\":\"current_user_message\"}}"
+      }
+    }
+  ]
+}

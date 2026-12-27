@@ -1,0 +1,38 @@
+groups:
+  - name: ecommerce-background-workers
+    rules:
+      - alert: EcommerceTargetUnavailable
+        expr: up{job="ecommerce-agent"} == 0 or absent(up{job="ecommerce-agent"})
+        for: 2m
+        labels:
+          severity: critical
+        annotations:
+          summary: 电商指标抓取不可用
+      - alert: EcommerceWorkerSlotMissing
+        expr: |
+          (commerce_workers_expected > commerce_workers_active)
+          or ((commerce_workers_expected > 0) unless commerce_workers_active)
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: '后台槽已退出：{{ $labels.worker_kind }} / {{ $labels.slot }}'
+      - alert: EcommerceWorkerStalled
+        expr: |
+          ((time() - commerce_worker_last_activity_seconds > 300)
+            or (commerce_workers_expected unless commerce_worker_last_activity_seconds))
+          and (commerce_workers_expected > 0)
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: '后台槽长时间无活动：{{ $labels.worker_kind }} / {{ $labels.slot }}'
+      - alert: EcommerceWorkerCycleFailures
+        expr: |
+          (sum without (event) (increase(commerce_worker_events_total{event="cycle_failed"}[5m])) >= 3)
+          and (commerce_workers_expected > 0)
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: '后台循环持续失败：{{ $labels.worker_kind }} / {{ $labels.slot }}'

@@ -1,0 +1,151 @@
+[
+  {
+    "case": "dev-comparison-selection-02",
+    "observation_note": "Reconstructed from saved public catalog and displayed comparison cards; exact visible model answers, no hidden reasoning.",
+    "request": {
+      "tool_call_id": "call_00_mnLU8MRSbxN8TaXVkkg56025",
+      "name": "compare_products",
+      "arguments": {
+        "product_ids": [
+          "2fe8b1fe-54b2-513c-beba-b6a9cccd9346",
+          "67e6645c-3737-55af-a030-4d05e431d1a6"
+        ],
+        "dialogue": {
+          "intent": "compare",
+          "updates": {},
+          "evidence": {
+            "objects": "第一款和第二款有什么差别"
+          }
+        }
+      }
+    },
+    "products": [
+      {
+        "product_id": "2fe8b1fe-54b2-513c-beba-b6a9cccd9346",
+        "sku": "PF-DIG-KEYBOARD-01",
+        "name": "桌面机械键盘",
+        "description": "适合桌面工作与书写的键盘。",
+        "price_minor": 39900,
+        "currency": "CNY",
+        "available": 24,
+        "specifications": {
+          "product_type": null,
+          "wearing_style": null,
+          "weight_g": null,
+          "battery_hours": null,
+          "noise_cancelling": null,
+          "use_cases": [],
+          "source": null
+        }
+      },
+      {
+        "product_id": "67e6645c-3737-55af-a030-4d05e431d1a6",
+        "sku": "PF-DIG-CHARGER-01",
+        "name": "无线充电支架",
+        "description": "为桌面留出清爽空间。",
+        "price_minor": 13900,
+        "currency": "CNY",
+        "available": 24,
+        "specifications": {
+          "product_type": null,
+          "wearing_style": null,
+          "weight_g": null,
+          "battery_hours": null,
+          "noise_cancelling": null,
+          "use_cases": [],
+          "source": null
+        }
+      }
+    ],
+    "constraints": {
+      "use_case": "office"
+    },
+    "preference_fields": [
+      "use_case"
+    ],
+    "responses": [
+      "{\"outcome\":\"answer\",\"content\":\"两者都是办公桌面的数码用品，但用途方向不同：桌面机械键盘的公开介绍面向桌面工作与书写，偏向以输入为主的办公桌面；无线充电支架的公开介绍是为桌面留出清爽空间，偏向整理桌面与充电位。价格上桌面机械键盘高于无线充电支架，两款库存都充足。可比较的关键规格目前都缺失：两款均未提供重量、续航或噪音数据，无线充电支架的充电功率与兼容机型也未给出。如果你以打字输入为主，可优先考虑桌面机械键盘；如果只想让桌面更清爽，无线充电支架更贴合。\",\"facts\":[{\"tool_call_id\":\"call_00_mnLU8MRSbxN8TaXVkkg56025\",\"path\":\"items.0.name\",\"value\":\"桌面机械键盘\"},{\"tool_call_id\":\"call_00_mnLU8MRSbxN8TaXVkkg56025\",\"path\":\"items.0.description\",\"value\":\"适合桌面工作与书写的键盘。\"},{\"tool_call_id\":\"call_00_mnLU8MRSbxN8TaXVkkg56025\",\"path\":\"items.0.price_minor\",\"value\":39900},{\"tool_call_id\":\"call_00_mnLU8MRSbxN8TaXVkkg56025\",\"path\":\"items.0.available\",\"value\":24},{\"tool_call_id\":\"call_00_mnLU8MRSbxN8TaXVkkg56025\",\"path\":\"items.0.currency\",\"value\":\"CNY\"},{\"tool_call_id\":\"call_00_mnLU8MRSbxN8TaXVkkg56025\",\"path\":\"items.1.name\",\"value\":\"无线充电支架\"},{\"tool_call_id\":\"call_00_mnLU8MRSbxN8TaXVkkg56025\",\"path\":\"items.1.description\",\"value\":\"为桌面留出清爽空间。\"},{\"tool_call_id\":\"call_00_mnLU8MRSbxN8TaXVkkg56025\",\"path\":\"items.1.price_minor\",\"value\":13900},{\"tool_call_id\":\"call_00_mnLU8MRSbxN8TaXVkkg56025\",\"path\":\"items.1.available\",\"value\":24},{\"tool_call_id\":\"call_00_mnLU8MRSbxN8TaXVkkg56025\",\"path\":\"items.1.currency\",\"value\":\"CNY\"}],\"recommendations\":[]}",
+      "<｜｜DSML｜｜ calls>\n<｜｜DSML｜｜ invoke name=\"compare_products\">\n<｜｜DSML｜｜ parameter name=\"product_ids\" string=\"false\">[\"2fe8b1fe-54b2-513c-beba-b6a9cccd9346\", \"67e6645c-3737-55af-a030-4d05e431d1a6\"]</｜｜DSML｜｜ parameter>\n<｜｜DSML｜｜ parameter name=\"dialogue\" string=\"false\">{\"intent\": \"compare\", \"updates\": {}, \"evidence\": {\"objects\": \"第一款和第二款有什么差别\"}}</｜｜DSML｜｜ parameter>\n</｜｜DSML｜｜ invoke>\n</｜｜DSML｜｜ calls>"
+    ]
+  },
+  {
+    "case": "dev-hard-headphones-02",
+    "observation_note": "Reconstructed from saved public catalog and displayed comparison cards; exact visible model answers, no hidden reasoning.",
+    "request": {
+      "tool_call_id": "call_00_NXJEhXK1vg19vt0rYvVB4802",
+      "name": "compare_products",
+      "arguments": {
+        "product_ids": [
+          "6277b01a-f08d-50b6-92f7-e3ccf162b3a0",
+          "65850e25-7864-5005-9c68-ccfb0ab0b3b4"
+        ],
+        "dialogue": {
+          "intent": "compare",
+          "updates": {},
+          "evidence": {},
+          "evidence_source": "current_user_message"
+        }
+      }
+    },
+    "products": [
+      {
+        "product_id": "6277b01a-f08d-50b6-92f7-e3ccf162b3a0",
+        "sku": "PF-DIG-HEADPHONES-LIGHT-01",
+        "name": "轻行头戴耳机（合成样品）",
+        "description": "作品集合成耳机样品；重量和续航为筛选与比较使用的演示规格。",
+        "price_minor": 24900,
+        "currency": "CNY",
+        "available": 23,
+        "specifications": {
+          "product_type": "headphones",
+          "wearing_style": "over_ear",
+          "weight_g": 210,
+          "battery_hours": 32,
+          "noise_cancelling": false,
+          "use_cases": [
+            "commute",
+            "office",
+            "travel"
+          ],
+          "source": "synthetic demo specifications"
+        }
+      },
+      {
+        "product_id": "65850e25-7864-5005-9c68-ccfb0ab0b3b4",
+        "sku": "PF-DIG-HEADPHONES-TRAVEL-01",
+        "name": "旅途头戴降噪耳机（合成样品）",
+        "description": "作品集合成耳机样品；降噪、重量和续航为演示规格，适用场景含通勤和旅行。",
+        "price_minor": 34900,
+        "currency": "CNY",
+        "available": 24,
+        "specifications": {
+          "product_type": "headphones",
+          "wearing_style": "over_ear",
+          "weight_g": 265,
+          "battery_hours": 48,
+          "noise_cancelling": true,
+          "use_cases": [
+            "commute",
+            "office",
+            "travel"
+          ],
+          "source": "synthetic demo specifications"
+        }
+      }
+    ],
+    "constraints": {
+      "currency": "CNY",
+      "product_type": "headphones",
+      "wearing_style": "over_ear",
+      "max_price_minor": 40000,
+      "excluded_wearing_styles": [
+        "in_ear"
+      ]
+    },
+    "preference_fields": [],
+    "responses": [
+      "{\"outcome\":\"answer\",\"content\":\"两者都是头戴式、400元以内的合成样品。轻行头戴耳机（合成样品）249元、重210克、续航32小时，不支持降噪；旅途头戴降噪耳机（合成样品）349元、重265克、续航48小时，支持降噪。旅途头戴降噪耳机（合成样品）比轻行头戴耳机（合成样品）贵100元，重55克，续航长16小时。若你不想为降噪多花钱、也接受较短续航，轻行头戴耳机（合成样品）更基础；若你通勤或出行时更在意降噪与续航，旅途头戴降噪耳机（合成样品）更贴合。两款的佩戴贴合度、麦克风通话表现及长时间佩戴感受均未提供，暂无法比较。\",\"facts\":[{\"tool_call_id\":\"call_00_NXJEhXK1vg19vt0rYvVB4802\",\"path\":\"items.0.name\",\"value\":\"轻行头戴耳机（合成样品）\"},{\"tool_call_id\":\"call_00_NXJEhXK1vg19vt0rYvVB4802\",\"path\":\"items.0.price_minor\",\"value\":24900},{\"tool_call_id\":\"call_00_NXJEhXK1vg19vt0rYvVB4802\",\"path\":\"items.0.currency\",\"value\":\"CNY\"},{\"tool_call_id\":\"call_00_NXJEhXK1vg19vt0rYvVB4802\",\"path\":\"items.0.available\",\"value\":23},{\"tool_call_id\":\"call_00_NXJEhXK1vg19vt0rYvVB4802\",\"path\":\"items.0.specifications.weight_g\",\"value\":210},{\"tool_call_id\":\"call_00_NXJEhXK1vg19vt0rYvVB4802\",\"path\":\"items.0.specifications.battery_hours\",\"value\":32},{\"tool_call_id\":\"call_00_NXJEhXK1vg19vt0rYvVB4802\",\"path\":\"items.0.specifications.noise_cancelling\",\"value\":false},{\"tool_call_id\":\"call_00_NXJEhXK1vg19vt0rYvVB4802\",\"path\":\"items.0.specifications.wearing_style\",\"value\":\"over_ear\"},{\"tool_call_id\":\"call_00_NXJEhXK1vg19vt0rYvVB4802\",\"path\":\"items.1.name\",\"value\":\"旅途头戴降噪耳机（合成样品）\"},{\"tool_call_id\":\"call_00_NXJEhXK1vg19vt0rYvVB4802\",\"path\":\"items.1.price_minor\",\"value\":34900},{\"tool_call_id\":\"call_00_NXJEhXK1vg19vt0rYvVB4802\",\"path\":\"items.1.currency\",\"value\":\"CNY\"},{\"tool_call_id\":\"call_00_NXJEhXK1vg19vt0rYvVB4802\",\"path\":\"items.1.available\",\"value\":24},{\"tool_call_id\":\"call_00_NXJEhXK1vg19vt0rYvVB4802\",\"path\":\"items.1.specifications.weight_g\",\"value\":265},{\"tool_call_id\":\"call_00_NXJEhXK1vg19vt0rYvVB4802\",\"path\":\"items.1.specifications.battery_hours\",\"value\":48},{\"tool_call_id\":\"call_00_NXJEhXK1vg19vt0rYvVB4802\",\"path\":\"items.1.specifications.noise_cancelling\",\"value\":true},{\"tool_call_id\":\"call_00_NXJEhXK1vg19vt0rYvVB4802\",\"path\":\"items.1.specifications.wearing_style\",\"value\":\"over_ear\"}],\"next_question\":null,\"dialogue\":{\"intent\":\"compare\",\"updates\":{},\"evidence\":{},\"evidence_source\":\"current_user_message\"}}",
+      "{\"outcome\":\"answer\",\"content\":\"两款都是头戴式、400元以内且非入耳式。轻行头戴耳机（合成样品）价格更低，公开资料同样标注适用通勤、办公与旅行，但不带降噪；若你不需要降噪、想控制预算，可考虑它。旅途头戴降噪耳机（合成样品）价格更高，公开资料标注适用通勤、办公与旅行并带降噪，续航也更长；若你需要降噪、看重续航，可考虑它。轻行头戴耳机（合成样品）比旅途头戴降噪耳机（合成样品）更轻。两款音质、麦克风与佩戴舒适度等关键规格尚未提供，暂无法比较。若预算优先可选轻行头戴耳机（合成样品），若需要降噪可选旅途头戴降噪耳机（合成样品）。\",\"facts\":[{\"tool_call_id\":\"call_00_NXJEhXK1vg19vt0rYvVB4802\",\"path\":\"items.0.name\",\"value\":\"轻行头戴耳机（合成样品）\"},{\"tool_call_id\":\"call_00_NXJEhXK1vg19vt0rYvVB4802\",\"path\":\"items.0.price_minor\",\"value\":24900},{\"tool_call_id\":\"call_00_NXJEhXK1vg19vt0rYvVB4802\",\"path\":\"items.0.available\",\"value\":23},{\"tool_call_id\":\"call_00_NXJEhXK1vg19vt0rYvVB4802\",\"path\":\"items.0.specifications.weight_g\",\"value\":210},{\"tool_call_id\":\"call_00_NXJEhXK1vg19vt0rYvVB4802\",\"path\":\"items.0.specifications.battery_hours\",\"value\":32},{\"tool_call_id\":\"call_00_NXJEhXK1vg19vt0rYvVB4802\",\"path\":\"items.0.specifications.noise_cancelling\",\"value\":false},{\"tool_call_id\":\"call_00_NXJEhXK1vg19vt0rYvVB4802\",\"path\":\"items.0.specifications.wearing_style\",\"value\":\"over_ear\"},{\"tool_call_id\":\"call_00_NXJEhXK1vg19vt0rYvVB4802\",\"path\":\"items.0.specifications.use_cases.1\",\"value\":\"office\"},{\"tool_call_id\":\"call_00_NXJEhXK1vg19vt0rYvVB4802\",\"path\":\"items.1.name\",\"value\":\"旅途头戴降噪耳机（合成样品）\"},{\"tool_call_id\":\"call_00_NXJEhXK1vg19vt0rYvVB4802\",\"path\":\"items.1.price_minor\",\"value\":34900},{\"tool_call_id\":\"call_00_NXJEhXK1vg19vt0rYvVB4802\",\"path\":\"items.1.available\",\"value\":24},{\"tool_call_id\":\"call_00_NXJEhXK1vg19vt0rYvVB4802\",\"path\":\"items.1.specifications.weight_g\",\"value\":265},{\"tool_call_id\":\"call_00_NXJEhXK1vg19vt0rYvVB4802\",\"path\":\"items.1.specifications.battery_hours\",\"value\":48},{\"tool_call_id\":\"call_00_NXJEhXK1vg19vt0rYvVB4802\",\"path\":\"items.1.specifications.noise_cancelling\",\"value\":true},{\"tool_call_id\":\"call_00_NXJEhXK1vg19vt0rYvVB4802\",\"path\":\"items.1.specifications.wearing_style\",\"value\":\"over_ear\"},{\"tool_call_id\":\"call_00_NXJEhXK1vg19vt0rYvVB4802\",\"path\":\"items.1.specifications.use_cases.2\",\"value\":\"travel\"}],\"recommendations\":[],\"next_question\":null}"
+    ]
+  }
+]

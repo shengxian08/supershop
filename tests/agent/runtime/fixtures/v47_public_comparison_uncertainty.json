@@ -1,0 +1,96 @@
+{
+  "source": "V47 actual public answers and visible compare cards joined to public catalog; reconstructed observation, not raw tool output",
+  "raw_sha256": "08975ee866e932463991554c40f6cfc5a7bea1212460a591068a148e5ce213e7",
+  "public_archive_sha256": "25ff0bd47bd96d3f5ad06e225e478cb3e81a774987dee970e35d541a32755948",
+  "user_message": "把现在这份三件清单中的第一件和第三件比较一下。",
+  "constraints": {
+    "use_case": "office"
+  },
+  "preference_fields": [
+    "use_case"
+  ],
+  "tool_request": {
+    "tool_call_id": "call_00_XcdvCkwFQjMVcroUqtzR4643",
+    "name": "compare_products",
+    "arguments": {
+      "product_ids": [
+        "2fe8b1fe-54b2-513c-beba-b6a9cccd9346",
+        "67e6645c-3737-55af-a030-4d05e431d1a6"
+      ],
+      "dialogue": {
+        "intent": "compare",
+        "updates": {},
+        "evidence": {},
+        "evidence_source": "current_user_message"
+      },
+      "interaction": {
+        "goals": [
+          {
+            "kind": "compare",
+            "evidence": "把现在这份三件清单中的第一件和第三件比较一下。"
+          }
+        ]
+      }
+    }
+  },
+  "reconstructed_output": {
+    "items": [
+      {
+        "product_id": "2fe8b1fe-54b2-513c-beba-b6a9cccd9346",
+        "sku": "PF-DIG-KEYBOARD-01",
+        "name": "桌面机械键盘",
+        "price_minor": 39900,
+        "currency": "CNY",
+        "specifications": {
+          "product_type": null,
+          "wearing_style": null,
+          "weight_g": null,
+          "battery_hours": null,
+          "noise_cancelling": null,
+          "use_cases": [],
+          "source": null
+        },
+        "available": 24,
+        "observed_at": "2026-10-17T18:29:54.560138Z",
+        "images": [
+          {
+            "asset_id": "bc9b0e79-8944-4385-b0c2-19544211156b",
+            "alt": "米白色与鼠尾草绿机械键盘"
+          }
+        ],
+        "description": "适合桌面工作与书写的键盘。"
+      },
+      {
+        "product_id": "67e6645c-3737-55af-a030-4d05e431d1a6",
+        "sku": "PF-DIG-CHARGER-01",
+        "name": "无线充电支架",
+        "price_minor": 13900,
+        "currency": "CNY",
+        "specifications": {
+          "product_type": null,
+          "wearing_style": null,
+          "weight_g": null,
+          "battery_hours": null,
+          "noise_cancelling": null,
+          "use_cases": [],
+          "source": null
+        },
+        "available": 24,
+        "observed_at": "2026-10-17T18:29:54.560138Z",
+        "images": [
+          {
+            "asset_id": "0a3464aa-0418-42fa-9da1-cb7ad8ddb75c",
+            "alt": "米白色无线充电支架"
+          }
+        ],
+        "description": "为桌面留出清爽空间。"
+      }
+    ],
+    "has_more": false
+  },
+  "public_answers": [
+    "{\"outcome\":\"answer\",\"content\":\"比较说明\",\"facts\":[{\"tool_call_id\":\"call_00_XcdvCkwFQjMVcroUqtzR4643\",\"path\":\"items.0.price_minor\",\"value\":39900},{\"tool_call_id\":\"call_00_XcdvCkwFQjMVcroUqtzR4643\",\"path\":\"items.0.description\",\"value\":\"适合桌面工作与书写的键盘。\"},{\"tool_call_id\":\"call_00_XcdvCkwFQjMVcroUqtzR4643\",\"path\":\"items.1.price_minor\",\"value\":13900},{\"tool_call_id\":\"call_00_XcdvCkwFQjMVcroUqtzR4643\",\"path\":\"items.1.description\",\"value\":\"为桌面留出清爽空间。\"}],\"comparison\":{\"groups\":[{\"tool_call_id\":\"call_00_XcdvCkwFQjMVcroUqtzR4643\",\"items\":[{\"product_id\":\"2fe8b1fe-54b2-513c-beba-b6a9cccd9346\",\"reason\":\"如果你主要在工位写材料、整表格，这款更对口：公开介绍明确为“适合桌面工作与书写”；轴体、连接方式、重量与续航均尚未提供，无法进一步比较这些方面。\",\"fact_refs\":[{\"tool_call_id\":\"call_00_XcdvCkwFQjMVcroUqtzR4643\",\"path\":\"items.0.description\"},{\"tool_call_id\":\"call_00_XcdvCkwFQjMVcroUqtzR4643\",\"path\":\"items.0.price_minor\"}]},{\"product_id\":\"67e6645c-3737-55af-a030-4d05e431d1a6\",\"reason\":\"如果你想先让工位桌面少些线材，这款可作为补充：公开介绍为“为桌面留出清爽空间”；适配机型、充电功率、重量与续航均未提供，兼容性需自行确认。\",\"fact_refs\":[{\"tool_call_id\":\"call_00_XcdvCkwFQjMVcroUqtzR4643\",\"path\":\"items.1.description\"},{\"tool_call_id\":\"call_00_XcdvCkwFQjMVcroUqtzR4643\",\"path\":\"items.1.price_minor\"}]}],\"differences\":[{\"field\":\"price_minor\",\"left_product_id\":\"2fe8b1fe-54b2-513c-beba-b6a9cccd9346\",\"right_product_id\":\"67e6645c-3737-55af-a030-4d05e431d1a6\"}],\"unknowns\":[{\"field\":\"weight_g\",\"product_ids\":[\"2fe8b1fe-54b2-513c-beba-b6a9cccd9346\",\"67e6645c-3737-55af-a030-4d05e431d1a6\"]},{\"field\":\"battery_hours\",\"product_ids\":[\"2fe8b1fe-54b2-513c-beba-b6a9cccd9346\",\"67e6645c-3737-55af-a030-4d05e431d1a6\"]},{\"field\":\"use_cases\",\"product_ids\":[\"2fe8b1fe-54b2-513c-beba-b6a9cccd9346\",\"67e6645c-3737-55af-a030-4d05e431d1a6\"]}]}]},\"recommendations\":[],\"next_question\":null}",
+    "{\"outcome\":\"answer\",\"content\":\"比较说明\",\"facts\":[{\"tool_call_id\":\"call_00_XcdvCkwFQjMVcroUqtzR4643\",\"path\":\"items.0.price_minor\",\"value\":39900},{\"tool_call_id\":\"call_00_XcdvCkwFQjMVcroUqtzR4643\",\"path\":\"items.0.description\",\"value\":\"适合桌面工作与书写的键盘。\"},{\"tool_call_id\":\"call_00_XcdvCkwFQjMVcroUqtzR4643\",\"path\":\"items.1.price_minor\",\"value\":13900},{\"tool_call_id\":\"call_00_XcdvCkwFQjMVcroUqtzR4643\",\"path\":\"items.1.description\",\"value\":\"为桌面留出清爽空间。\"}],\"recommendations\":[],\"next_question\":null,\"comparison\":{\"groups\":[{\"tool_call_id\":\"call_00_XcdvCkwFQjMVcroUqtzR4643\",\"items\":[{\"product_id\":\"2fe8b1fe-54b2-513c-beba-b6a9cccd9346\",\"reason\":\"如果你主要在工位打字写材料、整理表格，这款更对口：公开介绍明确为“适合桌面工作与书写”；轴体规格尚未提供。\",\"fact_refs\":[{\"tool_call_id\":\"call_00_XcdvCkwFQjMVcroUqtzR4643\",\"path\":\"items.0.description\"},{\"tool_call_id\":\"call_00_XcdvCkwFQjMVcroUqtzR4643\",\"path\":\"items.0.price_minor\"}],\"preferences\":[]},{\"product_id\":\"67e6645c-3737-55af-a030-4d05e431d1a6\",\"reason\":\"如果你想减少工位桌面的线材，可以考虑这款：公开介绍为“为桌面留出清爽空间”；适配机型和充电功率尚未提供。\",\"fact_refs\":[{\"tool_call_id\":\"call_00_XcdvCkwFQjMVcroUqtzR4643\",\"path\":\"items.1.description\"},{\"tool_call_id\":\"call_00_XcdvCkwFQjMVcroUqtzR4643\",\"path\":\"items.1.price_minor\"}],\"preferences\":[]}],\"differences\":[{\"field\":\"price_minor\",\"left_product_id\":\"2fe8b1fe-54b2-513c-beba-b6a9cccd9346\",\"right_product_id\":\"67e6645c-3737-55af-a030-4d05e431d1a6\"}],\"unknowns\":[{\"field\":\"switch_type\",\"product_ids\":[\"2fe8b1fe-54b2-513c-beba-b6a9cccd9346\"]},{\"field\":\"compatibility\",\"product_ids\":[\"67e6645c-3737-55af-a030-4d05e431d1a6\"]}]}]}}"
+  ],
+  "original_answer": "自然比较说明未通过核对，以下仅列当前可核实的商品事实，尚不能完整说明取舍。\n\n- 桌面机械键盘 · 当前售价：399.00 元\n- 桌面机械键盘 · 可用库存：24\n- 桌面机械键盘 · 商品说明：适合桌面工作与书写的键盘。\n- 无线充电支架 · 当前售价：139.00 元\n- 无线充电支架 · 可用库存：24\n- 无线充电支架 · 商品说明：为桌面留出清爽空间。"
+}

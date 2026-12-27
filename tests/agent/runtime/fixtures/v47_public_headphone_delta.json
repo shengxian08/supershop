@@ -1,0 +1,340 @@
+{
+  "provenance": {
+    "public_source": "evidence/diagnostic-v47-known-regression/all-public-responses.json",
+    "public_sha256": "25ff0bd47bd96d3f5ad06e225e478cb3e81a774987dee970e35d541a32755948",
+    "run_source": "regression-v47-v3-known/holdout-v3-15-01.json",
+    "run_sha256": "55e10762f87c33c4bf74135d1a44594fc2900773742c0670b3e3865737eda53d",
+    "actual_tool_projection": "steps.items[1].display.presentation",
+    "reconstruction_note": "Public cards supply exact two IDs/order, scalar specifications and source. Only descriptions are supplemented from same-ID catalog snapshots in this run; no model, business, database or HTTP call is required."
+  },
+  "message": "想挑两款头戴式耳机，入耳的不要，单款不能超过400元。",
+  "source_run_id": "c893027f-fae4-402b-a710-7bf5c9ea382b",
+  "constraints": {
+    "product_type": "headphones",
+    "wearing_style": "over_ear",
+    "excluded_wearing_styles": [
+      "in_ear"
+    ],
+    "max_price_minor": 40000,
+    "currency": "CNY"
+  },
+  "requested_count": 2,
+  "public_events": [
+    {
+      "index": 51,
+      "at": 1792261888.218889,
+      "kind": "tool",
+      "request": {
+        "tool_call_id": "call_00_rq1zQjUKxYZUlniLHkbT9041",
+        "name": "search_products_filtered",
+        "arguments": {
+          "query": "耳机",
+          "query_terms": [
+            "耳机",
+            "头戴式耳机"
+          ],
+          "product_type": "headphones",
+          "wearing_style": "over_ear",
+          "excluded_wearing_styles": [
+            "in_ear"
+          ],
+          "max_price_minor": 40000,
+          "currency": "CNY",
+          "limit": 20,
+          "dialogue": {
+            "intent": "recommend",
+            "updates": {
+              "product_type": "headphones",
+              "wearing_style": "over_ear",
+              "excluded_wearing_styles": [
+                "in_ear"
+              ],
+              "max_price_minor": 40000,
+              "currency": "CNY",
+              "requested_count": 2
+            },
+            "evidence": {
+              "requested_count": "两款",
+              "max_price_minor": "单款不能超过400元",
+              "excluded_wearing_styles": "入耳的不要"
+            },
+            "evidence_source": "current_user_message"
+          }
+        }
+      }
+    },
+    {
+      "index": 53,
+      "at": 1792261892.5334072,
+      "kind": "answer",
+      "content": "{\"outcome\":\"answer\",\"content\":\"预算400元内、头戴式且排除入耳，当前目录符合条件的有两款，正好可选两件；两者在降噪、重量和续航上取舍不同。\",\"facts\":[],\"recommendations\":[{\"product_id\":\"6277b01a-f08d-50b6-92f7-e3ccf162b3a0\",\"reason\":\"若你更看重轻便和较低价格，可考虑这款：公开规格为头戴式、210克、续航32小时，售价249元；不支持主动降噪，适合作为日常基础款。\",\"fact_refs\":[{\"tool_call_id\":\"call_00_rq1zQjUKxYZUlniLHkbT9041\",\"path\":\"items.0.specifications.wearing_style\"},{\"tool_call_id\":\"call_00_rq1zQjUKxYZUlniLHkbT9041\",\"path\":\"items.0.specifications.weight_g\"},{\"tool_call_id\":\"call_00_rq1zQjUKxYZUlniLHkbT9041\",\"path\":\"items.0.specifications.battery_hours\"},{\"tool_call_id\":\"call_00_rq1zQjUKxYZUlniLHkbT9041\",\"path\":\"items.0.specifications.noise_cancelling\"},{\"tool_call_id\":\"call_00_rq1zQjUKxYZUlniLHkbT9041\",\"path\":\"items.0.price_minor\"}]},{\"product_id\":\"65850e25-7864-5005-9c68-ccfb0ab0b3b4\",\"reason\":\"若你常在通勤或出行时使用并需要主动降噪，可看这款：公开规格支持主动降噪、续航48小时、265克，售价349元仍在预算内；代价是比另一款重约55克。\",\"fact_refs\":[{\"tool_call_id\":\"call_00_rq1zQjUKxYZUlniLHkbT9041\",\"path\":\"items.1.specifications.noise_cancelling\"},{\"tool_call_id\":\"call_00_rq1zQjUKxYZUlniLHkbT9041\",\"path\":\"items.1.specifications.battery_hours\"},{\"tool_call_id\":\"call_00_rq1zQjUKxYZUlniLHkbT9041\",\"path\":\"items.1.specifications.weight_g\"},{\"tool_call_id\":\"call_00_rq1zQjUKxYZUlniLHkbT9041\",\"path\":\"items.1.price_minor\"},{\"tool_call_id\":\"call_00_rq1zQjUKxYZUlniLHkbT9041\",\"path\":\"items.1.specifications.use_cases\"}]}],\"next_question\":\"use_case\",\"dialogue\":{\"intent\":\"recommend\",\"updates\":{\"product_type\":\"headphones\",\"wearing_style\":\"over_ear\",\"excluded_wearing_styles\":[\"in_ear\"],\"max_price_minor\":40000,\"currency\":\"CNY\",\"requested_count\":2},\"evidence\":{\"requested_count\":\"两款\",\"max_price_minor\":\"单款不能超过400元\",\"excluded_wearing_styles\":\"入耳的不要\"},\"evidence_source\":\"current_user_message\"}}"
+    },
+    {
+      "index": 55,
+      "at": 1792261898.4547863,
+      "kind": "answer",
+      "content": "{\"outcome\":\"answer\",\"content\":\"预算400元内、头戴式且排除入耳，当前目录符合条件的有两款，正好可选两件；两者在降噪、重量和续航上取舍不同。\",\"facts\":[],\"recommendations\":[{\"product_id\":\"6277b01a-f08d-50b6-92f7-e3ccf162b3a0\",\"reason\":\"若你更看重轻便与较低价格，可看这款：公开规格为头戴式、210克、续航32小时，售价249元；不支持主动降噪。\",\"fact_refs\":[{\"tool_call_id\":\"call_00_rq1zQjUKxYZUlniLHkbT9041\",\"path\":\"items.0.specifications.wearing_style\"},{\"tool_call_id\":\"call_00_rq1zQjUKxYZUlniLHkbT9041\",\"path\":\"items.0.specifications.weight_g\"},{\"tool_call_id\":\"call_00_rq1zQjUKxYZUlniLHkbT9041\",\"path\":\"items.0.specifications.battery_hours\"},{\"tool_call_id\":\"call_00_rq1zQjUKxYZUlniLHkbT9041\",\"path\":\"items.0.specifications.noise_cancelling\"},{\"tool_call_id\":\"call_00_rq1zQjUKxYZUlniLHkbT9041\",\"path\":\"items.0.price_minor\"}]},{\"product_id\":\"65850e25-7864-5005-9c68-ccfb0ab0b3b4\",\"reason\":\"若你需要在通勤或旅行中降噪，可看这款：公开适用场景含通勤和旅行，支持主动降噪、续航48小时、265克，售价349元；比前一款重55克。\",\"fact_refs\":[{\"tool_call_id\":\"call_00_rq1zQjUKxYZUlniLHkbT9041\",\"path\":\"items.1.specifications.use_cases.0\"},{\"tool_call_id\":\"call_00_rq1zQjUKxYZUlniLHkbT9041\",\"path\":\"items.1.specifications.use_cases.2\"},{\"tool_call_id\":\"call_00_rq1zQjUKxYZUlniLHkbT9041\",\"path\":\"items.1.specifications.noise_cancelling\"},{\"tool_call_id\":\"call_00_rq1zQjUKxYZUlniLHkbT9041\",\"path\":\"items.1.specifications.battery_hours\"},{\"tool_call_id\":\"call_00_rq1zQjUKxYZUlniLHkbT9041\",\"path\":\"items.1.specifications.weight_g\"},{\"tool_call_id\":\"call_00_rq1zQjUKxYZUlniLHkbT9041\",\"path\":\"items.1.price_minor\"}]}],\"next_question\":null}"
+    }
+  ],
+  "actual_tool_presentation": {
+    "version": 1,
+    "blocks": [
+      {
+        "kind": "product_search",
+        "data": {
+          "items": [
+            {
+              "product_id": "6277b01a-f08d-50b6-92f7-e3ccf162b3a0",
+              "sku": "PF-DIG-HEADPHONES-LIGHT-01",
+              "name": "轻行头戴耳机（合成样品）",
+              "price_minor": 24900,
+              "currency": "CNY",
+              "specifications": {
+                "product_type": "headphones",
+                "wearing_style": "over_ear",
+                "weight_g": 210,
+                "battery_hours": 32,
+                "noise_cancelling": false,
+                "use_cases": [
+                  "commute",
+                  "office",
+                  "travel"
+                ],
+                "source": "synthetic demo specifications"
+              },
+              "available": 23,
+              "observed_at": "2026-10-17T18:31:28.242875Z",
+              "images": [
+                {
+                  "asset_id": "1d91b00f-514f-46c4-a508-78989df6e6f3",
+                  "alt": "浅色头戴耳机实物照片（合成样品示意图）"
+                }
+              ]
+            },
+            {
+              "product_id": "65850e25-7864-5005-9c68-ccfb0ab0b3b4",
+              "sku": "PF-DIG-HEADPHONES-TRAVEL-01",
+              "name": "旅途头戴降噪耳机（合成样品）",
+              "price_minor": 34900,
+              "currency": "CNY",
+              "specifications": {
+                "product_type": "headphones",
+                "wearing_style": "over_ear",
+                "weight_g": 265,
+                "battery_hours": 48,
+                "noise_cancelling": true,
+                "use_cases": [
+                  "commute",
+                  "office",
+                  "travel"
+                ],
+                "source": "synthetic demo specifications"
+              },
+              "available": 24,
+              "observed_at": "2026-10-17T18:31:28.242875Z",
+              "images": [
+                {
+                  "asset_id": "62b0071b-6c61-4399-962c-7a730d0612ce",
+                  "alt": "深色头戴耳机实物照片（合成样品示意图）"
+                }
+              ]
+            }
+          ],
+          "has_more": false,
+          "next_offset": null,
+          "display_mode": "search"
+        }
+      }
+    ],
+    "truncated": false
+  },
+  "same_id_catalog": {
+    "6277b01a-f08d-50b6-92f7-e3ccf162b3a0": {
+      "product_id": "6277b01a-f08d-50b6-92f7-e3ccf162b3a0",
+      "sku": "PF-DIG-HEADPHONES-LIGHT-01",
+      "name": "轻行头戴耳机（合成样品）",
+      "price_minor": 24900,
+      "currency": "CNY",
+      "category": "digital",
+      "images": [
+        {
+          "asset_id": "1d91b00f-514f-46c4-a508-78989df6e6f3",
+          "alt": "浅色头戴耳机实物照片（合成样品示意图）"
+        }
+      ],
+      "description": "作品集合成耳机样品；重量和续航为筛选与比较使用的演示规格。",
+      "specifications": {
+        "product_type": "headphones",
+        "wearing_style": "over_ear",
+        "weight_g": 210,
+        "battery_hours": 32,
+        "noise_cancelling": false,
+        "use_cases": [
+          "commute",
+          "office",
+          "travel"
+        ],
+        "source": "synthetic demo specifications"
+      },
+      "inventory_evidence": {
+        "endpoint": "/commerce/inventory/6277b01a-f08d-50b6-92f7-e3ccf162b3a0",
+        "status": 200,
+        "observed_at": "2026-10-17T18:29:17.024857+00:00",
+        "source": "synthetic_merchant_observer",
+        "response": {
+          "product_id": "6277b01a-f08d-50b6-92f7-e3ccf162b3a0",
+          "on_hand": 23,
+          "reserved": 0,
+          "available": 23,
+          "version": 3
+        },
+        "error": null,
+        "counters_verified": true
+      },
+      "available": 23,
+      "catalog_evidence": {
+        "endpoint": "/commerce/products/6277b01a-f08d-50b6-92f7-e3ccf162b3a0",
+        "status": 200,
+        "source": "synthetic_merchant_observer",
+        "observed_at": "2026-10-17T18:29:17.033622+00:00",
+        "response": {
+          "product_id": "6277b01a-f08d-50b6-92f7-e3ccf162b3a0",
+          "version": 1,
+          "published_revision": 1
+        },
+        "error": null
+      },
+      "product_version": 1,
+      "published_revision": 1
+    },
+    "65850e25-7864-5005-9c68-ccfb0ab0b3b4": {
+      "product_id": "65850e25-7864-5005-9c68-ccfb0ab0b3b4",
+      "sku": "PF-DIG-HEADPHONES-TRAVEL-01",
+      "name": "旅途头戴降噪耳机（合成样品）",
+      "price_minor": 34900,
+      "currency": "CNY",
+      "category": "digital",
+      "images": [
+        {
+          "asset_id": "62b0071b-6c61-4399-962c-7a730d0612ce",
+          "alt": "深色头戴耳机实物照片（合成样品示意图）"
+        }
+      ],
+      "description": "作品集合成耳机样品；降噪、重量和续航为演示规格，适用场景含通勤和旅行。",
+      "specifications": {
+        "product_type": "headphones",
+        "wearing_style": "over_ear",
+        "weight_g": 265,
+        "battery_hours": 48,
+        "noise_cancelling": true,
+        "use_cases": [
+          "commute",
+          "office",
+          "travel"
+        ],
+        "source": "synthetic demo specifications"
+      },
+      "inventory_evidence": {
+        "endpoint": "/commerce/inventory/65850e25-7864-5005-9c68-ccfb0ab0b3b4",
+        "status": 200,
+        "observed_at": "2026-10-17T18:29:17.049808+00:00",
+        "source": "synthetic_merchant_observer",
+        "response": {
+          "product_id": "65850e25-7864-5005-9c68-ccfb0ab0b3b4",
+          "on_hand": 24,
+          "reserved": 0,
+          "available": 24,
+          "version": 1
+        },
+        "error": null,
+        "counters_verified": true
+      },
+      "available": 24,
+      "catalog_evidence": {
+        "endpoint": "/commerce/products/65850e25-7864-5005-9c68-ccfb0ab0b3b4",
+        "status": 200,
+        "source": "synthetic_merchant_observer",
+        "observed_at": "2026-10-17T18:29:17.058030+00:00",
+        "response": {
+          "product_id": "65850e25-7864-5005-9c68-ccfb0ab0b3b4",
+          "version": 1,
+          "published_revision": 1
+        },
+        "error": null
+      },
+      "product_version": 1,
+      "published_revision": 1
+    }
+  },
+  "observations_reconstructed": [
+    {
+      "status": "success",
+      "tool_call_id": "call_00_rq1zQjUKxYZUlniLHkbT9041",
+      "tool_name": "search_products_filtered",
+      "output": {
+        "items": [
+          {
+            "product_id": "6277b01a-f08d-50b6-92f7-e3ccf162b3a0",
+            "sku": "PF-DIG-HEADPHONES-LIGHT-01",
+            "name": "轻行头戴耳机（合成样品）",
+            "price_minor": 24900,
+            "currency": "CNY",
+            "specifications": {
+              "product_type": "headphones",
+              "wearing_style": "over_ear",
+              "weight_g": 210,
+              "battery_hours": 32,
+              "noise_cancelling": false,
+              "use_cases": [
+                "commute",
+                "office",
+                "travel"
+              ],
+              "source": "synthetic demo specifications"
+            },
+            "available": 23,
+            "observed_at": "2026-10-17T18:31:28.242875Z",
+            "images": [
+              {
+                "asset_id": "1d91b00f-514f-46c4-a508-78989df6e6f3",
+                "alt": "浅色头戴耳机实物照片（合成样品示意图）"
+              }
+            ],
+            "description": "作品集合成耳机样品；重量和续航为筛选与比较使用的演示规格。"
+          },
+          {
+            "product_id": "65850e25-7864-5005-9c68-ccfb0ab0b3b4",
+            "sku": "PF-DIG-HEADPHONES-TRAVEL-01",
+            "name": "旅途头戴降噪耳机（合成样品）",
+            "price_minor": 34900,
+            "currency": "CNY",
+            "specifications": {
+              "product_type": "headphones",
+              "wearing_style": "over_ear",
+              "weight_g": 265,
+              "battery_hours": 48,
+              "noise_cancelling": true,
+              "use_cases": [
+                "commute",
+                "office",
+                "travel"
+              ],
+              "source": "synthetic demo specifications"
+            },
+            "available": 24,
+            "observed_at": "2026-10-17T18:31:28.242875Z",
+            "images": [
+              {
+                "asset_id": "62b0071b-6c61-4399-962c-7a730d0612ce",
+                "alt": "深色头戴耳机实物照片（合成样品示意图）"
+              }
+            ],
+            "description": "作品集合成耳机样品；降噪、重量和续航为演示规格，适用场景含通勤和旅行。"
+          }
+        ],
+        "has_more": false,
+        "next_offset": null
+      }
+    }
+  ]
+}

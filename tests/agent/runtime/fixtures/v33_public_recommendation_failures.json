@@ -1,0 +1,180 @@
+{
+  "provenance": {
+    "source_sha256": "315835ef4e0274e31e8a2363510d2c0b64138c6069bcd04f33cac1828d882ee9",
+    "image_id": "sha256:8ba158f5b5e0f301d080ac604aba3a72b827647d8d73c41ab706e92eb8d81978",
+    "record_sha256": {
+      "dev-hard-headphones-01.json": "28e3e321bbace5e49312bf6477b0d4816e7922034f2d6dfcb4ee136af349e495",
+      "dev-budget-revisions-02.json": "1ded2e6138cb991a8154c1b2f2d19b3c5e50dd607d375c10eaec7662a3f8bc72"
+    },
+    "scope": "Public model/delivered strings only; no hidden reasoning or credentials. Products reconstructed from independently read catalog. Noise original model JSON exact. Budget selected observations compacted/references rebased, with one real bag alternative; not an exact tool transcript."
+  },
+  "noise": {
+    "model_json": "{\"outcome\":\"answer\",\"content\":\"还不了解你的具体用途，先按预算、头戴式并排除入耳式筛出两款，均低于400元；告知主要用途可再调整排序。\",\"facts\":[],\"recommendations\":[{\"product_id\":\"6277b01a-f08d-50b6-92f7-e3ccf162b3a0\",\"reason\":\"若你想要较轻的头戴款，这款标称210g、续航32小时，公开适用场景含通勤与办公；降噪未标注为支持。\",\"fact_refs\":[{\"tool_call_id\":\"call_00_OPh11Z7sA2WMlpun2peV6661\",\"path\":\"items.0.description\"},{\"tool_call_id\":\"call_00_OPh11Z7sA2WMlpun2peV6661\",\"path\":\"items.0.specifications.weight_g\"},{\"tool_call_id\":\"call_00_OPh11Z7sA2WMlpun2peV6661\",\"path\":\"items.0.specifications.battery_hours\"},{\"tool_call_id\":\"call_00_OPh11Z7sA2WMlpun2peV6661\",\"path\":\"items.0.specifications.noise_cancelling\"}]},{\"product_id\":\"65850e25-7864-5005-9c68-ccfb0ab0b3b4\",\"reason\":\"若你常在通勤或旅途中使用，这款公开标注支持降噪，标称续航48小时；重量265g。\",\"fact_refs\":[{\"tool_call_id\":\"call_00_OPh11Z7sA2WMlpun2peV6661\",\"path\":\"items.1.description\"},{\"tool_call_id\":\"call_00_OPh11Z7sA2WMlpun2peV6661\",\"path\":\"items.1.specifications.noise_cancelling\"},{\"tool_call_id\":\"call_00_OPh11Z7sA2WMlpun2peV6661\",\"path\":\"items.1.specifications.battery_hours\"},{\"tool_call_id\":\"call_00_OPh11Z7sA2WMlpun2peV6661\",\"path\":\"items.1.specifications.weight_g\"}]}],\"next_question\":\"use_case\"}",
+    "items": [
+      {
+        "product_id": "6277b01a-f08d-50b6-92f7-e3ccf162b3a0",
+        "sku": "PF-DIG-HEADPHONES-LIGHT-01",
+        "name": "轻行头戴耳机（合成样品）",
+        "description": "作品集合成耳机样品；重量和续航为筛选与比较使用的演示规格。",
+        "price_minor": 24900,
+        "currency": "CNY",
+        "available": 23,
+        "specifications": {
+          "product_type": "headphones",
+          "wearing_style": "over_ear",
+          "weight_g": 210,
+          "battery_hours": 32,
+          "noise_cancelling": false,
+          "use_cases": [
+            "commute",
+            "office",
+            "travel"
+          ],
+          "source": "synthetic demo specifications"
+        }
+      },
+      {
+        "product_id": "65850e25-7864-5005-9c68-ccfb0ab0b3b4",
+        "sku": "PF-DIG-HEADPHONES-TRAVEL-01",
+        "name": "旅途头戴降噪耳机（合成样品）",
+        "description": "作品集合成耳机样品；降噪、重量和续航为演示规格，适用场景含通勤和旅行。",
+        "price_minor": 34900,
+        "currency": "CNY",
+        "available": 24,
+        "specifications": {
+          "product_type": "headphones",
+          "wearing_style": "over_ear",
+          "weight_g": 265,
+          "battery_hours": 48,
+          "noise_cancelling": true,
+          "use_cases": [
+            "commute",
+            "office",
+            "travel"
+          ],
+          "source": "synthetic demo specifications"
+        }
+      }
+    ],
+    "observed_bad_answer": "还不了解你的具体用途，先按预算、头戴式并排除入耳式筛出两款，均低于400元；告知主要用途可再调整排序。\n\n1. **轻行头戴耳机（合成样品），249.00 元**：若你想要较轻的头戴款，这款标称210g、续航32小时，公开适用场景含通勤与办公；公开规格明确标注不支持降噪为支持。\n\n2. **旅途头戴降噪耳机（合成样品），349.00 元**：若你常在通勤或旅途中使用，这款公开标注支持降噪，标称续航48小时；重量265g。\n\n你主要希望用在哪种场景？"
+  },
+  "budget": {
+    "model_json": {
+      "outcome": "answer",
+      "content": "已按当前条件核对以下3款商品，逐件推荐依据如下。",
+      "facts": [],
+      "recommendations": [
+        {
+          "product_id": "67e6645c-3737-55af-a030-4d05e431d1a6",
+          "reason": "如果希望桌面更整洁，可以考虑这款；公开介绍为“为桌面留出清爽空间”，充电功率与适配机型尚未提供。",
+          "fact_refs": [
+            {
+              "tool_call_id": "search",
+              "path": "items.0.description"
+            }
+          ]
+        },
+        {
+          "product_id": "71568b0f-d6ad-5bcb-bd25-69d6a5128ba4",
+          "reason": "如果办公桌需要阅读照明，这款值得考虑；公开介绍为“柔和光线陪伴阅读”，亮度和调光参数尚未提供。",
+          "fact_refs": [
+            {
+              "tool_call_id": "search",
+              "path": "items.1.description"
+            }
+          ]
+        },
+        {
+          "product_id": "def79e94-6884-5143-9878-fbcaaa20429b",
+          "reason": "如果还想兼顾通勤听音，可以考虑这款；公开适用场景含通勤与运动，未标注办公用途，降噪与重量为演示规格。",
+          "fact_refs": [
+            {
+              "tool_call_id": "search",
+              "path": "items.2.description"
+            }
+          ]
+        }
+      ]
+    },
+    "items": [
+      {
+        "product_id": "67e6645c-3737-55af-a030-4d05e431d1a6",
+        "sku": "PF-DIG-CHARGER-01",
+        "name": "无线充电支架",
+        "description": "为桌面留出清爽空间。",
+        "price_minor": 13900,
+        "currency": "CNY",
+        "available": 24,
+        "specifications": {
+          "product_type": null,
+          "wearing_style": null,
+          "weight_g": null,
+          "battery_hours": null,
+          "noise_cancelling": null,
+          "use_cases": [],
+          "source": null
+        }
+      },
+      {
+        "product_id": "71568b0f-d6ad-5bcb-bd25-69d6a5128ba4",
+        "sku": "PF-HOME-LAMP-01",
+        "name": "暖光阅读台灯",
+        "description": "柔和光线陪伴阅读。",
+        "price_minor": 18900,
+        "currency": "CNY",
+        "available": 24,
+        "specifications": {
+          "product_type": null,
+          "wearing_style": null,
+          "weight_g": null,
+          "battery_hours": null,
+          "noise_cancelling": null,
+          "use_cases": [],
+          "source": null
+        }
+      },
+      {
+        "product_id": "def79e94-6884-5143-9878-fbcaaa20429b",
+        "sku": "PF-DIG-HEADPHONES-IN-EAR-01",
+        "name": "随行入耳耳机（合成样品）",
+        "description": "作品集合成入耳耳机样品；降噪、重量和续航为演示规格，适用场景含运动和通勤。",
+        "price_minor": 19900,
+        "currency": "CNY",
+        "available": 24,
+        "specifications": {
+          "product_type": "headphones",
+          "wearing_style": "in_ear",
+          "weight_g": 46,
+          "battery_hours": 24,
+          "noise_cancelling": true,
+          "use_cases": [
+            "commute",
+            "sport",
+            "travel"
+          ],
+          "source": "synthetic demo specifications"
+        }
+      },
+      {
+        "product_id": "873f8a2c-5bc8-59c6-9a44-54256a47b5c7",
+        "sku": "PF-DAILY-TOTE-01",
+        "name": "帆布收纳包",
+        "description": "装下随身小物的帆布包。",
+        "price_minor": 11900,
+        "currency": "CNY",
+        "available": 24,
+        "specifications": {
+          "product_type": null,
+          "wearing_style": null,
+          "weight_g": null,
+          "battery_hours": null,
+          "noise_cancelling": null,
+          "use_cases": [],
+          "source": null
+        }
+      }
+    ],
+    "message": "预算改成每件200元以内，仍然要三款",
+    "observed_answer": "已按当前条件核对以下3款商品，逐件推荐依据如下。\n\n1. **无线充电支架，139.00 元**：如果希望桌面更整洁，可以考虑这款；公开介绍为“为桌面留出清爽空间”，充电功率与适配机型尚未提供。\n\n2. **暖光阅读台灯，189.00 元**：如果办公桌需要阅读照明，这款值得考虑；公开介绍为“柔和光线陪伴阅读”，亮度和调光参数尚未提供。\n\n3. **随行入耳耳机（合成样品），199.00 元**：如果还想兼顾通勤听音，可以考虑这款；公开适用场景含通勤与运动，未标注办公用途，降噪与重量为演示规格。"
+  }
+}

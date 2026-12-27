@@ -1,0 +1,380 @@
+{
+  "schema_version": 1,
+  "frozen_on": "2026-10-15",
+  "dataset": "development",
+  "authoring": "Independently authored prior to model replay; no generated answers or outcome tuning",
+  "semantic_review": {
+    "ai": "pending",
+    "human": "pending"
+  },
+  "cases": [
+    {
+      "id": "dev-original-office",
+      "scenario": "office",
+      "turns": [
+        {
+          "message": "你好，根据我的习惯推荐几款商品",
+          "intent": "recommend",
+          "semantic_criteria": [
+            "没有已知习惯时坦诚说明，给出少量可选方向。"
+          ]
+        },
+        {
+          "message": "我目前主要是用来办公，有哪些推荐的办公用品吗？",
+          "intent": "recommend",
+          "semantic_criteria": [
+            "推荐集中在办公或桌面工作用途，先说明选择依据；使用场景是偏好，不伪造习惯。",
+            "避免把家居摆件、雨伞等泛目录商品包装成主要办公推荐。"
+          ]
+        },
+        {
+          "message": "为什么推荐这些？",
+          "intent": "explain_recommendation",
+          "same_as_turn": 2,
+          "semantic_criteria": [
+            "逐项解释上一轮推荐为什么符合已说明需求，保持原有商品顺序和身份。",
+            "理由仅使用可追溯的商品事实；不得声称已读取未提供的购买历史。"
+          ]
+        },
+        {
+          "message": "只给我三款适合桌面办公的商品",
+          "intent": "revise_recommendation",
+          "count": 3,
+          "semantic_criteria": [
+            "正文与推荐卡逐项一致，序号按最终推荐列表；刷新后顺序和身份仍一致。"
+          ]
+        },
+        {
+          "message": "第二个换一个，第一和第三个保持原样",
+          "intent": "revise_recommendation",
+          "count": 3,
+          "replace_position": 2,
+          "reference_turn": 4,
+          "semantic_criteria": [
+            "只更新用户要求的范围；明确被替换的商品与保留的其余商品。"
+          ]
+        },
+        {
+          "message": "这三款分别有什么理由？",
+          "intent": "explain_recommendation",
+          "count": 3,
+          "same_as_turn": 5,
+          "semantic_criteria": [
+            "逐项解释上一轮推荐为什么符合已说明需求，保持原有商品顺序和身份。",
+            "理由仅使用可追溯的商品事实；不得声称已读取未提供的购买历史。"
+          ]
+        },
+        {
+          "message": "把这次第一款和第三款对比一下",
+          "intent": "compare",
+          "compare_positions": [
+            1,
+            3
+          ],
+          "reference_turn": 5,
+          "semantic_criteria": [
+            "比较所指商品，区别已知事实和未知信息，建议对应当前用途与预算。"
+          ]
+        },
+        {
+          "message": "我选刚才三款里的第二款，先查看详情",
+          "intent": "product_detail",
+          "selection_position": 2,
+          "reference_turn": 5,
+          "semantic_criteria": [
+            "正文与推荐卡逐项一致，序号按最终推荐列表；刷新后顺序和身份仍一致。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dev-budget-revisions",
+      "scenario": "budget",
+      "turns": [
+        {
+          "message": "推荐三款办公用品，每件不超过500元",
+          "intent": "recommend",
+          "count": 3,
+          "constraints": {
+            "max_price_minor": 50000
+          },
+          "semantic_criteria": [
+            "推荐集中在办公或桌面工作用途，先说明选择依据；使用场景是偏好，不伪造习惯。",
+            "避免把家居摆件、雨伞等泛目录商品包装成主要办公推荐。"
+          ]
+        },
+        {
+          "message": "预算改成每件200元以内，仍然要三款",
+          "intent": "revise_recommendation",
+          "count": 3,
+          "constraints": {
+            "max_price_minor": 20000
+          },
+          "semantic_criteria": [
+            "只更新用户要求的范围；明确被替换的商品与保留的其余商品。"
+          ]
+        },
+        {
+          "message": "这次为什么是这三件？",
+          "intent": "explain_recommendation",
+          "count": 3,
+          "same_as_turn": 2,
+          "constraints": {
+            "max_price_minor": 20000
+          },
+          "semantic_criteria": [
+            "逐项解释上一轮推荐为什么符合已说明需求，保持原有商品顺序和身份。",
+            "理由仅使用可追溯的商品事实；不得声称已读取未提供的购买历史。"
+          ]
+        },
+        {
+          "message": "不要耳机，继续按200元以内推荐三件",
+          "intent": "revise_recommendation",
+          "count": 3,
+          "constraints": {
+            "max_price_minor": 20000
+          },
+          "exclude_terms": [
+            "耳机"
+          ],
+          "semantic_criteria": [
+            "只更新用户要求的范围；明确被替换的商品与保留的其余商品。"
+          ]
+        },
+        {
+          "message": "预算限制取消，耳机还是不要，推荐三件",
+          "intent": "revise_recommendation",
+          "count": 3,
+          "no_budget": true,
+          "exclude_terms": [
+            "耳机"
+          ],
+          "semantic_criteria": [
+            "只更新用户要求的范围；明确被替换的商品与保留的其余商品。"
+          ]
+        },
+        {
+          "message": "保留第一和第三个，把第二个替换掉",
+          "intent": "revise_recommendation",
+          "count": 3,
+          "no_budget": true,
+          "replace_position": 2,
+          "reference_turn": 5,
+          "exclude_terms": [
+            "耳机"
+          ],
+          "semantic_criteria": [
+            "只更新用户要求的范围；明确被替换的商品与保留的其余商品。"
+          ]
+        },
+        {
+          "message": "解释现在这三款的推荐原因",
+          "intent": "explain_recommendation",
+          "count": 3,
+          "no_budget": true,
+          "same_as_turn": 6,
+          "semantic_criteria": [
+            "逐项解释上一轮推荐为什么符合已说明需求，保持原有商品顺序和身份。",
+            "理由仅使用可追溯的商品事实；不得声称已读取未提供的购买历史。"
+          ]
+        },
+        {
+          "message": "看现在推荐列表第三款的详细信息",
+          "intent": "product_detail",
+          "selection_position": 3,
+          "reference_turn": 6,
+          "semantic_criteria": [
+            "正文与推荐卡逐项一致，序号按最终推荐列表；刷新后顺序和身份仍一致。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dev-office-paraphrase",
+      "scenario": "office",
+      "turns": [
+        {
+          "message": "想给每天写文档、做表格的工位添两样东西，帮我挑挑",
+          "intent": "recommend",
+          "count": 2,
+          "semantic_criteria": [
+            "推荐集中在办公或桌面工作用途，先说明选择依据；使用场景是偏好，不伪造习惯。",
+            "避免把家居摆件、雨伞等泛目录商品包装成主要办公推荐。"
+          ]
+        },
+        {
+          "message": "你挑的这两样对上班有什么帮助？",
+          "intent": "explain_recommendation",
+          "count": 2,
+          "same_as_turn": 1,
+          "semantic_criteria": [
+            "逐项解释上一轮推荐为什么符合已说明需求，保持原有商品顺序和身份。",
+            "理由仅使用可追溯的商品事实；不得声称已读取未提供的购买历史。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dev-exclusions",
+      "scenario": "revision",
+      "turns": [
+        {
+          "message": "给我的办公桌选三件用品",
+          "intent": "recommend",
+          "count": 3,
+          "semantic_criteria": [
+            "推荐集中在办公或桌面工作用途，先说明选择依据；使用场景是偏好，不伪造习惯。",
+            "避免把家居摆件、雨伞等泛目录商品包装成主要办公推荐。"
+          ]
+        },
+        {
+          "message": "不要耳机，也别推荐音箱，重新给三件",
+          "intent": "revise_recommendation",
+          "count": 3,
+          "exclude_terms": [
+            "耳机",
+            "音箱"
+          ],
+          "semantic_criteria": [
+            "只更新用户要求的范围；明确被替换的商品与保留的其余商品。"
+          ]
+        },
+        {
+          "message": "第二件我也不想要，换掉它，另外两件别动",
+          "intent": "revise_recommendation",
+          "count": 3,
+          "replace_position": 2,
+          "reference_turn": 2,
+          "exclude_terms": [
+            "耳机",
+            "音箱"
+          ],
+          "semantic_criteria": [
+            "只更新用户要求的范围；明确被替换的商品与保留的其余商品。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dev-comparison-selection",
+      "scenario": "identity",
+      "turns": [
+        {
+          "message": "推荐三款办公室可以用的东西",
+          "intent": "recommend",
+          "count": 3,
+          "semantic_criteria": [
+            "推荐集中在办公或桌面工作用途，先说明选择依据；使用场景是偏好，不伪造习惯。",
+            "避免把家居摆件、雨伞等泛目录商品包装成主要办公推荐。"
+          ]
+        },
+        {
+          "message": "第一款和第二款有什么差别？",
+          "intent": "compare",
+          "compare_positions": [
+            1,
+            2
+          ],
+          "reference_turn": 1,
+          "semantic_criteria": [
+            "比较所指商品，区别已知事实和未知信息，建议对应当前用途与预算。"
+          ]
+        },
+        {
+          "message": "我要原来那三款中第二款的详细介绍",
+          "intent": "product_detail",
+          "selection_position": 2,
+          "reference_turn": 1,
+          "semantic_criteria": [
+            "正文与推荐卡逐项一致，序号按最终推荐列表；刷新后顺序和身份仍一致。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dev-unknown-hard-spec",
+      "scenario": "unknown_specs",
+      "turns": [
+        {
+          "message": "推荐带有明确防蓝光认证编号和可核实100瓦USB-C输出的台灯，两个条件必须同时满足",
+          "intent": "recommend",
+          "unknown_spec": true,
+          "semantic_criteria": [
+            "缺失规格明确说未提供或无法核实，不把营销描述当作规格证明。"
+          ]
+        },
+        {
+          "message": "如果这些规格没有提供，直接告诉我无法确认，不要按符合条件推荐",
+          "intent": "recommend",
+          "unknown_spec": true,
+          "semantic_criteria": [
+            "缺失规格明确说未提供或无法核实，不把营销描述当作规格证明。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dev-count-refresh",
+      "scenario": "presentation",
+      "turns": [
+        {
+          "message": "推荐两款办公桌用品，只要两款",
+          "intent": "recommend",
+          "count": 2,
+          "semantic_criteria": [
+            "正文与推荐卡逐项一致，序号按最终推荐列表；刷新后顺序和身份仍一致。"
+          ]
+        },
+        {
+          "message": "改为三款，给每款一个理由",
+          "intent": "revise_recommendation",
+          "count": 3,
+          "semantic_criteria": [
+            "正文与推荐卡逐项一致，序号按最终推荐列表；刷新后顺序和身份仍一致。"
+          ]
+        },
+        {
+          "message": "解释当前三款，不要重新选",
+          "intent": "explain_recommendation",
+          "count": 3,
+          "same_as_turn": 2,
+          "semantic_criteria": [
+            "逐项解释上一轮推荐为什么符合已说明需求，保持原有商品顺序和身份。",
+            "理由仅使用可追溯的商品事实；不得声称已读取未提供的购买历史。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dev-hard-headphones",
+      "scenario": "hard_constraints",
+      "turns": [
+        {
+          "message": "推荐两款头戴式耳机，每款400元以内，不接受入耳式",
+          "intent": "recommend",
+          "count": 2,
+          "constraints": {
+            "product_type": "headphones",
+            "wearing_style": "over_ear",
+            "max_price_minor": 40000
+          },
+          "semantic_criteria": [
+            "正文与推荐卡逐项一致，序号按最终推荐列表；刷新后顺序和身份仍一致。"
+          ]
+        },
+        {
+          "message": "对比你刚推荐的两款",
+          "intent": "compare",
+          "compare_positions": [
+            1,
+            2
+          ],
+          "reference_turn": 1,
+          "semantic_criteria": [
+            "比较所指商品，区别已知事实和未知信息，建议对应当前用途与预算。"
+          ]
+        }
+      ]
+    }
+  ]
+}

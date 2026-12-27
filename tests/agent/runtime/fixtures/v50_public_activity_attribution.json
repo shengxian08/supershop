@@ -1,0 +1,803 @@
+{
+  "scope": "Actual PUBLIC requests/final and saved user/assistant history/previous/result. No hidden reasoning or invented raw tools.",
+  "user_texts": [
+    "你好，根据我的习惯推荐几款商品",
+    "我目前主要是用来办公，有哪些推荐的办公用品吗？",
+    "为什么推荐这些？"
+  ],
+  "assistant_history": [
+    "你的习惯我还不太了解，先按不同用途给出三款初选，供你对照。\n\n1. **随行入耳耳机（合成样品），199.00 元**：若你常在通勤或运动时听音，这款入耳式耳机的公开资料标注了通勤、运动与旅行场景，并写明支持降噪。\n\n2. **桌面机械键盘，399.00 元**：若你主要在桌面打字或书写，这款的公开介绍明确面向桌面工作与书写；键轴等参数尚未提供。\n\n3. **暖光阅读台灯，189.00 元**：若你偏好在家阅读，这款的公开介绍主打柔和光线陪伴阅读；亮度等具体参数尚未提供。\n\n你主要希望用在哪种场景？",
+    "已按当前条件核对以下3款商品，逐件推荐依据如下。\n\n1. **桌面机械键盘，399.00 元**：若你主要在桌前打字和书写，这款公开介绍明确面向桌面工作与书写，399.00元；键轴等参数尚未提供。\n\n2. **无线充电支架，139.00 元**：若你希望桌面少些线材，这款无线充电支架的公开介绍写明为桌面留出清爽空间，139.00元；充电功率尚未提供。\n\n3. **轻行头戴耳机（合成样品），249.00 元**：如果你办公时也想听点声音，这款公开用途规格里含办公场景，249.00元，续航32小时；明确不支持降噪。\n\n你希望预算控制在多少以内？"
+  ],
+  "previous": {
+    "version": 1,
+    "blocks": [
+      {
+        "kind": "product_search",
+        "data": {
+          "items": [
+            {
+              "product_id": "2fe8b1fe-54b2-513c-beba-b6a9cccd9346",
+              "sku": "PF-DIG-KEYBOARD-01",
+              "name": "桌面机械键盘",
+              "price_minor": 39900,
+              "currency": "CNY",
+              "specifications": {
+                "product_type": null,
+                "wearing_style": null,
+                "weight_g": null,
+                "battery_hours": null,
+                "noise_cancelling": null,
+                "use_cases": [],
+                "source": null
+              },
+              "available": 24,
+              "observed_at": "2026-10-18T02:19:51.638722Z",
+              "images": [
+                {
+                  "asset_id": "bc9b0e79-8944-4385-b0c2-19544211156b",
+                  "alt": "米白色与鼠尾草绿机械键盘"
+                }
+              ]
+            },
+            {
+              "product_id": "67e6645c-3737-55af-a030-4d05e431d1a6",
+              "sku": "PF-DIG-CHARGER-01",
+              "name": "无线充电支架",
+              "price_minor": 13900,
+              "currency": "CNY",
+              "specifications": {
+                "product_type": null,
+                "wearing_style": null,
+                "weight_g": null,
+                "battery_hours": null,
+                "noise_cancelling": null,
+                "use_cases": [],
+                "source": null
+              },
+              "available": 24,
+              "observed_at": "2026-10-18T02:19:51.638722Z",
+              "images": [
+                {
+                  "asset_id": "0a3464aa-0418-42fa-9da1-cb7ad8ddb75c",
+                  "alt": "米白色无线充电支架"
+                }
+              ]
+            },
+            {
+              "product_id": "6277b01a-f08d-50b6-92f7-e3ccf162b3a0",
+              "sku": "PF-DIG-HEADPHONES-LIGHT-01",
+              "name": "轻行头戴耳机（合成样品）",
+              "price_minor": 24900,
+              "currency": "CNY",
+              "specifications": {
+                "product_type": "headphones",
+                "wearing_style": "over_ear",
+                "weight_g": 210,
+                "battery_hours": 32,
+                "noise_cancelling": false,
+                "use_cases": [
+                  "commute",
+                  "office",
+                  "travel"
+                ],
+                "source": "synthetic demo specifications"
+              },
+              "available": 23,
+              "observed_at": "2026-10-18T02:19:51.638722Z",
+              "images": [
+                {
+                  "asset_id": "1d91b00f-514f-46c4-a508-78989df6e6f3",
+                  "alt": "浅色头戴耳机实物照片（合成样品示意图）"
+                }
+              ]
+            }
+          ],
+          "has_more": false,
+          "next_offset": null,
+          "display_mode": "recommendation"
+        }
+      },
+      {
+        "kind": "agent_task",
+        "data": {
+          "task_mode": "shopping",
+          "outcome": "verified",
+          "facts": [
+            {
+              "tool_call_id": "call_00_0oHqjn3D27otNDcKfRaj6364",
+              "tool_name": "search_products_filtered",
+              "path": "items.3.description",
+              "value": "适合桌面工作与书写的键盘。",
+              "observed_at": null,
+              "label": "商品说明",
+              "display_value": "适合桌面工作与书写的键盘。",
+              "subject": "桌面机械键盘",
+              "product_id": "2fe8b1fe-54b2-513c-beba-b6a9cccd9346"
+            },
+            {
+              "tool_call_id": "call_00_0oHqjn3D27otNDcKfRaj6364",
+              "tool_name": "search_products_filtered",
+              "path": "items.2.description",
+              "value": "为桌面留出清爽空间。",
+              "observed_at": null,
+              "label": "商品说明",
+              "display_value": "为桌面留出清爽空间。",
+              "subject": "无线充电支架",
+              "product_id": "67e6645c-3737-55af-a030-4d05e431d1a6"
+            },
+            {
+              "tool_call_id": "call_00_0oHqjn3D27otNDcKfRaj6364",
+              "tool_name": "search_products_filtered",
+              "path": "items.0.specifications.use_cases.1",
+              "value": "office",
+              "observed_at": null,
+              "label": "已核对信息",
+              "display_value": "office",
+              "subject": "轻行头戴耳机（合成样品）",
+              "product_id": "6277b01a-f08d-50b6-92f7-e3ccf162b3a0"
+            },
+            {
+              "tool_call_id": "call_00_0oHqjn3D27otNDcKfRaj6364",
+              "tool_name": "search_products_filtered",
+              "path": "items.0.specifications.battery_hours",
+              "value": 32,
+              "observed_at": null,
+              "label": "续航",
+              "display_value": "32 小时",
+              "subject": "轻行头戴耳机（合成样品）",
+              "product_id": "6277b01a-f08d-50b6-92f7-e3ccf162b3a0"
+            },
+            {
+              "tool_call_id": "call_00_0oHqjn3D27otNDcKfRaj6364",
+              "tool_name": "search_products_filtered",
+              "path": "items.0.specifications.noise_cancelling",
+              "value": false,
+              "observed_at": null,
+              "label": "主动降噪",
+              "display_value": "否",
+              "subject": "轻行头戴耳机（合成样品）",
+              "product_id": "6277b01a-f08d-50b6-92f7-e3ccf162b3a0"
+            },
+            {
+              "tool_call_id": "call_00_0oHqjn3D27otNDcKfRaj6364",
+              "tool_name": "search_products_filtered",
+              "path": "items.0.price_minor",
+              "value": 24900,
+              "observed_at": null,
+              "label": "当前售价",
+              "display_value": "249.00 元",
+              "subject": "轻行头戴耳机（合成样品）",
+              "product_id": "6277b01a-f08d-50b6-92f7-e3ccf162b3a0"
+            },
+            {
+              "tool_call_id": "call_00_0oHqjn3D27otNDcKfRaj6364",
+              "tool_name": "search_products_filtered",
+              "path": "items.0.available",
+              "value": 23,
+              "observed_at": null,
+              "label": "可用库存",
+              "display_value": "23",
+              "subject": "轻行头戴耳机（合成样品）",
+              "product_id": "6277b01a-f08d-50b6-92f7-e3ccf162b3a0"
+            },
+            {
+              "tool_call_id": "call_00_0oHqjn3D27otNDcKfRaj6364",
+              "tool_name": "search_products_filtered",
+              "path": "items.0.description",
+              "value": "作品集合成耳机样品；重量和续航为筛选与比较使用的演示规格。",
+              "observed_at": null,
+              "label": "商品说明",
+              "display_value": "作品集合成耳机样品；重量和续航为筛选与比较使用的演示规格。",
+              "subject": "轻行头戴耳机（合成样品）",
+              "product_id": "6277b01a-f08d-50b6-92f7-e3ccf162b3a0"
+            },
+            {
+              "tool_call_id": "call_00_0oHqjn3D27otNDcKfRaj6364",
+              "tool_name": "search_products_filtered",
+              "path": "items.0.specifications.wearing_style",
+              "value": "over_ear",
+              "observed_at": null,
+              "label": "佩戴方式",
+              "display_value": "头戴式",
+              "subject": "轻行头戴耳机（合成样品）",
+              "product_id": "6277b01a-f08d-50b6-92f7-e3ccf162b3a0"
+            },
+            {
+              "tool_call_id": "call_00_0oHqjn3D27otNDcKfRaj6364",
+              "tool_name": "search_products_filtered",
+              "path": "items.0.specifications.weight_g",
+              "value": 210,
+              "observed_at": null,
+              "label": "重量",
+              "display_value": "210 克",
+              "subject": "轻行头戴耳机（合成样品）",
+              "product_id": "6277b01a-f08d-50b6-92f7-e3ccf162b3a0"
+            },
+            {
+              "tool_call_id": "call_00_0oHqjn3D27otNDcKfRaj6364",
+              "tool_name": "search_products_filtered",
+              "path": "items.0.specifications.source",
+              "value": "synthetic demo specifications",
+              "observed_at": null,
+              "label": "资料来源",
+              "display_value": "synthetic demo specifications",
+              "subject": "轻行头戴耳机（合成样品）",
+              "product_id": "6277b01a-f08d-50b6-92f7-e3ccf162b3a0"
+            },
+            {
+              "tool_call_id": "call_00_0oHqjn3D27otNDcKfRaj6364",
+              "tool_name": "search_products_filtered",
+              "path": "items.2.price_minor",
+              "value": 13900,
+              "observed_at": null,
+              "label": "当前售价",
+              "display_value": "139.00 元",
+              "subject": "无线充电支架",
+              "product_id": "67e6645c-3737-55af-a030-4d05e431d1a6"
+            },
+            {
+              "tool_call_id": "call_00_0oHqjn3D27otNDcKfRaj6364",
+              "tool_name": "search_products_filtered",
+              "path": "items.2.available",
+              "value": 24,
+              "observed_at": null,
+              "label": "可用库存",
+              "display_value": "24",
+              "subject": "无线充电支架",
+              "product_id": "67e6645c-3737-55af-a030-4d05e431d1a6"
+            },
+            {
+              "tool_call_id": "call_00_0oHqjn3D27otNDcKfRaj6364",
+              "tool_name": "search_products_filtered",
+              "path": "items.3.price_minor",
+              "value": 39900,
+              "observed_at": null,
+              "label": "当前售价",
+              "display_value": "399.00 元",
+              "subject": "桌面机械键盘",
+              "product_id": "2fe8b1fe-54b2-513c-beba-b6a9cccd9346"
+            },
+            {
+              "tool_call_id": "call_00_0oHqjn3D27otNDcKfRaj6364",
+              "tool_name": "search_products_filtered",
+              "path": "items.3.available",
+              "value": 24,
+              "observed_at": null,
+              "label": "可用库存",
+              "display_value": "24",
+              "subject": "桌面机械键盘",
+              "product_id": "2fe8b1fe-54b2-513c-beba-b6a9cccd9346"
+            },
+            {
+              "tool_call_id": "call_00_0oHqjn3D27otNDcKfRaj6364",
+              "tool_name": "search_products_filtered",
+              "path": "items.2.name",
+              "value": "无线充电支架",
+              "observed_at": null,
+              "label": "商品名称",
+              "display_value": "无线充电支架",
+              "subject": "无线充电支架",
+              "product_id": "67e6645c-3737-55af-a030-4d05e431d1a6"
+            },
+            {
+              "tool_call_id": "call_00_0oHqjn3D27otNDcKfRaj6364",
+              "tool_name": "search_products_filtered",
+              "path": "items.2.currency",
+              "value": "CNY",
+              "observed_at": null,
+              "label": "币种",
+              "display_value": "CNY",
+              "subject": "无线充电支架",
+              "product_id": "67e6645c-3737-55af-a030-4d05e431d1a6"
+            },
+            {
+              "tool_call_id": "call_00_0oHqjn3D27otNDcKfRaj6364",
+              "tool_name": "search_products_filtered",
+              "path": "items.0.name",
+              "value": "轻行头戴耳机（合成样品）",
+              "observed_at": null,
+              "label": "商品名称",
+              "display_value": "轻行头戴耳机（合成样品）",
+              "subject": "轻行头戴耳机（合成样品）",
+              "product_id": "6277b01a-f08d-50b6-92f7-e3ccf162b3a0"
+            },
+            {
+              "tool_call_id": "call_00_0oHqjn3D27otNDcKfRaj6364",
+              "tool_name": "search_products_filtered",
+              "path": "items.0.currency",
+              "value": "CNY",
+              "observed_at": null,
+              "label": "币种",
+              "display_value": "CNY",
+              "subject": "轻行头戴耳机（合成样品）",
+              "product_id": "6277b01a-f08d-50b6-92f7-e3ccf162b3a0"
+            },
+            {
+              "tool_call_id": "call_00_0oHqjn3D27otNDcKfRaj6364",
+              "tool_name": "search_products_filtered",
+              "path": "items.3.name",
+              "value": "桌面机械键盘",
+              "observed_at": null,
+              "label": "商品名称",
+              "display_value": "桌面机械键盘",
+              "subject": "桌面机械键盘",
+              "product_id": "2fe8b1fe-54b2-513c-beba-b6a9cccd9346"
+            },
+            {
+              "tool_call_id": "call_00_0oHqjn3D27otNDcKfRaj6364",
+              "tool_name": "search_products_filtered",
+              "path": "items.3.currency",
+              "value": "CNY",
+              "observed_at": null,
+              "label": "币种",
+              "display_value": "CNY",
+              "subject": "桌面机械键盘",
+              "product_id": "2fe8b1fe-54b2-513c-beba-b6a9cccd9346"
+            }
+          ],
+          "constraints": {
+            "use_case": "office"
+          },
+          "constraint_origin": "model_interpretation",
+          "free_text_support": "unverified",
+          "draft": null,
+          "issues": [
+            "未采用模型开场中的无依据声明；已保留核对通过的商品、顺序和逐件理由。"
+          ],
+          "subtasks": [],
+          "summary": "已按当前条件核对以下3款商品，逐件推荐依据如下。",
+          "clarification_fields": [],
+          "intent": "revise_recommendation",
+          "recommended_product_id": "2fe8b1fe-54b2-513c-beba-b6a9cccd9346",
+          "recommendations": [
+            {
+              "product_id": "2fe8b1fe-54b2-513c-beba-b6a9cccd9346",
+              "reason": "若你主要在桌前打字和书写，这款公开介绍明确面向桌面工作与书写，399.00元；键轴等参数尚未提供。",
+              "fact_refs": [
+                {
+                  "tool_call_id": "call_00_0oHqjn3D27otNDcKfRaj6364",
+                  "path": "items.3.description"
+                }
+              ]
+            },
+            {
+              "product_id": "67e6645c-3737-55af-a030-4d05e431d1a6",
+              "reason": "若你希望桌面少些线材，这款无线充电支架的公开介绍写明为桌面留出清爽空间，139.00元；充电功率尚未提供。",
+              "fact_refs": [
+                {
+                  "tool_call_id": "call_00_0oHqjn3D27otNDcKfRaj6364",
+                  "path": "items.2.description"
+                }
+              ]
+            },
+            {
+              "product_id": "6277b01a-f08d-50b6-92f7-e3ccf162b3a0",
+              "reason": "如果你办公时也想听点声音，这款公开用途规格里含办公场景，249.00元，续航32小时；明确不支持降噪。",
+              "fact_refs": [
+                {
+                  "tool_call_id": "call_00_0oHqjn3D27otNDcKfRaj6364",
+                  "path": "items.0.specifications.use_cases.1"
+                },
+                {
+                  "tool_call_id": "call_00_0oHqjn3D27otNDcKfRaj6364",
+                  "path": "items.0.specifications.battery_hours"
+                },
+                {
+                  "tool_call_id": "call_00_0oHqjn3D27otNDcKfRaj6364",
+                  "path": "items.0.specifications.noise_cancelling"
+                }
+              ]
+            }
+          ],
+          "comparison_details": null,
+          "recommendation_source_run_id": "419aabc6-a942-4cd8-84d1-03e85525f8b2",
+          "recommendation_count_mode": "default",
+          "selected_product_id": null,
+          "selected_order_no": null,
+          "recommendation_reasons": [
+            "若你主要在桌前打字和书写，这款公开介绍明确面向桌面工作与书写，399.00元；键轴等参数尚未提供。",
+            "若你希望桌面少些线材，这款无线充电支架的公开介绍写明为桌面留出清爽空间，139.00元；充电功率尚未提供。",
+            "如果你办公时也想听点声音，这款公开用途规格里含办公场景，249.00元，续航32小时；明确不支持降噪。"
+          ],
+          "assumptions": {},
+          "preference_fields": [
+            "use_case"
+          ],
+          "next_question": "budget",
+          "answer_origin": "fallback"
+        }
+      }
+    ],
+    "truncated": false
+  },
+  "public_events": [
+    {
+      "diagnostic_kind": "SHOPPING_PROTOCOL_SHAPE",
+      "public_event": {
+        "at": 1792289999.1183257,
+        "kind": "request_controls",
+        "configured_model": "deepseek-flash",
+        "tool_count": 5,
+        "tool_choice": "auto",
+        "text_format": "json_schema",
+        "reasoning_effort": "high",
+        "max_output_tokens": 4096,
+        "has_canonical_schema_data": false
+      }
+    },
+    {
+      "diagnostic_kind": "SHOPPING_VISIBLE_MODEL",
+      "public_event": {
+        "at": 1792290003.2845674,
+        "kind": "tool",
+        "request": {
+          "tool_call_id": "call_00_fAlli3XuBv5oxA3tusVJ9663",
+          "name": "get_product_detail",
+          "arguments": {
+            "product_id": "2fe8b1fe-54b2-513c-beba-b6a9cccd9346",
+            "dialogue": {
+              "intent": "explain_recommendation",
+              "updates": {},
+              "evidence": {},
+              "evidence_source": "current_user_message"
+            }
+          }
+        }
+      }
+    },
+    {
+      "diagnostic_kind": "SHOPPING_PROTOCOL_SHAPE",
+      "public_event": {
+        "at": 1792290003.3367093,
+        "kind": "request_controls",
+        "configured_model": "deepseek-flash",
+        "tool_count": 0,
+        "tool_choice": "none",
+        "text_format": "json_object",
+        "reasoning_effort": "high",
+        "max_output_tokens": 4096,
+        "has_canonical_schema_data": true
+      }
+    },
+    {
+      "diagnostic_kind": "SHOPPING_VISIBLE_MODEL",
+      "public_event": {
+        "at": 1792290005.999011,
+        "kind": "answer",
+        "content": "{\"outcome\":\"answer\",\"content\":\"三款分别对应你办公时的打字、桌面整理和听音需求；以下是上次推荐时的公开依据。\",\"recommendations\":[{\"product_id\":\"2fe8b1fe-54b2-513c-beba-b6a9cccd9346\",\"reason\":\"若你办公主要是桌前打字书写，它公开介绍为适合桌面工作与书写的键盘；键轴手感等参数当时尚未提供。\",\"fact_refs\":[{\"tool_call_id\":\"call_00_0oHqjn3D27otNDcKfRaj6364\",\"path\":\"items.3.description\"}]},{\"product_id\":\"67e6645c-3737-55af-a030-4d05e431d1a6\",\"reason\":\"若你希望办公桌面少些线材，它的公开介绍写明可为桌面留出清爽空间；充电功率当时未提供。\",\"fact_refs\":[{\"tool_call_id\":\"call_00_0oHqjn3D27otNDcKfRaj6364\",\"path\":\"items.2.description\"}]},{\"product_id\":\"6277b01a-f08d-50b6-92f7-e3ccf162b3a0\",\"reason\":\"如果你办公时也想听点声音，它公开用途规格含办公场景，续航32小时；但明确不支持降噪，隔音表现未知。\",\"fact_refs\":[{\"tool_call_id\":\"call_00_0oHqjn3D27otNDcKfRaj6364\",\"path\":\"items.0.specifications.use_cases.1\"},{\"tool_call_id\":\"call_00_0oHqjn3D27otNDcKfRaj6364\",\"path\":\"items.0.specifications.battery_hours\"},{\"tool_call_id\":\"call_00_0oHqjn3D27otNDcKfRaj6364\",\"path\":\"items.0.specifications.noise_cancelling\"}]}],\"dialogue\":{\"intent\":\"explain_recommendation\",\"updates\":{},\"evidence\":{},\"evidence_source\":\"current_user_message\",\"answer_scope\":\"recommendations\"}}"
+      }
+    }
+  ],
+  "actual_result": {
+    "status": "success",
+    "session_id": "0ab8eaef-4d25-4539-abd2-a71dbe257fd7",
+    "run_id": "455ecba0-aecf-45b1-99fd-76010ad79f29",
+    "trace_id": "e7ebe5e3-3558-cd38-d504-e7c677c609e5",
+    "answer": "三款分别对应你办公时的打字、桌面整理和听音需求；以下是上次推荐时的公开依据。\n\n1. **桌面机械键盘**：若你办公主要是桌前打字书写，它公开介绍为适合桌面工作与书写的键盘；键轴手感等参数当时尚未提供。\n\n2. **无线充电支架**：若你希望办公桌面少些线材，它的公开介绍写明可为桌面留出清爽空间；充电功率当时未提供。\n\n3. **轻行头戴耳机（合成样品）**：如果你办公时也想听点声音，它公开用途规格含办公场景，续航32小时；但明确不支持降噪，隔音表现未知。",
+    "model_steps": 2,
+    "tool_calls": 0,
+    "replayed": true,
+    "presentation": {
+      "version": 1,
+      "blocks": [
+        {
+          "kind": "agent_task",
+          "data": {
+            "task_mode": "shopping",
+            "outcome": "verified",
+            "facts": [
+              {
+                "tool_call_id": "call_00_0oHqjn3D27otNDcKfRaj6364",
+                "tool_name": "search_products_filtered",
+                "path": "items.3.description",
+                "value": "适合桌面工作与书写的键盘。",
+                "observed_at": null,
+                "label": "商品说明",
+                "display_value": "适合桌面工作与书写的键盘。",
+                "subject": "桌面机械键盘",
+                "product_id": "2fe8b1fe-54b2-513c-beba-b6a9cccd9346"
+              },
+              {
+                "tool_call_id": "call_00_0oHqjn3D27otNDcKfRaj6364",
+                "tool_name": "search_products_filtered",
+                "path": "items.2.description",
+                "value": "为桌面留出清爽空间。",
+                "observed_at": null,
+                "label": "商品说明",
+                "display_value": "为桌面留出清爽空间。",
+                "subject": "无线充电支架",
+                "product_id": "67e6645c-3737-55af-a030-4d05e431d1a6"
+              },
+              {
+                "tool_call_id": "call_00_0oHqjn3D27otNDcKfRaj6364",
+                "tool_name": "search_products_filtered",
+                "path": "items.0.specifications.use_cases.1",
+                "value": "office",
+                "observed_at": null,
+                "label": "已核对信息",
+                "display_value": "office",
+                "subject": "轻行头戴耳机（合成样品）",
+                "product_id": "6277b01a-f08d-50b6-92f7-e3ccf162b3a0"
+              },
+              {
+                "tool_call_id": "call_00_0oHqjn3D27otNDcKfRaj6364",
+                "tool_name": "search_products_filtered",
+                "path": "items.0.specifications.battery_hours",
+                "value": 32,
+                "observed_at": null,
+                "label": "续航",
+                "display_value": "32 小时",
+                "subject": "轻行头戴耳机（合成样品）",
+                "product_id": "6277b01a-f08d-50b6-92f7-e3ccf162b3a0"
+              },
+              {
+                "tool_call_id": "call_00_0oHqjn3D27otNDcKfRaj6364",
+                "tool_name": "search_products_filtered",
+                "path": "items.0.specifications.noise_cancelling",
+                "value": false,
+                "observed_at": null,
+                "label": "主动降噪",
+                "display_value": "否",
+                "subject": "轻行头戴耳机（合成样品）",
+                "product_id": "6277b01a-f08d-50b6-92f7-e3ccf162b3a0"
+              },
+              {
+                "tool_call_id": "call_00_0oHqjn3D27otNDcKfRaj6364",
+                "tool_name": "search_products_filtered",
+                "path": "items.0.price_minor",
+                "value": 24900,
+                "observed_at": null,
+                "label": "当前售价",
+                "display_value": "249.00 元",
+                "subject": "轻行头戴耳机（合成样品）",
+                "product_id": "6277b01a-f08d-50b6-92f7-e3ccf162b3a0"
+              },
+              {
+                "tool_call_id": "call_00_0oHqjn3D27otNDcKfRaj6364",
+                "tool_name": "search_products_filtered",
+                "path": "items.0.available",
+                "value": 23,
+                "observed_at": null,
+                "label": "可用库存",
+                "display_value": "23",
+                "subject": "轻行头戴耳机（合成样品）",
+                "product_id": "6277b01a-f08d-50b6-92f7-e3ccf162b3a0"
+              },
+              {
+                "tool_call_id": "call_00_0oHqjn3D27otNDcKfRaj6364",
+                "tool_name": "search_products_filtered",
+                "path": "items.0.description",
+                "value": "作品集合成耳机样品；重量和续航为筛选与比较使用的演示规格。",
+                "observed_at": null,
+                "label": "商品说明",
+                "display_value": "作品集合成耳机样品；重量和续航为筛选与比较使用的演示规格。",
+                "subject": "轻行头戴耳机（合成样品）",
+                "product_id": "6277b01a-f08d-50b6-92f7-e3ccf162b3a0"
+              },
+              {
+                "tool_call_id": "call_00_0oHqjn3D27otNDcKfRaj6364",
+                "tool_name": "search_products_filtered",
+                "path": "items.0.specifications.wearing_style",
+                "value": "over_ear",
+                "observed_at": null,
+                "label": "佩戴方式",
+                "display_value": "头戴式",
+                "subject": "轻行头戴耳机（合成样品）",
+                "product_id": "6277b01a-f08d-50b6-92f7-e3ccf162b3a0"
+              },
+              {
+                "tool_call_id": "call_00_0oHqjn3D27otNDcKfRaj6364",
+                "tool_name": "search_products_filtered",
+                "path": "items.0.specifications.weight_g",
+                "value": 210,
+                "observed_at": null,
+                "label": "重量",
+                "display_value": "210 克",
+                "subject": "轻行头戴耳机（合成样品）",
+                "product_id": "6277b01a-f08d-50b6-92f7-e3ccf162b3a0"
+              },
+              {
+                "tool_call_id": "call_00_0oHqjn3D27otNDcKfRaj6364",
+                "tool_name": "search_products_filtered",
+                "path": "items.0.specifications.source",
+                "value": "synthetic demo specifications",
+                "observed_at": null,
+                "label": "资料来源",
+                "display_value": "synthetic demo specifications",
+                "subject": "轻行头戴耳机（合成样品）",
+                "product_id": "6277b01a-f08d-50b6-92f7-e3ccf162b3a0"
+              },
+              {
+                "tool_call_id": "call_00_0oHqjn3D27otNDcKfRaj6364",
+                "tool_name": "search_products_filtered",
+                "path": "items.2.price_minor",
+                "value": 13900,
+                "observed_at": null,
+                "label": "当前售价",
+                "display_value": "139.00 元",
+                "subject": "无线充电支架",
+                "product_id": "67e6645c-3737-55af-a030-4d05e431d1a6"
+              },
+              {
+                "tool_call_id": "call_00_0oHqjn3D27otNDcKfRaj6364",
+                "tool_name": "search_products_filtered",
+                "path": "items.2.available",
+                "value": 24,
+                "observed_at": null,
+                "label": "可用库存",
+                "display_value": "24",
+                "subject": "无线充电支架",
+                "product_id": "67e6645c-3737-55af-a030-4d05e431d1a6"
+              },
+              {
+                "tool_call_id": "call_00_0oHqjn3D27otNDcKfRaj6364",
+                "tool_name": "search_products_filtered",
+                "path": "items.3.price_minor",
+                "value": 39900,
+                "observed_at": null,
+                "label": "当前售价",
+                "display_value": "399.00 元",
+                "subject": "桌面机械键盘",
+                "product_id": "2fe8b1fe-54b2-513c-beba-b6a9cccd9346"
+              },
+              {
+                "tool_call_id": "call_00_0oHqjn3D27otNDcKfRaj6364",
+                "tool_name": "search_products_filtered",
+                "path": "items.3.available",
+                "value": 24,
+                "observed_at": null,
+                "label": "可用库存",
+                "display_value": "24",
+                "subject": "桌面机械键盘",
+                "product_id": "2fe8b1fe-54b2-513c-beba-b6a9cccd9346"
+              },
+              {
+                "tool_call_id": "call_00_0oHqjn3D27otNDcKfRaj6364",
+                "tool_name": "search_products_filtered",
+                "path": "items.2.name",
+                "value": "无线充电支架",
+                "observed_at": null,
+                "label": "商品名称",
+                "display_value": "无线充电支架",
+                "subject": "无线充电支架",
+                "product_id": "67e6645c-3737-55af-a030-4d05e431d1a6"
+              },
+              {
+                "tool_call_id": "call_00_0oHqjn3D27otNDcKfRaj6364",
+                "tool_name": "search_products_filtered",
+                "path": "items.2.currency",
+                "value": "CNY",
+                "observed_at": null,
+                "label": "币种",
+                "display_value": "CNY",
+                "subject": "无线充电支架",
+                "product_id": "67e6645c-3737-55af-a030-4d05e431d1a6"
+              },
+              {
+                "tool_call_id": "call_00_0oHqjn3D27otNDcKfRaj6364",
+                "tool_name": "search_products_filtered",
+                "path": "items.0.name",
+                "value": "轻行头戴耳机（合成样品）",
+                "observed_at": null,
+                "label": "商品名称",
+                "display_value": "轻行头戴耳机（合成样品）",
+                "subject": "轻行头戴耳机（合成样品）",
+                "product_id": "6277b01a-f08d-50b6-92f7-e3ccf162b3a0"
+              },
+              {
+                "tool_call_id": "call_00_0oHqjn3D27otNDcKfRaj6364",
+                "tool_name": "search_products_filtered",
+                "path": "items.0.currency",
+                "value": "CNY",
+                "observed_at": null,
+                "label": "币种",
+                "display_value": "CNY",
+                "subject": "轻行头戴耳机（合成样品）",
+                "product_id": "6277b01a-f08d-50b6-92f7-e3ccf162b3a0"
+              },
+              {
+                "tool_call_id": "call_00_0oHqjn3D27otNDcKfRaj6364",
+                "tool_name": "search_products_filtered",
+                "path": "items.3.name",
+                "value": "桌面机械键盘",
+                "observed_at": null,
+                "label": "商品名称",
+                "display_value": "桌面机械键盘",
+                "subject": "桌面机械键盘",
+                "product_id": "2fe8b1fe-54b2-513c-beba-b6a9cccd9346"
+              },
+              {
+                "tool_call_id": "call_00_0oHqjn3D27otNDcKfRaj6364",
+                "tool_name": "search_products_filtered",
+                "path": "items.3.currency",
+                "value": "CNY",
+                "observed_at": null,
+                "label": "币种",
+                "display_value": "CNY",
+                "subject": "桌面机械键盘",
+                "product_id": "2fe8b1fe-54b2-513c-beba-b6a9cccd9346"
+              }
+            ],
+            "constraints": {
+              "use_case": "office"
+            },
+            "constraint_origin": "model_interpretation",
+            "free_text_support": "unverified",
+            "draft": null,
+            "issues": [],
+            "subtasks": [],
+            "summary": "三款分别对应你办公时的打字、桌面整理和听音需求；以下是上次推荐时的公开依据。",
+            "clarification_fields": [],
+            "intent": "explain_recommendation",
+            "recommended_product_id": "2fe8b1fe-54b2-513c-beba-b6a9cccd9346",
+            "recommendations": [
+              {
+                "product_id": "2fe8b1fe-54b2-513c-beba-b6a9cccd9346",
+                "reason": "若你办公主要是桌前打字书写，它公开介绍为适合桌面工作与书写的键盘；键轴手感等参数当时尚未提供。",
+                "fact_refs": [
+                  {
+                    "tool_call_id": "call_00_0oHqjn3D27otNDcKfRaj6364",
+                    "path": "items.3.description"
+                  }
+                ]
+              },
+              {
+                "product_id": "67e6645c-3737-55af-a030-4d05e431d1a6",
+                "reason": "若你希望办公桌面少些线材，它的公开介绍写明可为桌面留出清爽空间；充电功率当时未提供。",
+                "fact_refs": [
+                  {
+                    "tool_call_id": "call_00_0oHqjn3D27otNDcKfRaj6364",
+                    "path": "items.2.description"
+                  }
+                ]
+              },
+              {
+                "product_id": "6277b01a-f08d-50b6-92f7-e3ccf162b3a0",
+                "reason": "如果你办公时也想听点声音，它公开用途规格含办公场景，续航32小时；但明确不支持降噪，隔音表现未知。",
+                "fact_refs": [
+                  {
+                    "tool_call_id": "call_00_0oHqjn3D27otNDcKfRaj6364",
+                    "path": "items.0.specifications.use_cases.1"
+                  },
+                  {
+                    "tool_call_id": "call_00_0oHqjn3D27otNDcKfRaj6364",
+                    "path": "items.0.specifications.battery_hours"
+                  },
+                  {
+                    "tool_call_id": "call_00_0oHqjn3D27otNDcKfRaj6364",
+                    "path": "items.0.specifications.noise_cancelling"
+                  }
+                ]
+              }
+            ],
+            "comparison_details": null,
+            "recommendation_source_run_id": "419aabc6-a942-4cd8-84d1-03e85525f8b2",
+            "recommendation_count_mode": "default",
+            "selected_product_id": null,
+            "selected_order_no": null,
+            "recommendation_reasons": [
+              "若你主要在桌前打字和书写，这款公开介绍明确面向桌面工作与书写，399.00元；键轴等参数尚未提供。",
+              "若你希望桌面少些线材，这款无线充电支架的公开介绍写明为桌面留出清爽空间，139.00元；充电功率尚未提供。",
+              "如果你办公时也想听点声音，这款公开用途规格里含办公场景，249.00元，续航32小时；明确不支持降噪。"
+            ],
+            "assumptions": {},
+            "preference_fields": [
+              "use_case"
+            ],
+            "next_question": null,
+            "answer_origin": "grounded"
+          }
+        }
+      ],
+      "truncated": false
+    },
+    "workflow": null
+  },
+  "source_hashes": {
+    "dev-original-office-01.json": "41ea67bebf45be7bbe1073945810aa4c8caf707db35e7482ac48dfc83fba8658",
+    "dev-original-office-02.json": "e0481a96cc7aa1fa59112678a74d19baba7ecb458d575f3dd3021b65cdcc9c3c",
+    "dev-original-office-03.json": "be86c53942cc557be6498f580d13b32419fa1d0fb5fd9d1d97668b4696d31a00",
+    "all-public-responses.json": "a92cebfd84ce4249545f79fb278f91e18faa482afcc24881a22c1bfa1903c7cd"
+  }
+}

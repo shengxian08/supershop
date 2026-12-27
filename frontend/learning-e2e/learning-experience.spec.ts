@@ -1,0 +1,147 @@
+import { test, expect } from '@playwright/test'
+
+test('module inspection owns its explanation and returning restores the unchanged step', async ({ page }) => {
+  await page.goto('/learn?flow=shopping&step=2')
+  const original = await page.getByTestId('active-step-title').textContent()
+  await page.getByRole('button', { name: '查看模块 ContextBuilder', exact: true }).click()
+  await expect(page.locator('.reference-inspection')).toContainText('讲解停留在第 3/16 步')
+  await expect(page.getByTestId('active-step-title')).toContainText('context-builder')
+  await expect(page.getByTestId('source-path')).toHaveText('src/ecommerce_agent/agent/runtime/context.py')
+  await expect(page.locator('.reference-data')).toHaveCount(0)
+  await page.getByRole('button', { name: '返回当前步骤', exact: true }).click()
+  await expect(page.getByTestId('active-step-title')).toHaveText(original!)
+  await expect(page.locator('.reference-data-summary')).toContainText('示例')
+})
+
+test('all sixteen shopping steps expose a coherent example and navigable code explanations', async ({ page }) => {
+  let mutations = 0
+  page.on('request', request => { if (request.method() === 'POST') mutations += 1 })
+  await page.goto('/learn?flow=shopping&step=0')
+  for (let index = 0; index < 16; index++) {
+    await expect(page.locator('.reference-step-count')).toHaveText(`${index + 1} / 16`)
+    await expect(page.locator('.reference-data-summary')).toContainText('示例')
+    await page.getByRole('button', { name: /关键代码说明/ }).click()
+    await expect(page.locator('.learning-block-button').first()).toBeVisible()
+    await page.locator('.learning-block-button').first().click()
+    await expect(page.locator('.atlas-code-line.is-focused .atlas-line-number').first()).toBeInViewport({ ratio: .5 })
+    await expect(page.locator('.learning-why')).not.toBeEmpty()
+    await expect(page.locator('.learning-next')).not.toBeEmpty()
+    if (index < 15) await page.getByRole('button', { name: '下一步', exact: true }).click()
+  }
+  expect(mutations).toBe(0)
+})
+
+test('first-step history is clickable and full-file viewing is explicit', async ({ page }) => {
+  await page.goto('/learn?flow=shopping&step=0')
+  await expect(page.getByRole('button', { name: /讲解记录 1/ })).toBeVisible()
+  await page.getByRole('button', { name: '跳到第 4 步', exact: true }).click()
+  await page.getByRole('button', { name: /讲解记录 1/ }).click()
+  await expect(page.locator('.reference-step-count')).toHaveText('1 / 16')
+  await expect(page.getByRole('button', { name: '查看完整文件', exact: true })).toHaveText('完整文件')
+  await page.getByRole('button', { name: '查看完整文件', exact: true }).click()
+  await expect(page.getByRole('button', { name: '只看当前片段', exact: true })).toHaveText('当前片段')
+})
+
+test('hover floats key code above its marker without moving the explanations', async ({ page }) => {
+  await page.goto('/learn?flow=shopping&step=0')
+  await page.getByRole('button', { name: /关键代码说明/ }).click()
+  const title = page.getByRole('button', { name: /让冻结请求拥有本轮界面状态/ })
+  const item = page.locator('.learning-explanation li').filter({ has: title })
+  const precedingExplanation = page.getByText(/新请求读取当前选择并生成 client_request_id/)
+  const explanation = item.getByText(/页面进入忙碌状态并保存待处理请求/)
+  const followingTitle = page.getByRole('button', { name: /接收完成结果并绑定会话/ })
+  const followingExplanation = page.getByText(/query 完成受理、观察和结果读取后才返回/)
+  const preview = item.getByRole('region', { name: '源码预览', exact: true })
+  const mainFocus = page.locator('.reference-source .is-focused .atlas-line-number').first()
+  const observed = [title, precedingExplanation, explanation, followingTitle, followingExplanation]
+  await title.evaluate(element => element.scrollIntoView({ block: 'center' }))
+  const boundsBeforeHover = await Promise.all(observed.map(locator => locator.boundingBox()))
+  const [markerBounds, precedingBounds, explanationBounds] = boundsBeforeHover
+
+  await title.hover()
+  await expect(preview).toBeVisible()
+  await expect(preview.locator('.atlas-line-number')).toHaveText(['308', '309', '310', '311'])
+  await expect(preview).toContainText('busyLock.current = true')
+  await expect(explanation).toBeVisible()
+  await expect(mainFocus).toHaveText('300')
+  const boundsAfterHover = await Promise.all(observed.map(locator => locator.boundingBox()))
+  expect(boundsAfterHover).toEqual(boundsBeforeHover)
+  const codeBounds = await preview.boundingBox()
+  if (!codeBounds || !markerBounds || !precedingBounds || !explanationBounds) throw new Error('Missing preview or explanation bounds')
+  expect(codeBounds.y + codeBounds.height).toBeLessThanOrEqual(markerBounds.y)
+  expect(codeBounds.width).toBe(explanationBounds.width)
+  expect(codeBounds.x).toBeLessThan(precedingBounds.x + precedingBounds.width)
+  expect(codeBounds.x + codeBounds.width).toBeGreaterThan(precedingBounds.x)
+  expect(codeBounds.y).toBeLessThan(precedingBounds.y + precedingBounds.height)
+  expect(codeBounds.y + codeBounds.height).toBeGreaterThan(precedingBounds.y)
+
+  await preview.hover()
+  await expect(preview).toBeVisible()
+  await explanation.hover()
+  await expect(preview).toBeVisible()
+  await followingTitle.hover()
+  await expect(preview).toBeHidden()
+  const currentPreview = page.getByRole('region', { name: '源码预览', exact: true })
+  await expect(currentPreview.locator('.atlas-line-number')).toHaveText(['323', '324', '325', '326'])
+  await followingExplanation.hover()
+  await page.getByText('为什么这样写', { exact: true }).hover()
+  await expect(currentPreview).toBeHidden()
+  await followingTitle.click()
+  await expect(mainFocus).toHaveText('323')
+})
+
+test('keyboard focus previews code and Escape dismisses it without removing Enter navigation', async ({ page }) => {
+  await page.goto('/learn?flow=shopping&step=0')
+  await page.getByRole('button', { name: /关键代码说明/ }).click()
+  const title = page.getByRole('button', { name: /接收完成结果并绑定会话/ })
+  const preview = page.getByRole('region', { name: '源码预览', exact: true })
+  for (let index = 0; index < 2; index++) {
+    await page.keyboard.press('Tab')
+    await expect(page.locator('.learning-block-button').nth(index)).toBeFocused()
+    await expect(preview).toBeVisible()
+    await page.keyboard.press('Tab')
+    await expect(preview).toBeFocused()
+  }
+  await page.keyboard.press('Tab')
+
+  await expect(title).toBeFocused()
+  await expect(preview.locator('.atlas-line-number')).toHaveText(['323', '324', '325', '326'])
+  await page.keyboard.press('Escape')
+  await expect(preview).toBeHidden()
+  await expect(title).toBeFocused()
+  await page.keyboard.press('Enter')
+  await expect(page.locator('.reference-source .is-focused .atlas-line-number').first()).toHaveText('323')
+})
+
+test.describe('touch code preview', () => {
+  test.use({ hasTouch: true, isMobile: true, viewport: { width: 390, height: 844 } })
+
+  test('the preview toggles below the explanation and resets when changing steps', async ({ page }) => {
+    await page.goto('/learn?flow=shopping&step=0')
+    await page.getByRole('button', { name: /关键代码说明/ }).tap()
+    const title = page.getByRole('button', { name: /接收完成结果并绑定会话/ })
+    const item = page.locator('.learning-explanation li').filter({ has: title })
+    const toggle = item.getByRole('button', { name: '预览源码', exact: true })
+    const preview = item.getByRole('region', { name: '源码预览', exact: true })
+    const explanation = item.getByText(/query 完成受理、观察和结果读取后才返回/)
+
+    await expect(preview).toBeHidden()
+    await expect(toggle).toBeVisible()
+    await toggle.tap()
+    await expect(preview.locator('.atlas-line-number')).toHaveText(['323', '324', '325', '326'])
+    const codeBounds = await preview.boundingBox()
+    const explanationBounds = await explanation.boundingBox()
+    expect(codeBounds).not.toBeNull()
+    expect(explanationBounds).not.toBeNull()
+    if (codeBounds && explanationBounds) {
+      expect(codeBounds.y).toBeGreaterThanOrEqual(explanationBounds.y + explanationBounds.height)
+    }
+    await toggle.tap()
+    await expect(preview).toBeHidden()
+    await toggle.tap()
+    await expect(preview).toBeVisible()
+    await page.getByRole('button', { name: '下一步', exact: true }).tap()
+    await expect(page.locator('.reference-step-count')).toHaveText('2 / 16')
+    await expect(page.getByRole('region', { name: '源码预览', exact: true })).toBeHidden()
+  })
+})

@@ -1,0 +1,57 @@
+{
+  "name": "ecommerce-agent-demo",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.13 <25"
+  },
+  "scripts": {
+    "atlas:source": "node scripts/build-learning-source.mjs",
+    "atlas:check": "node scripts/build-learning-source.mjs --check && node --test scripts/build-learning-source.test.mjs",
+    "predev": "npm run atlas:source",
+    "prebuild": "npm run atlas:source",
+    "test:learning": "playwright test --config playwright.learning.config.ts",
+    "test:learning:live": "playwright test --config playwright.live.config.ts",
+    "dev": "vite --host 127.0.0.1",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "build": "vite build",
+    "test:e2e": "playwright test",
+    "test:portfolio": "playwright test portfolio-demo.spec.ts --config playwright.portfolio.config.ts",
+    "test:portfolio:audit": "playwright test portfolio-audit.spec.ts --config playwright.portfolio.config.ts",
+    "test:portfolio:recovery": "playwright test portfolio-recovery.spec.ts --config playwright.portfolio.config.ts",
+    "test:portfolio:purchase": "playwright test portfolio-purchase.spec.ts --config playwright.portfolio.config.ts"
+  },
+  "dependencies": {
+    "qrcode": "1.5.4",
+    "react": "19.2.8",
+    "react-dom": "19.2.8",
+    "react-markdown": "10.1.0",
+    "remark-gfm": "4.0.1"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@playwright/test": "1.62.1",
+    "@testing-library/dom": "10.4.1",
+    "@testing-library/jest-dom": "7.0.1",
+    "@testing-library/react": "16.3.3",
+    "@testing-library/user-event": "14.6.7",
+    "@types/node": "24.13.3",
+    "@types/qrcode": "1.5.6",
+    "@types/react": "19.2.18",
+    "@types/react-dom": "19.2.7",
+    "@vitejs/plugin-react": "6.1.1",
+    "eslint": "10.9.1",
+    "eslint-plugin-react-hooks": "7.1.1",
+    "jsdom": "30.0.1",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.69.0",
+    "vite": "8.2.4",
+    "vitest": "5.0.3"
+  },
+  "overrides": {
+    "minimatch@>=7 <11.0.1": "11.0.1"
+  }
+}

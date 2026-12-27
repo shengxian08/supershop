@@ -1,0 +1,62 @@
+# Virtual environments
+.venv/
+venv/
+.tools/
+.superpowers/
+
+# Python bytecode and caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+node_modules/
+
+# Coverage and test artifacts
+.coverage
+htmlcov/
+coverage.xml
+
+# Raw local verification output. Keep curated Markdown/JSON evidence and screenshots.
+*.log
+*.exit
+docs/reviews/**/*.xml
+
+# Build artifacts
+build/
+dist/
+*.egg-info/
+
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+
+# Editors and operating systems
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Local Git worktrees
+.worktrees/
+
+# Frontend dependencies and generated browser evidence
+frontend/node_modules/
+frontend/.vite/
+frontend/test-results/
+frontend/playwright-report/
+frontend/blob-report/
+
+# Local Demo runtime database credential and state (never frontend build input)
+.demo/
+.portfolio-demo/
+
+# Local evaluation outputs; curated evidence is stored explicitly under docs/reviews.
+evals/reports/
+artifacts/agent-deepening/
+
+# Retained private local configuration and tooling
+.account-site/
+.venv-account/
+.code-atlas-live/

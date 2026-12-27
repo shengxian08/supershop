@@ -1,0 +1,79 @@
+{
+  "observation_note": "Public catalog plus displayed comparison cards reconstruct tool output; exact visible model answers without hidden reasoning.",
+  "request": {
+    "tool_call_id": "call_00_8KIeo3bx61HoHMuSv0wk9977",
+    "name": "compare_products",
+    "arguments": {
+      "product_ids": [
+        "6277b01a-f08d-50b6-92f7-e3ccf162b3a0",
+        "65850e25-7864-5005-9c68-ccfb0ab0b3b4"
+      ],
+      "dialogue": {
+        "intent": "compare",
+        "updates": {},
+        "evidence": {},
+        "evidence_source": "current_user_message",
+        "selection": "read"
+      }
+    }
+  },
+  "products": [
+    {
+      "product_id": "6277b01a-f08d-50b6-92f7-e3ccf162b3a0",
+      "sku": "PF-DIG-HEADPHONES-LIGHT-01",
+      "name": "轻行头戴耳机（合成样品）",
+      "description": "作品集合成耳机样品；重量和续航为筛选与比较使用的演示规格。",
+      "price_minor": 24900,
+      "currency": "CNY",
+      "available": 23,
+      "specifications": {
+        "product_type": "headphones",
+        "wearing_style": "over_ear",
+        "weight_g": 210,
+        "battery_hours": 32,
+        "noise_cancelling": false,
+        "use_cases": [
+          "commute",
+          "office",
+          "travel"
+        ],
+        "source": "synthetic demo specifications"
+      }
+    },
+    {
+      "product_id": "65850e25-7864-5005-9c68-ccfb0ab0b3b4",
+      "sku": "PF-DIG-HEADPHONES-TRAVEL-01",
+      "name": "旅途头戴降噪耳机（合成样品）",
+      "description": "作品集合成耳机样品；降噪、重量和续航为演示规格，适用场景含通勤和旅行。",
+      "price_minor": 34900,
+      "currency": "CNY",
+      "available": 24,
+      "specifications": {
+        "product_type": "headphones",
+        "wearing_style": "over_ear",
+        "weight_g": 265,
+        "battery_hours": 48,
+        "noise_cancelling": true,
+        "use_cases": [
+          "commute",
+          "office",
+          "travel"
+        ],
+        "source": "synthetic demo specifications"
+      }
+    }
+  ],
+  "constraints": {
+    "currency": "CNY",
+    "product_type": "headphones",
+    "wearing_style": "over_ear",
+    "max_price_minor": 40000,
+    "excluded_wearing_styles": [
+      "in_ear"
+    ]
+  },
+  "responses": [
+    "{\"outcome\":\"answer\",\"content\":\"两款均为头戴式并在400元内。旅途头戴降噪耳机（合成样品）公开规格标注支持降噪，轻行头戴耳机（合成样品）标注不支持降噪；若你需要降噪，前者更贴合。价格上，旅途头戴降噪耳机（合成样品）比轻行头戴耳机（合成样品）高100.00元，重量多55克，标称续航长16小时；若你更看重预算与重量，后者更合适。两者公开适用场景都含通勤、办公与旅行，听感、麦克风、佩戴舒适度和实际降噪效果等关键规格尚未提供，无法据此比较，建议按是否需要降噪来选择。\",\"facts\":[{\"tool_call_id\":\"call_00_8KIeo3bx61HoHMuSv0wk9977\",\"path\":\"items.0.name\",\"value\":\"轻行头戴耳机（合成样品）\"},{\"tool_call_id\":\"call_00_8KIeo3bx61HoHMuSv0wk9977\",\"path\":\"items.0.price_minor\",\"value\":24900},{\"tool_call_id\":\"call_00_8KIeo3bx61HoHMuSv0wk9977\",\"path\":\"items.0.available\",\"value\":23},{\"tool_call_id\":\"call_00_8KIeo3bx61HoHMuSv0wk9977\",\"path\":\"items.0.specifications.weight_g\",\"value\":210},{\"tool_call_id\":\"call_00_8KIeo3bx61HoHMuSv0wk9977\",\"path\":\"items.0.specifications.battery_hours\",\"value\":32},{\"tool_call_id\":\"call_00_8KIeo3bx61HoHMuSv0wk9977\",\"path\":\"items.0.specifications.noise_cancelling\",\"value\":false},{\"tool_call_id\":\"call_00_8KIeo3bx61HoHMuSv0wk9977\",\"path\":\"items.1.name\",\"value\":\"旅途头戴降噪耳机（合成样品）\"},{\"tool_call_id\":\"call_00_8KIeo3bx61HoHMuSv0wk9977\",\"path\":\"items.1.price_minor\",\"value\":34900},{\"tool_call_id\":\"call_00_8KIeo3bx61HoHMuSv0wk9977\",\"path\":\"items.1.available\",\"value\":24},{\"tool_call_id\":\"call_00_8KIeo3bx61HoHMuSv0wk9977\",\"path\":\"items.1.specifications.weight_g\",\"value\":265},{\"tool_call_id\":\"call_00_8KIeo3bx61HoHMuSv0wk9977\",\"path\":\"items.1.specifications.battery_hours\",\"value\":48},{\"tool_call_id\":\"call_00_8KIeo3bx61HoHMuSv0wk9977\",\"path\":\"items.1.specifications.noise_cancelling\",\"value\":true}]}",
+    "{\"outcome\":\"answer\",\"content\":\"两者均为头戴式且在400元内。若以通勤办公为主，轻行头戴耳机（合成样品）249.00元、续航32小时；若需降噪，旅途头戴降噪耳机（合成样品）349.00元、续航48小时。旅途头戴降噪耳机（合成样品）比轻行头戴耳机（合成样品）高100.00元；旅途头戴降噪耳机（合成样品）比轻行头戴耳机（合成样品）重55克；旅途头戴降噪耳机（合成样品）比轻行头戴耳机（合成样品）续航长16小时。蓝牙版本、充电接口与麦克风规格尚未提供。更看重降噪与续航可考虑旅途头戴降噪耳机（合成样品），想控制预算可考虑轻行头戴耳机（合成样品）。\",\"facts\":[{\"tool_call_id\":\"call_00_8KIeo3bx61HoHMuSv0wk9977\",\"path\":\"items.0.name\",\"value\":\"轻行头戴耳机（合成样品）\"},{\"tool_call_id\":\"call_00_8KIeo3bx61HoHMuSv0wk9977\",\"path\":\"items.0.price_minor\",\"value\":24900},{\"tool_call_id\":\"call_00_8KIeo3bx61HoHMuSv0wk9977\",\"path\":\"items.0.available\",\"value\":23},{\"tool_call_id\":\"call_00_8KIeo3bx61HoHMuSv0wk9977\",\"path\":\"items.0.specifications.weight_g\",\"value\":210},{\"tool_call_id\":\"call_00_8KIeo3bx61HoHMuSv0wk9977\",\"path\":\"items.0.specifications.battery_hours\",\"value\":32},{\"tool_call_id\":\"call_00_8KIeo3bx61HoHMuSv0wk9977\",\"path\":\"items.0.specifications.noise_cancelling\",\"value\":false},{\"tool_call_id\":\"call_00_8KIeo3bx61HoHMuSv0wk9977\",\"path\":\"items.0.specifications.use_cases.0\",\"value\":\"commute\"},{\"tool_call_id\":\"call_00_8KIeo3bx61HoHMuSv0wk9977\",\"path\":\"items.0.specifications.use_cases.1\",\"value\":\"office\"},{\"tool_call_id\":\"call_00_8KIeo3bx61HoHMuSv0wk9977\",\"path\":\"items.1.name\",\"value\":\"旅途头戴降噪耳机（合成样品）\"},{\"tool_call_id\":\"call_00_8KIeo3bx61HoHMuSv0wk9977\",\"path\":\"items.1.price_minor\",\"value\":34900},{\"tool_call_id\":\"call_00_8KIeo3bx61HoHMuSv0wk9977\",\"path\":\"items.1.available\",\"value\":24},{\"tool_call_id\":\"call_00_8KIeo3bx61HoHMuSv0wk9977\",\"path\":\"items.1.specifications.weight_g\",\"value\":265},{\"tool_call_id\":\"call_00_8KIeo3bx61HoHMuSv0wk9977\",\"path\":\"items.1.specifications.battery_hours\",\"value\":48},{\"tool_call_id\":\"call_00_8KIeo3bx61HoHMuSv0wk9977\",\"path\":\"items.1.specifications.noise_cancelling\",\"value\":true},{\"tool_call_id\":\"call_00_8KIeo3bx61HoHMuSv0wk9977\",\"path\":\"items.1.specifications.use_cases.2\",\"value\":\"travel\"}]}"
+  ]
+}

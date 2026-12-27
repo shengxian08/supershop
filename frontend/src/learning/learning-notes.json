@@ -1,0 +1,973 @@
+{
+  "shopping": [
+    {
+      "source": "send",
+      "functionName": "useWorkspace.send",
+      "purpose": "把用户输入冻结为可恢复的一轮请求。",
+      "why": "后续重试必须沿用原消息、讨论对象和请求标识，才能避免把一次操作变成新的执行。",
+      "next": {
+        "module": "HTTP 客户端 · query",
+        "description": "提交冻结后的请求，并接收原请求的进度与结果。",
+        "data": "ChatRequest：message、client_request_id，以及可选的 session_id / ui_context。"
+      },
+      "data": {
+        "summary": "消息“帮我找 350 元以内的耳机” → 带 client_request_id 的请求体；新会话标识尚未分配。",
+        "input": {
+          "message": "帮我找 350 元以内的耳机",
+          "selected_session_id": null,
+          "selected_product": null
+        },
+        "output": {
+          "message": "帮我找 350 元以内的耳机",
+          "client_request_id": "10000000-0000-4000-8000-000000000001",
+          "response_mode": "concise"
+        }
+      },
+      "blocks": [
+        {
+          "id": "send-freeze",
+          "title": "冻结输入并生成本轮标识",
+          "anchor": "    const context = original ? undefined : snapshotContext()",
+          "lines": 5,
+          "explanation": "新请求读取当前选择并生成 client_request_id；original 存在时直接复用原请求。这里保存原文，预算 35000 分不是前端在此硬编码换算出来的。"
+        },
+        {
+          "id": "send-own-request",
+          "title": "让冻结请求拥有本轮界面状态",
+          "anchor": "    busyLock.current = true; setBusy(true); setError(null); setRetry(null); setPending(body)",
+          "lines": 4,
+          "explanation": "页面进入忙碌状态并保存待处理请求，再清除新请求已消费的选择。用户后来选中的其他商品不会悄悄进入原请求的重试。"
+        },
+        {
+          "id": "send-receive",
+          "title": "接收完成结果并绑定会话",
+          "anchor": "      const result = await api.query(body, controller.signal, receiveProgress)",
+          "lines": 4,
+          "explanation": "query 完成受理、观察和结果读取后才返回。页面使用服务端返回的 session_id 和 run_id 更新会话与检查入口。"
+        }
+      ]
+    },
+    {
+      "source": "client",
+      "functionName": "createApiClient.query",
+      "purpose": "把页面请求提交为持久任务，再等待并读取它的结果。",
+      "why": "POST 的受理响应只说明请求已有记录；前端随后开始轮询，与后台 Worker 并行推进，终态后再核对并读取同一运行的结果。",
+      "next": {
+        "module": "HTTP 接口 · submit_request",
+        "description": "服务端解析可信身份，验证输入并受理请求。",
+        "data": "POST /agent/requests，携带原 message 与 client_request_id。"
+      },
+      "data": {
+        "summary": "同一请求体 → POST /agent/requests → 202 受理状态及服务端分配的会话、运行标识。",
+        "input": {
+          "method": "POST",
+          "path": "/agent/requests",
+          "body": {
+            "message": "帮我找 350 元以内的耳机",
+            "client_request_id": "10000000-0000-4000-8000-000000000001",
+            "response_mode": "concise"
+          }
+        },
+        "output": {
+          "http_status": 202,
+          "run": {
+            "client_request_id": "10000000-0000-4000-8000-000000000001",
+            "session_id": "20000000-0000-4000-8000-000000000001",
+            "run_id": "30000000-0000-4000-8000-000000000001",
+            "status": "running",
+            "stage": "queued",
+            "progress_sequence": 0
+          }
+        }
+      },
+      "blocks": [
+        {
+          "id": "client-admit",
+          "title": "提交并核对受理对象",
+          "anchor": "      const admitted = await request('/agent/requests', parseRequestRun, signal, body)",
+          "lines": 5,
+          "explanation": "请求体先经过 chatBody 校验。受理响应必须匹配本次 client_request_id；请求指定已有会话时，还要匹配该 session_id。"
+        },
+        {
+          "id": "client-observe-result",
+          "title": "观察终态，再取结果",
+          "anchor": "      if (admitted.status === 'running') {",
+          "lines": 8,
+          "explanation": "受理为 running 时立即调用 watchRequest，与后台 Worker 并行运行；终态后读取原 result 并核对标识。教学步骤的位置不表示轮询等到 Worker 完成才开始。"
+        }
+      ]
+    },
+    {
+      "source": "route",
+      "functionName": "sessions.submit_request",
+      "purpose": "将已验证的 HTTP 输入与服务端身份交给持久请求服务。",
+      "why": "浏览器可以提交需求和请求标识；租户、顾客与主体身份必须由服务端解析，不能由消息或模型指定。",
+      "next": {
+        "module": "持久请求服务 · submit",
+        "description": "使用可信 RequestContext 清理消息、计算指纹并持久受理。",
+        "data": "RequestContext(actor, trace_id, run_id) 与 DurableChatRequest。"
+      },
+      "data": {
+        "summary": "HTTP 消息 + 服务端会话身份 → RequestContext；actor、trace_id、run_id 在服务端构造。",
+        "input": {
+          "message": "帮我找 350 元以内的耳机",
+          "client_request_id": "10000000-0000-4000-8000-000000000001"
+        },
+        "output": {
+          "context": {
+            "actor_source": "actor_resolver.resolve(request)",
+            "run_id": "30000000-0000-4000-8000-000000000001"
+          },
+          "accepted_request": {
+            "client_request_id": "10000000-0000-4000-8000-000000000001",
+            "message": "帮我找 350 元以内的耳机"
+          }
+        }
+      },
+      "blocks": [
+        {
+          "id": "route-actor",
+          "title": "先解析可信身份",
+          "anchor": "        actor = await actor_resolver.resolve(request)",
+          "lines": 3,
+          "explanation": "身份解析失败直接返回认证错误。请求正文中没有可信身份赋权通道，后续所有权检查使用这里得到的 actor。"
+        },
+        {
+          "id": "route-context",
+          "title": "创建服务端执行上下文",
+          "anchor": "    context = RequestContext(request_telemetry(request).trace_id, uuid4(), actor)",
+          "lines": 2,
+          "explanation": "trace_id 用于关联请求，run_id 是服务端提出的运行标识，actor 保留可信身份。若请求属于幂等重放，仓储会返回已有运行。"
+        },
+        {
+          "id": "route-response",
+          "title": "把持久状态转换为 HTTP 响应",
+          "anchor": "    return JSONResponse(",
+          "lines": 5,
+          "explanation": "运行仍为 running 时返回 202；已有终态返回 200。响应展示已受理运行的状态，并使用 no-store 避免缓存旧状态。"
+        }
+      ]
+    },
+    {
+      "source": "submit",
+      "functionName": "PersistentAgentChatService.submit",
+      "purpose": "清理输入、计算请求指纹，并把受理命令交给仓储。",
+      "why": "client_request_id 标识一次用户请求，指纹区分同一标识下的内容是否一致；重复提交才能稳定读取原运行。",
+      "next": {
+        "module": "PostgreSQL 仓储 · begin_run",
+        "description": "在所有权范围内处理已有请求，或事务保存新运行与输入。",
+        "data": "BeginRunCommand：owner、proposed_run_id、client_request_id、request_fingerprint、durable_message。"
+      },
+      "data": {
+        "summary": "清理后的消息 + 请求选项 → 请求指纹与 BeginRunCommand；原客户端请求号继续保留。",
+        "input": {
+          "client_request_id": "10000000-0000-4000-8000-000000000001",
+          "message": "帮我找 350 元以内的耳机",
+          "response_mode": "concise"
+        },
+        "output": {
+          "command": {
+            "owner_source": "context.actor",
+            "proposed_run_id": "30000000-0000-4000-8000-000000000001",
+            "client_request_id": "10000000-0000-4000-8000-000000000001",
+            "durable_message": "帮我找 350 元以内的耳机",
+            "response_mode": "concise"
+          }
+        }
+      },
+      "blocks": [
+        {
+          "id": "submit-clean",
+          "title": "校验并清理消息",
+          "anchor": "            cleaned = clean_conversation_text(message, role=\"user\")",
+          "lines": 3,
+          "explanation": "只有合法的用户消息继续受理；清理失败转为应用层输入错误。清理后的同一份文本参与指纹和持久保存。"
+        },
+        {
+          "id": "submit-fingerprint",
+          "title": "把会改变语义的选项纳入指纹",
+          "anchor": "        fingerprint = _request_fingerprint(",
+          "lines": 4,
+          "explanation": "指纹包含消息、会话、回答模式、任务模式、界面上下文和推理强度。重用标识却改变这些内容，会由仓储按冲突处理。"
+        },
+        {
+          "id": "submit-command",
+          "title": "提交带所有权的持久命令",
+          "anchor": "        result = await self._begin(",
+          "lines": 9,
+          "explanation": "命令携带由 actor 得到的 owner、服务端运行标识、客户端请求标识和消息。submit 返回仓储给出的 RunView，实际模型执行留给后台 Worker。"
+        }
+      ]
+    },
+    {
+      "source": "begin",
+      "functionName": "PostgresSessionStore.begin_run",
+      "purpose": "用短事务保存会话与待处理运行，并实施请求幂等。",
+      "why": "队列记录必须先可靠落库，重复标识必须在同一所有权范围内核对；等待模型不能占用这段事务。",
+      "next": {
+        "module": "后台 Worker · work_once",
+        "description": "轮询数据库中尚未领取的持久运行，领取后再执行。",
+        "data": "status=running、stage=queued、claim_token 为空的持久运行，以及原始用户消息。"
+      },
+      "data": {
+        "summary": "BeginRunCommand → status=running、stage=queued 的持久运行；模型此时尚未开始。",
+        "input": {
+          "client_request_id": "10000000-0000-4000-8000-000000000001",
+          "proposed_run_id": "30000000-0000-4000-8000-000000000001",
+          "durable_message": "帮我找 350 元以内的耳机"
+        },
+        "output": {
+          "client_request_id": "10000000-0000-4000-8000-000000000001",
+          "session_id": "20000000-0000-4000-8000-000000000001",
+          "run_id": "30000000-0000-4000-8000-000000000001",
+          "status": "running",
+          "stage": "queued",
+          "progress_sequence": 0,
+          "claim_token": null
+        }
+      },
+      "blocks": [
+        {
+          "id": "begin-transaction",
+          "title": "事务内串行协调受理",
+          "anchor": "            async with self._session_factory() as database_session, database_session.begin():",
+          "lines": 6,
+          "explanation": "受理使用有事务限制的数据库会话，并取得租户级事务锁。这里负责一致地检查和写入运行，不在事务内等待模型。"
+        },
+        {
+          "id": "begin-existing",
+          "title": "先寻找同一个请求",
+          "anchor": "                existing = await self._find_client_request(database_session, command)",
+          "lines": 2,
+          "explanation": "已有 client_request_id 进入原运行的处理分支，随后核对指纹与会话。相同内容重放已有结果；内容冲突拒绝受理，不创建第二次执行。"
+        },
+        {
+          "id": "begin-queued",
+          "title": "保存尚未领取的运行",
+          "anchor": "                    claim_token=None,",
+          "lines": 17,
+          "explanation": "新记录没有领取令牌，状态为 running、阶段为 queued，进度从 0 开始。Worker 根据持久记录领取工作，进程外的请求结果也有可恢复的依据。"
+        }
+      ]
+    },
+    {
+      "source": "worker",
+      "functionName": "PersistentAgentChatService.work_once / _run_claim",
+      "purpose": "领取一条持久任务，恢复可信上下文，并在期限内执行。",
+      "why": "领取事务结束后才等待模型或工具；领取令牌限制后续进度和终态写入，丢失执行后不会自动再跑一次。",
+      "next": {
+        "module": "Agent Runtime · _run_loop",
+        "description": "使用原请求、历史和可信 ToolContext 执行有界的模型—工具循环。",
+        "data": "ClaimedRun 中的 message、run/session 标识、owner、claim_token 与 deadline。"
+      },
+      "data": {
+        "summary": "待处理运行 → 本次领取令牌、可信 owner 与截止时间；领取短事务结束后才执行 Agent。",
+        "input": {
+          "client_request_id": "10000000-0000-4000-8000-000000000001",
+          "run_id": "30000000-0000-4000-8000-000000000001",
+          "stage": "queued"
+        },
+        "output": {
+          "context": {
+            "run_id": "30000000-0000-4000-8000-000000000001",
+            "actor_source": "claim.owner"
+          },
+          "session_id": "20000000-0000-4000-8000-000000000001",
+          "message": "帮我找 350 元以内的耳机",
+          "claim_token_source": "本次 claim_next 的数据库领取结果",
+          "deadline_source": "claim.deadline"
+        }
+      },
+      "blocks": [
+        {
+          "id": "worker-claim",
+          "title": "每次只领取一条任务",
+          "anchor": "            claim = await durable.claim_next()",
+          "lines": 1,
+          "explanation": "claim_next 在独立短事务中领取任务并返回令牌。没有可领取工作时 work_once 返回空闲，领取完成后才进入运行阶段。"
+        },
+        {
+          "id": "worker-context",
+          "title": "从持久 owner 恢复可信身份",
+          "anchor": "        context = RequestContext(",
+          "lines": 5,
+          "explanation": "运行上下文沿用已受理运行的 trace_id、run_id，并由 claim.owner 重建 ActorContext。模型输出和浏览器字段都不能替换这份身份。"
+        },
+        {
+          "id": "worker-deadline",
+          "title": "在剩余期限内执行并带令牌收尾",
+          "anchor": "                remaining = max(0.0, (claim.deadline - datetime.now(UTC)).total_seconds())",
+          "lines": 16,
+          "explanation": "Worker 计算本次领取的剩余时间，把 claim_token 传入执行，再带同一令牌保存终态。这里等待模型时，领取任务的事务已经结束。"
+        }
+      ]
+    },
+    {
+      "source": "runtime",
+      "functionName": "AgentRuntime._run_loop",
+      "purpose": "在任务权限与步骤预算内组织模型和工具往返。",
+      "why": "模型需要用户需求、已完成历史和当前工具事实；运行时还要控制可用工具及循环上限，不能无限执行。",
+      "next": {
+        "module": "模型边界 · _observed_model_invocation",
+        "description": "把 ContextBuilder 构造的 ModelRequest 交给当前配置的模型提供器。",
+        "data": "ModelRequest.messages、允许的 tools，以及本轮已有的工具观察。"
+      },
+      "data": {
+        "summary": "用户消息 + 历史 + 当前可用工具 → ModelRequest；本例只展示工具定义 name 等关键字段。",
+        "input": {
+          "run_id": "30000000-0000-4000-8000-000000000001",
+          "user_message": "帮我找 350 元以内的耳机",
+          "observations": []
+        },
+        "output": {
+          "messages": [
+            {
+              "type": "user",
+              "content": "帮我找 350 元以内的耳机"
+            }
+          ],
+          "tools": [
+            {
+              "name": "search_products_filtered"
+            }
+          ]
+        }
+      },
+      "blocks": [
+        {
+          "id": "runtime-intent",
+          "title": "按本轮交互收紧可执行动作",
+          "anchor": "                tool_context = replace(",
+          "lines": 5,
+          "explanation": "存在交互状态时，运行时根据已有观察更新 mutation_tools 与 catalog_operations。查询需求不会因为模型提出写工具就自动获得修改权限。"
+        },
+        {
+          "id": "runtime-budget",
+          "title": "先检查权限和步骤上限",
+          "anchor": "            if local_limit is not None and state.local_steps >= local_limit:",
+          "lines": 6,
+          "explanation": "局部步骤上限、当前任务权限和模型步骤预算都在构造下一次请求之前核对。不满足时返回受控失败。"
+        },
+        {
+          "id": "runtime-build",
+          "title": "把当前状态变成模型请求",
+          "anchor": "            request = self._context_builder.build(",
+          "lines": 4,
+          "explanation": "ContextBuilder 接收运行状态和此时允许的工具定义。工具结果会加入后续上下文，因此实际选购可能多次经过模型和工具；画布展开一条典型路径。"
+        }
+      ]
+    },
+    {
+      "source": "model",
+      "functionName": "AgentRuntime._observed_model_invocation",
+      "purpose": "调用可替换的模型提供器，接收候选答案或工具调用。",
+      "why": "模型提出下一步建议；权限、数据库事实和最终展示仍由服务端代码控制，模型返回内容不是已执行的业务结果。",
+      "next": {
+        "module": "工具执行器 · ToolExecutor._execute",
+        "description": "本轮示例中模型提出商品筛选调用，运行时交给执行器重新核对权限与参数。",
+        "data": "ToolCallRequest(name=search_products_filtered, arguments=ProductFilter)。"
+      },
+      "data": {
+        "summary": "预算 350 元 → max_price_minor: 35000（CNY 分）→ 商品查询工具调用；金额条件来自语义解释。",
+        "input": {
+          "user_message": "帮我找 350 元以内的耳机",
+          "available_tool": "search_products_filtered"
+        },
+        "output": {
+          "type": "tool_call",
+          "request": {
+            "tool_call_id": "example_search_1",
+            "name": "search_products_filtered",
+            "arguments": {
+              "query": "耳机",
+              "currency": "CNY",
+              "max_price_minor": 35000,
+              "available_only": true,
+              "limit": 10
+            }
+          }
+        }
+      },
+      "blocks": [
+        {
+          "id": "model-invoke",
+          "title": "跨过模型提供器边界",
+          "anchor": "                response = await self._invoke_model(request)",
+          "lines": 1,
+          "explanation": "运行时将同一种 ModelRequest 交给配置的提供器。Demo 可使用确定性模拟，也可接入真实模型；离线教学播放只读取源码和示例数据。"
+        },
+        {
+          "id": "model-errors",
+          "title": "记录模型失败类别",
+          "anchor": "            except ModelProviderError as error:",
+          "lines": 9,
+          "explanation": "提供器错误被记录为 MODEL_PROVIDER_FAILED，并保留其 retryable 信息。该标记描述错误性质，不意味着客户端应创建新的用户请求重复执行。"
+        },
+        {
+          "id": "model-response",
+          "title": "区分答案与工具调用",
+          "anchor": "            if not isinstance(response, (ModelAnswer, ModelToolCall)):",
+          "lines": 8,
+          "explanation": "模型边界只接受候选答案或工具调用两类结果，异常类型会记录为无效响应。工具调用还要经过运行时和执行器，尚未触及商品仓储。"
+        }
+      ]
+    },
+    {
+      "source": "tools",
+      "functionName": "ToolExecutor._execute",
+      "purpose": "在执行工具前核对任务权限、注册情况和当前操作意图。",
+      "why": "工具名称来自模型，可信身份与授权来自服务端 ToolContext；只有两者经过执行器核对，才能调用真实业务服务。",
+      "next": {
+        "module": "业务工具 · AgentShoppingService.search",
+        "description": "注册的适配器校验 ProductFilter，并使用可信 actor 调用商品服务。",
+        "data": "已验证的筛选参数 + ToolContext.actor；身份不混入模型参数。"
+      },
+      "data": {
+        "summary": "模型工具请求 + 可信 ToolContext → 权限、参数与意图校验 → 允许的业务工具调用。",
+        "input": {
+          "tool_call_id": "example_search_1",
+          "name": "search_products_filtered",
+          "arguments": {
+            "query": "耳机",
+            "currency": "CNY",
+            "max_price_minor": 35000,
+            "available_only": true,
+            "limit": 10
+          }
+        },
+        "output": {
+          "business_method": "AgentShoppingService.search",
+          "actor_source": "ToolContext.actor",
+          "filter": {
+            "query": "耳机",
+            "currency": "CNY",
+            "max_price_minor": 35000,
+            "available_only": true,
+            "limit": 10
+          }
+        }
+      },
+      "blocks": [
+        {
+          "id": "tools-permission",
+          "title": "先核对任务与工具权限",
+          "anchor": "        if not self.permitted(context, request.name) or not await self.task_access_allowed(context):",
+          "lines": 7,
+          "explanation": "当前角色、任务或工具白名单不允许时，执行器直接返回 TASK_ACCESS_DENIED。随后才向 ToolRegistry 查找工具，模型不能靠猜中工具名绕过授权。"
+        },
+        {
+          "id": "tools-intent",
+          "title": "写入动作还要符合本轮意图",
+          "anchor": "            and not tool.definition.read_only",
+          "lines": 9,
+          "explanation": "非只读工具还要出现在本轮 mutation_tools 中。当前需求仅为找耳机，因此模型提出无关修改时会被拒绝。"
+        },
+        {
+          "id": "tools-invoke",
+          "title": "在超时边界内调用适配器",
+          "anchor": "        tool_timeout = asyncio.timeout(self._options.timeout_seconds)",
+          "lines": 8,
+          "explanation": "执行器将服务端 context 和模型 arguments 分开传给适配器，并施加工具超时。适配器的参数校验失败和工具失败都会形成受控观察结果。"
+        }
+      ]
+    },
+    {
+      "source": "search",
+      "functionName": "AgentShoppingService.search",
+      "purpose": "规范化已验证的商品筛选条件，并读取当前公开商品事实。",
+      "why": "业务服务集中组织查询规则；模型不能直接拼接 SQL，也不能提供一组自称真实的商品和价格。",
+      "next": {
+        "module": "商品仓储查询 · AgentShoppingService._read",
+        "description": "在可信身份范围内查询现价、可用库存和已发布规格。",
+        "data": "actor + normalize_product_filter(input) 得到的 ProductFilter。"
+      },
+      "data": {
+        "summary": "ProductFilter → 规范化后的筛选条件 → 商品事实查询；本例规范化前后条件值一致。",
+        "input": {
+          "query": "耳机",
+          "currency": "CNY",
+          "max_price_minor": 35000,
+          "available_only": true,
+          "limit": 10
+        },
+        "output": {
+          "normalized_filter": {
+            "query": "耳机",
+            "currency": "CNY",
+            "max_price_minor": 35000,
+            "available_only": true,
+            "limit": 10
+          },
+          "actor_source": "已验证的服务端上下文"
+        }
+      },
+      "blocks": [
+        {
+          "id": "search-normalize",
+          "title": "规范化后复用事实查询",
+          "anchor": "        return await self._read(actor, input=normalize_product_filter(input))",
+          "lines": 1,
+          "explanation": "search 将已通过类型校验的 ProductFilter 交给规范化函数，再复用 _read。规范化可消除重复的类别文字条件，价格仍保留带币种的整数分值。"
+        }
+      ]
+    },
+    {
+      "source": "query",
+      "functionName": "AgentShoppingService._read",
+      "purpose": "从数据库读取满足筛选条件的当前商品、价格、库存与有来源规格。",
+      "why": "金额由数据库整数分值比较；规格硬条件必须通过有来源的类型化读取，缺失或无效规格不能被当成满足条件。",
+      "next": {
+        "module": "Agent Runtime · verify_shopping_answer",
+        "description": "查询结果先成为工具观察，模型再据此形成候选答案，运行时核查其引用与硬条件。",
+        "data": "ToolSuccess.output：ProductFacts(items, has_more, observed_at)。"
+      },
+      "data": {
+        "summary": "预算和可用库存条件 → SQL 筛选 → 1 件示例候选，价格为 CNY 29900 分；未知规格为 null。",
+        "input": {
+          "query": "耳机",
+          "currency": "CNY",
+          "max_price_minor": 35000,
+          "available_only": true
+        },
+        "output": {
+          "status": "success",
+          "tool_call_id": "example_search_1",
+          "tool_name": "search_products_filtered",
+          "output": {
+            "items": [
+              {
+                "product_id": "40000000-0000-4000-8000-000000000001",
+                "name": "示例耳机 A",
+                "price_minor": 29900,
+                "currency": "CNY",
+                "available": 1,
+                "specifications": {
+                  "weight_g": null,
+                  "battery_hours": null,
+                  "noise_cancelling": null,
+                  "source": null
+                }
+              }
+            ],
+            "has_more": false
+          }
+        }
+      },
+      "blocks": [
+        {
+          "id": "query-scope",
+          "title": "按租户与发布状态限定候选",
+          "anchor": "                    ProductRow.tenant_id == actor.tenant_id,",
+          "lines": 3,
+          "explanation": "SQL 只读取当前租户中启用且未归档的商品。前面的库存联接按同一租户计算 on_hand − reserved，避免把其他范围的数据混入候选。"
+        },
+        {
+          "id": "query-price",
+          "title": "用整数分值执行预算与库存过滤",
+          "anchor": "                if input.max_price_minor is not None:",
+          "lines": 4,
+          "explanation": "本例预算上限为 CNY 35000 分，SQL 比较 price_minor <= 35000；available_only 还要求可用库存大于 0。查询不会因此预留库存。"
+        },
+        {
+          "id": "query-specifications",
+          "title": "先验证规格来源，再判断硬条件",
+          "anchor": "                    specs = read_published_specifications(product.specifications)",
+          "lines": 3,
+          "explanation": "数据库 JSON 先转为带来源校验的 ProductSpecifications，再匹配规格硬条件。本例没有重量或续航要求；若后续新增这类硬条件，null 不能算满足。"
+        }
+      ]
+    },
+    {
+      "source": "verify",
+      "functionName": "verify_shopping_answer",
+      "purpose": "核查候选答案的结构、商品身份、硬条件和事实引用。",
+      "why": "工具查到商品不代表模型写出的每句话都有依据。每件推荐都要对应已观察的商品，金额和规格不能靠模型或页面补全。",
+      "next": {
+        "module": "持久结果仓储 · finish_run",
+        "description": "通过核查后，运行时形成正文与展示契约，Worker 带领取令牌提交终态。",
+        "data": "FinishRunCommand：成功状态、assistant_text、Presentation 与 claim_token。"
+      },
+      "data": {
+        "summary": "候选答案 + 当前工具事实 → 核查商品身份、价格与硬条件 → 有依据的正文和展示契约。",
+        "input": {
+          "intent": "recommend",
+          "constraints": {
+            "currency": "CNY",
+            "max_price_minor": 35000
+          },
+          "candidate_recommendation": {
+            "product_id": "40000000-0000-4000-8000-000000000001",
+            "reason": "当前售价 299 元，在 350 元预算内。",
+            "fact_refs": [
+              {
+                "tool_call_id": "example_search_1",
+                "path": "items.0.price_minor"
+              },
+              {
+                "tool_call_id": "example_search_1",
+                "path": "items.0.currency"
+              }
+            ]
+          }
+        },
+        "output": {
+          "outcome": "verified",
+          "recommended_product_id": "40000000-0000-4000-8000-000000000001",
+          "answer_excerpt": "示例耳机 A：当前售价 299 元，在 350 元预算内。",
+          "unknown_specifications": {
+            "weight_g": null,
+            "battery_hours": null,
+            "noise_cancelling": null
+          }
+        }
+      },
+      "blocks": [
+        {
+          "id": "verify-answer-scope",
+          "title": "先限制本轮回答范围",
+          "anchor": "    if answer_scope == \"constraints\":",
+          "lines": 7,
+          "explanation": "解释筛选条件与推荐商品是不同的回答范围。范围和意图不一致时返回保守结果，避免模型用改变回答任务的方式跳过核查。"
+        },
+        {
+          "id": "verify-structure",
+          "title": "把候选文本解析为严格结构",
+          "anchor": "        envelope = ShoppingEnvelope.model_validate_json(normalized_shopping_json(content))",
+          "lines": 1,
+          "explanation": "候选必须先成为合法 ShoppingEnvelope。随后函数将推荐对象与工具观察对齐，核对当前硬条件、引用所属商品与最新值；结构合法只是核查的入口。"
+        }
+      ]
+    },
+    {
+      "source": "finish",
+      "functionName": "PostgresSessionStore.finish_run",
+      "purpose": "在同一事务中提交运行终态、成功正文和展示快照。",
+      "why": "只有仍持有有效领取令牌且状态允许的执行才能收尾；正文与卡片必须来自同一持久结果，刷新后才能一致恢复。",
+      "next": {
+        "module": "浏览器进度观察 · watchRequest",
+        "description": "轮询在受理后已经并行开始；后续 GET 会读到递增进度和这里提交的终态。",
+        "data": "RunView：同一 client_request_id / run_id 的 status、stage 与 progress_sequence。"
+      },
+      "data": {
+        "summary": "经核查的答案 + 展示契约 + 领取令牌 → 原子保存成功终态、消息和展示快照。",
+        "input": {
+          "run_id": "30000000-0000-4000-8000-000000000001",
+          "status": "succeeded",
+          "assistant_text": "示例耳机 A：当前售价 299 元，在 350 元预算内。",
+          "presentation_product_id": "40000000-0000-4000-8000-000000000001",
+          "claim_token_source": "本次 Worker 领取令牌"
+        },
+        "output": {
+          "client_request_id": "10000000-0000-4000-8000-000000000001",
+          "session_id": "20000000-0000-4000-8000-000000000001",
+          "run_id": "30000000-0000-4000-8000-000000000001",
+          "status": "succeeded",
+          "stage": "succeeded",
+          "saved_answer_excerpt": "示例耳机 A：当前售价 299 元，在 350 元预算内。"
+        }
+      },
+      "blocks": [
+        {
+          "id": "finish-claim",
+          "title": "终态和领取令牌保护收尾",
+          "anchor": "                if run.status != RunStatus.RUNNING.value:",
+          "lines": 6,
+          "explanation": "已有终态直接返回；持久任务还必须匹配 claim_token。迟到或失去领取权的执行不能覆盖已保存结果。随后仍会核对会话版本、期限和取消请求。"
+        },
+        {
+          "id": "finish-terminal",
+          "title": "一起更新阶段、状态和进度序号",
+          "anchor": "                run.stage = command.status.value",
+          "lines": 5,
+          "explanation": "提交终态时清除当前工具名，增加 progress_sequence，并保存 status 与完成时间。客户端通过这些持久字段判断原请求是否已经结束。"
+        },
+        {
+          "id": "finish-presentation",
+          "title": "正文和卡片保存为同一助手轮次",
+          "anchor": "                                content=assistant_text,",
+          "lines": 6,
+          "explanation": "成功的助手轮次同时保存正文与序列化 Presentation，关联同一 run_id。结果接口与刷新恢复读取这份快照，避免正文和卡片来自不同运行。"
+        }
+      ]
+    },
+    {
+      "source": "poll",
+      "functionName": "watchRequest",
+      "purpose": "持续读取原请求状态，直到终态或停止观察。",
+      "why": "前端在受理后开始轮询，与 Worker 并行；本页稍后展开它的代码。网络失败或观察超时只停止页面等待，不能据此认定后台失败或重新执行。",
+      "next": {
+        "module": "HTTP 结果接口 · request_result",
+        "description": "query 发现终态后，再用原请求标识读取已保存正文与展示快照。",
+        "data": "GET /agent/requests/{client_request_id}/result。"
+      },
+      "data": {
+        "summary": "原请求号 → 读取带递增进度序号的状态 → 观察终态；轮询与 Worker 并行，不重跑模型。",
+        "input": {
+          "method": "GET",
+          "path": "/agent/requests/10000000-0000-4000-8000-000000000001"
+        },
+        "output": {
+          "client_request_id": "10000000-0000-4000-8000-000000000001",
+          "session_id": "20000000-0000-4000-8000-000000000001",
+          "run_id": "30000000-0000-4000-8000-000000000001",
+          "status": "succeeded",
+          "stage": "succeeded"
+        }
+      },
+      "blocks": [
+        {
+          "id": "poll-deadline",
+          "title": "给页面观察单独设置期限",
+          "anchor": "  const deadline = setTimeout(() => { if (!request.signal.aborted) unavailable(); request.abort() }, 60000)",
+          "lines": 3,
+          "explanation": "60 秒期限控制本次 HTTP 观察；超时中止观察控制器。它没有发送取消后台运行的命令，也没有给原运行写入失败状态。"
+        },
+        {
+          "id": "poll-monotonic",
+          "title": "只接收原请求的较新快照",
+          "anchor": "      const run = await api.requestStatus(requestId, request.signal)",
+          "lines": 8,
+          "explanation": "GET 使用原 requestId，只有标识匹配且 progress_sequence 不回退的响应才交给页面。status 不再是 running 时返回终态，之后由 query 读取结果。"
+        }
+      ]
+    },
+    {
+      "source": "result",
+      "functionName": "sessions.request_result",
+      "purpose": "按可信身份和原请求标识读取已保存的成功结果。",
+      "why": "知道 client_request_id 不等于有权读取它；结果读取仍受所有权检查，并且只恢复已有结果，不再次调用模型。",
+      "next": {
+        "module": "浏览器展示 · ResultCards",
+        "description": "客户端核对 run_id 与 session_id 后，把正文和已验证的 Presentation 交给页面。",
+        "data": "PersistentSuccessResponse：answer、session_id、run_id、presentation。"
+      },
+      "data": {
+        "summary": "原请求号 + 可信身份 → 已保存的 answer 和 presentation；商品标识与价格保持同一来源。",
+        "input": {
+          "method": "GET",
+          "path": "/agent/requests/10000000-0000-4000-8000-000000000001/result"
+        },
+        "output": {
+          "status": "success",
+          "session_id": "20000000-0000-4000-8000-000000000001",
+          "run_id": "30000000-0000-4000-8000-000000000001",
+          "answer": "示例耳机 A：当前售价 299 元，在 350 元预算内。",
+          "presentation": {
+            "version": 1,
+            "blocks": [
+              {
+                "kind": "product_search",
+                "data": {
+                  "items": [
+                    {
+                      "product_id": "40000000-0000-4000-8000-000000000001",
+                      "sku": "EXAMPLE-HEADPHONE-A",
+                      "name": "示例耳机 A",
+                      "price_minor": 29900,
+                      "currency": "CNY",
+                      "specifications": {
+                        "weight_g": null,
+                        "battery_hours": null,
+                        "noise_cancelling": null,
+                        "source": null
+                      }
+                    }
+                  ],
+                  "has_more": false,
+                  "next_offset": null,
+                  "display_mode": "recommendation"
+                }
+              }
+            ],
+            "truncated": false
+          }
+        }
+      },
+      "blocks": [
+        {
+          "id": "result-actor",
+          "title": "读取结果时重新认证",
+          "anchor": "        actor = await actor_resolver.resolve(request)",
+          "lines": 3,
+          "explanation": "结果请求独立解析当前会话身份。页面保存的请求标识只能定位记录，不能代替身份认证和所属范围检查。"
+        },
+        {
+          "id": "result-read",
+          "title": "读取已持久化的原请求结果",
+          "anchor": "        result = await service.get_result(",
+          "lines": 3,
+          "explanation": "get_result 接收可信 actor、原 client_request_id 和本次 trace_id。它通过持久存储读取原运行及助手轮次，不创建新运行，也不再次执行工具。"
+        },
+        {
+          "id": "result-response",
+          "title": "保留原运行与会话关联",
+          "anchor": "    set_request_run_id(request, result.run.run_id)",
+          "lines": 3,
+          "explanation": "路由把读到的 run_id、session_id 关联到本次请求，再生成成功或失败响应。客户端还会对照最初受理结果核对这两个标识。"
+        }
+      ]
+    },
+    {
+      "source": "cards",
+      "functionName": "ResultCards",
+      "purpose": "按服务端展示契约渲染已验证的结果卡片。",
+      "why": "页面依据已保存的块类型和商品字段显示结果；未知价格、规格或业务状态不能由浏览器编造成事实。",
+      "next": {
+        "module": "本轮完成 · 可继续追问",
+        "description": "正文与商品卡已经显示。用户可继续问详情或追加条件，形成下一轮明确请求。",
+        "data": "本轮 Presentation 与会话标识保留为后续上下文；此步骤没有自动后继业务操作。"
+      },
+      "data": {
+        "summary": "商品价格 CNY 29900 分 → 页面 CNY 299.00（299 元）及 1 张示例商品卡；未知规格保留。",
+        "input": {
+          "block_kind": "product_search",
+          "display_mode": "recommendation",
+          "items": [
+            {
+              "product_id": "40000000-0000-4000-8000-000000000001",
+              "name": "示例耳机 A",
+              "price_minor": 29900,
+              "currency": "CNY",
+              "specifications": {
+                "weight_g": null,
+                "battery_hours": null,
+                "noise_cancelling": null,
+                "source": null
+              }
+            }
+          ]
+        },
+        "output": {
+          "visible_product_count": 1,
+          "product_name": "示例耳机 A",
+          "display_price": "CNY 299.00",
+          "completed": true,
+          "next_user_action": "继续追问商品详情或增加筛选条件"
+        }
+      },
+      "blocks": [
+        {
+          "id": "cards-contract",
+          "title": "只渲染可见的展示块",
+          "anchor": "  const visibleBlocks = presentation.blocks.filter(isVisibleResultBlock)",
+          "lines": 2,
+          "explanation": "Presentation 不存在或没有可见块时不生成结果卡。服务端的展示契约决定可显示内容，执行事件和模型内部过程不会被这里拼成商品事实。"
+        },
+        {
+          "id": "cards-render",
+          "title": "按已保存的块生成组件",
+          "anchor": "  return <div className=\"result-cards\">{visibleBlocks.map((block, index) => <Card key={index} block={block} fill={fill} disabled={disabled} onBuy={onBuy} onBusinessAction={onBusinessAction} livePurchaseStatuses={livePurchaseStatuses} verifiedOrders={verifiedOrders} purchaseOrderLinks={purchaseOrderLinks} onOpenPurchaseOrder={onOpenPurchaseOrder} catalogCompletion={catalogCompletion} dispatchCompletion={dispatchCompletion} />)}",
+          "lines": 2,
+          "explanation": "Card 按 block.kind 选择商品、比较或其他已知组件。这里只建立展示与用户操作入口；显示商品卡不会自动购买，后续操作需要新的明确用户动作。"
+        }
+      ]
+    }
+  ],
+  "modules": {
+    "browser": {
+      "purpose": "接收输入、冻结请求，并呈现持久结果。",
+      "functionName": "useWorkspace.send · createApiClient.query · ResultCards",
+      "description": "React 保存本轮请求与页面状态，HTTP 客户端完成受理、观察和结果读取，结果组件依据 Presentation 展示商品。刷新恢复使用原请求标识。",
+      "input": "用户消息、可选会话与讨论对象；服务端状态和结果。",
+      "output": "ChatRequest、状态读取请求，以及正文与结果卡片。"
+    },
+    "api": {
+      "purpose": "把 HTTP 契约连接到可信身份和应用服务。",
+      "functionName": "submit_request · request_result",
+      "description": "FastAPI 校验输入，通过 ActorResolver 取得身份，调用持久服务，并把受理状态或已有结果转换为 HTTP 响应。",
+      "input": "DurableChatRequest 或 client_request_id，以及当前认证会话。",
+      "output": "RunResponse、PersistentSuccessResponse 或明确的错误响应。"
+    },
+    "runtime": {
+      "purpose": "在预算和权限内推进模型—工具循环。",
+      "functionName": "AgentRuntime.run · _run_loop",
+      "description": "运行时检查任务权限和步骤限制，构建模型上下文，执行获准工具，并将观察带入下一轮。候选答案经过核查后形成完成结果。",
+      "input": "用户消息、完成历史、AgentRunState 与可信 ToolContext。",
+      "output": "AgentRunSuccess 或受控失败，以及正文、展示与执行计数。"
+    },
+    "context": {
+      "purpose": "把当前运行状态整理成受限的模型输入。",
+      "functionName": "ContextBuilder.build",
+      "description": "整理系统规则、用户消息、必要历史、任务引用和工具观察，接收当前获准工具定义。上下文提供信息，业务授权仍由服务端执行代码核对。",
+      "input": "AgentRunState 与当前允许的 ToolDefinition 集合。",
+      "output": "ModelRequest：messages、tools 和适用的输出格式要求。"
+    },
+    "sessions": {
+      "purpose": "组织持久请求的受理、状态、结果与取消命令。",
+      "functionName": "PersistentAgentChatService.submit · get_request · get_result",
+      "description": "服务清理消息、计算请求指纹并调用会话仓储；读取时继续使用所有权范围。原请求的恢复和重复提交读取同一持久运行。",
+      "input": "可信 RequestContext / actor、消息、client_request_id 和可选会话。",
+      "output": "受理 RunView、持久结果或经过核对的运行状态。"
+    },
+    "model": {
+      "purpose": "定义运行时与模型实现之间的统一边界。",
+      "functionName": "ModelProvider.generate · _observed_model_invocation",
+      "description": "模型根据上下文返回候选答案或工具调用；运行时记录允许公开的执行信息和失败类别。模型参数不能提供可信 actor 或替代工具权限。",
+      "input": "ModelRequest：消息、工具定义与可选推理强度。",
+      "output": "ModelAnswer 或 ModelToolCall，以及可用的模型用量。"
+    },
+    "tools": {
+      "purpose": "在统一执行入口核对工具权限与调用边界。",
+      "functionName": "ToolExecutor._execute",
+      "description": "执行器核对任务与角色、工具注册和写入意图，将可信 context 与模型 arguments 分开传递，并限制超时、处理参数错误和执行失败。",
+      "input": "ToolCallRequest 与服务端构造的 ToolContext。",
+      "output": "ToolSuccess 或 ToolFailure，成为后续模型可见的工具观察。"
+    },
+    "worker": {
+      "purpose": "把已受理的持久任务转成有界后台执行。",
+      "functionName": "PersistentAgentChatService.work_once · _run_claim",
+      "description": "Worker 通过短事务领取任务，从 owner 恢复可信身份，带领取令牌执行并保存终态。等待模型和工具发生在领取事务之外。",
+      "input": "数据库中可领取的持久运行、原消息、owner 与 deadline。",
+      "output": "带 claim_token 的运行进度与成功、失败或中断终态。"
+    },
+    "provider": {
+      "purpose": "将统一模型请求适配到当前配置的具体实现。",
+      "functionName": "OpenAIResponsesModelProvider.generate / _generate",
+      "description": "真实提供器按配置的模型和端点构造请求、解析响应并分类传输或协议错误；Demo 也能配置确定性模拟实现。离线教学不调用这些提供器。",
+      "input": "ModelRequest 与服务端模型端点、模型名和输出限制配置。",
+      "output": "统一的 ModelResponse 或分类后的 ModelProviderError。"
+    },
+    "business": {
+      "purpose": "把获准工具调用落实为明确的业务用例。",
+      "functionName": "AgentShoppingService.search / compare / quote",
+      "description": "选购服务规范化筛选、读取公开商品事实并计算报价；购物车提案、确认和订单由各自应用服务处理。工具适配器把类型化输入交给这些服务。",
+      "input": "可信 actor 与 ProductFilter、比较商品标识或明确业务命令。",
+      "output": "当前商品事实、非绑定报价，或经服务端核对的业务结果。"
+    },
+    "identity": {
+      "purpose": "从服务端会话解析身份，支撑权限与所有权检查。",
+      "functionName": "PortfolioActorResolver.resolve",
+      "description": "Demo 解析浏览器会话句柄；写请求还验证来源与 CSRF 保护，再返回服务端保存的 ActorContext。浏览器消息和模型内容不能自选租户或顾客身份。",
+      "input": "HTTP 请求中的已验证会话句柄与适用的请求保护信息。",
+      "output": "可信 ActorContext，或 AuthenticationError。"
+    },
+    "registry": {
+      "purpose": "保存启动时注册的工具实现和模型可见定义。",
+      "functionName": "ToolRegistry.__init__ · get · definitions",
+      "description": "注册表按工具名建立只读映射并拒绝重复名称，供执行器查询实现和列出定义。它是进程内工具目录，执行权限仍由 ToolExecutor 核对。",
+      "input": "启动装配传入的 ExecutableTool 集合。",
+      "output": "按名称查找的工具实现，以及稳定排序的 ToolDefinition 集合。"
+    },
+    "database": {
+      "purpose": "以事务保存请求、商品和业务结果的一致事实。",
+      "functionName": "PostgresSessionStore.begin_run · claim_next · finish_run",
+      "description": "PostgreSQL 保存会话、运行、商品和业务数据。SQLAlchemy 仓储通过所有权条件、锁、约束和领取令牌保护写入；模型等待不占用受理或领取事务。",
+      "input": "带所有权的持久命令，以及类型化的商品或业务查询条件。",
+      "output": "已提交的运行状态、商品事实、成功轮次和展示快照。"
+    },
+    "verification": {
+      "purpose": "确认推荐与已观察事实及本轮条件一致。",
+      "functionName": "verify_shopping_answer",
+      "description": "核查答案结构、已查询商品身份、金额、规格来源和逐件事实引用。未知规格不能满足硬条件；依据不足时返回保守结果，运行时可在预算内纠正。",
+      "input": "候选答案、工具观察、当前意图与硬条件，以及必要的前轮推荐。",
+      "output": "核查后的正文与 TaskOutcomeBlock，或带问题说明的保守结果。"
+    },
+    "presentation": {
+      "purpose": "定义可持久保存并安全渲染的结果快照。",
+      "functionName": "Presentation · recommendation_presentation · ResultCards",
+      "description": "展示契约以有限的类型化块描述商品、比较、报价和任务结果，并限制快照大小。选购卡片按已核查推荐顺序生成，与正文一同保存后交给浏览器渲染。",
+      "input": "已核查的任务结果及商品等业务事实。",
+      "output": "Presentation(version, blocks, truncated)，供结果读取和历史恢复。"
+    }
+  }
+}

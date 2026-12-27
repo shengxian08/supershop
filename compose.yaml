@@ -1,0 +1,197 @@
+services:
+  postgres:
+    image: postgres:16-alpine@sha256:cf78e76683b9ca8c5733cbbdce6c9262b45b6767934dd0a95e671f9a0fc20685
+    environment:
+      POSTGRES_DB: ecommerce_agent
+      POSTGRES_USER: ecommerce_app
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD must be set in the Compose environment.}
+    ports:
+      - "127.0.0.1:15433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 2s
+      timeout: 3s
+      retries: 15
+      start_period: 5s
+
+  migrate:
+    profiles: ["development", "production"]
+    image: enterprise-ecommerce-agent:phase2a
+    build:
+      context: .
+      dockerfile: Dockerfile
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment: &database_environment
+      ECOMMERCE_AGENT_DATABASE_URL: postgresql+asyncpg://ecommerce_app:${POSTGRES_PASSWORD:?POSTGRES_PASSWORD must be set in the Compose environment.}@postgres:5432/ecommerce_agent
+    command: ["alembic", "upgrade", "head"]
+    restart: "no"
+
+  app-development:
+    profiles: ["development"]
+    image: enterprise-ecommerce-agent:dev
+    build:
+      context: .
+      dockerfile: Dockerfile
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      <<: *database_environment
+      ECOMMERCE_AGENT_ENVIRONMENT: development
+      ECOMMERCE_AGENT_LOG_LEVEL: ${ECOMMERCE_AGENT_LOG_LEVEL:-INFO}
+      ECOMMERCE_AGENT_DATABASE_READINESS_TIMEOUT_SECONDS: ${ECOMMERCE_AGENT_DATABASE_READINESS_TIMEOUT_SECONDS:-2.0}
+      ECOMMERCE_AGENT_OPENAI_API_KEY: ${ECOMMERCE_AGENT_OPENAI_API_KEY:-}
+      ECOMMERCE_AGENT_OPENAI_MODEL: ${ECOMMERCE_AGENT_OPENAI_MODEL:-}
+      ECOMMERCE_AGENT_DEVELOPMENT_TENANT_ID: ${ECOMMERCE_AGENT_DEVELOPMENT_TENANT_ID:-00000000-0000-0000-0000-000000000001}
+      ECOMMERCE_AGENT_DEVELOPMENT_CUSTOMER_ID: ${ECOMMERCE_AGENT_DEVELOPMENT_CUSTOMER_ID:-00000000-0000-0000-0000-000000000101}
+    ports:
+      - "127.0.0.1:8000:8000"
+    stop_grace_period: 20s
+
+  app-production:
+    profiles: ["production"]
+    image: enterprise-ecommerce-agent:phase2a
+    build:
+      context: .
+      dockerfile: Dockerfile
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      <<: *database_environment
+      ECOMMERCE_AGENT_ENVIRONMENT: production
+      ECOMMERCE_AGENT_LOG_LEVEL: ${ECOMMERCE_AGENT_LOG_LEVEL:-INFO}
+      ECOMMERCE_AGENT_DATABASE_READINESS_TIMEOUT_SECONDS: ${ECOMMERCE_AGENT_DATABASE_READINESS_TIMEOUT_SECONDS:-2.0}
+      ECOMMERCE_AGENT_SESSION_DATABASE_TIMEOUT_SECONDS: ${ECOMMERCE_AGENT_SESSION_DATABASE_TIMEOUT_SECONDS:-5.0}
+      ECOMMERCE_AGENT_OPENAI_API_KEY: ${ECOMMERCE_AGENT_OPENAI_API_KEY:-}
+      ECOMMERCE_AGENT_OPENAI_MODEL: ${ECOMMERCE_AGENT_OPENAI_MODEL:-}
+      ECOMMERCE_AGENT_AUTH_ISSUER: ${ECOMMERCE_AGENT_AUTH_ISSUER:-}
+      ECOMMERCE_AGENT_AUTH_AUDIENCE: ${ECOMMERCE_AGENT_AUTH_AUDIENCE:-}
+      ECOMMERCE_AGENT_AUTH_JWKS_URL: ${ECOMMERCE_AGENT_AUTH_JWKS_URL:-}
+      ECOMMERCE_AGENT_TELEMETRY_OTLP_ENDPOINT: ${ECOMMERCE_AGENT_TELEMETRY_OTLP_ENDPOINT:-}
+      ECOMMERCE_AGENT_AGENT_TENANT_CONCURRENCY: ${ECOMMERCE_AGENT_AGENT_TENANT_CONCURRENCY:-8}
+      ECOMMERCE_AGENT_AGENT_OWNER_CONCURRENCY: ${ECOMMERCE_AGENT_AGENT_OWNER_CONCURRENCY:-2}
+      ECOMMERCE_AGENT_AGENT_TENANT_REQUESTS_PER_MINUTE: ${ECOMMERCE_AGENT_AGENT_TENANT_REQUESTS_PER_MINUTE:-60}
+      ECOMMERCE_AGENT_AGENT_OWNER_REQUESTS_PER_MINUTE: ${ECOMMERCE_AGENT_AGENT_OWNER_REQUESTS_PER_MINUTE:-20}
+      ECOMMERCE_AGENT_AGENT_TENANT_DAILY_TOKENS: ${ECOMMERCE_AGENT_AGENT_TENANT_DAILY_TOKENS:-100000000}
+      ECOMMERCE_AGENT_AGENT_OWNER_DAILY_TOKENS: ${ECOMMERCE_AGENT_AGENT_OWNER_DAILY_TOKENS:-30000000}
+      ECOMMERCE_AGENT_AGENT_MAX_INPUT_BYTES: ${ECOMMERCE_AGENT_AGENT_MAX_INPUT_BYTES:-262144}
+    command: ["uvicorn", "ecommerce_agent.entrypoints.production:create_app", "--factory", "--host", "0.0.0.0", "--port", "8000", "--no-access-log"]
+    ports:
+      - "127.0.0.1:8001:8000"
+    stop_grace_period: 20s
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health/live', timeout=2).read()"]
+      interval: 2s
+      timeout: 3s
+      retries: 15
+      start_period: 5s
+
+  demo-postgres:
+    profiles: ["demo"]
+    networks: ["demo"]
+    image: postgres:16-alpine@sha256:cf78e76683b9ca8c5733cbbdce6c9262b45b6767934dd0a95e671f9a0fc20685
+    environment:
+      POSTGRES_DB: ecommerce_demo
+      POSTGRES_USER: ecommerce_demo
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD must be set in the Compose environment.}
+    volumes:
+      - demo_postgres_data:/var/lib/postgresql/data
+    labels: &demo_labels
+      com.ecommerce-agent.purpose: interactive-demo
+      com.ecommerce-agent.workspace: ${ECOMMERCE_DEMO_WORKSPACE_ID:-unconfigured}
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+      start_period: 5s
+
+  demo-migrate:
+    profiles: ["demo"]
+    networks: ["demo"]
+    image: enterprise-ecommerce-agent:phase2b-demo
+    build: &demo_build
+      context: .
+      dockerfile: Dockerfile
+      target: demo
+    labels: *demo_labels
+    depends_on:
+      demo-postgres:
+        condition: service_healthy
+    environment: &demo_database_environment
+      ECOMMERCE_AGENT_DATABASE_URL: postgresql+asyncpg://ecommerce_demo:${POSTGRES_PASSWORD:?POSTGRES_PASSWORD must be set in the Compose environment.}@demo-postgres:5432/ecommerce_demo
+      ECOMMERCE_AGENT_ENVIRONMENT: ${ECOMMERCE_AGENT_ENVIRONMENT:-demo}
+      APP_ENV: ${APP_ENV:-demo}
+    command: ["alembic", "upgrade", "head"]
+    restart: "no"
+
+  demo-seed-a:
+    profiles: ["demo"]
+    networks: ["demo"]
+    image: enterprise-ecommerce-agent:phase2b-demo
+    build: *demo_build
+    labels: *demo_labels
+    depends_on:
+      demo-migrate:
+        condition: service_completed_successfully
+    environment: *demo_database_environment
+    command: ["python", "scripts/seed_demo_data.py", "--tenant-id", "d1000000-0000-4000-8000-000000000001"]
+    restart: "no"
+
+  demo-seed-b:
+    profiles: ["demo"]
+    networks: ["demo"]
+    image: enterprise-ecommerce-agent:phase2b-demo
+    build: *demo_build
+    labels: *demo_labels
+    depends_on:
+      demo-seed-a:
+        condition: service_completed_successfully
+    environment: *demo_database_environment
+    command: ["python", "scripts/seed_demo_data.py", "--tenant-id", "d1000000-0000-4000-8000-000000000002"]
+    restart: "no"
+
+  app-demo:
+    profiles: ["demo"]
+    networks: ["demo"]
+    image: enterprise-ecommerce-agent:phase2b-demo
+    build: *demo_build
+    labels: *demo_labels
+    depends_on:
+      demo-seed-b:
+        condition: service_completed_successfully
+    environment:
+      <<: *demo_database_environment
+      ECOMMERCE_AGENT_DEMO_PROVIDER: ${ECOMMERCE_AGENT_DEMO_PROVIDER:-deterministic}
+      ECOMMERCE_AGENT_DEMO_STATIC_DIR: /app/frontend/dist
+      ECOMMERCE_AGENT_AGENT_TENANT_CONCURRENCY: ${ECOMMERCE_AGENT_AGENT_TENANT_CONCURRENCY:-8}
+      ECOMMERCE_AGENT_AGENT_OWNER_CONCURRENCY: ${ECOMMERCE_AGENT_AGENT_OWNER_CONCURRENCY:-2}
+      ECOMMERCE_AGENT_AGENT_TENANT_REQUESTS_PER_MINUTE: ${ECOMMERCE_AGENT_AGENT_TENANT_REQUESTS_PER_MINUTE:-60}
+      ECOMMERCE_AGENT_AGENT_OWNER_REQUESTS_PER_MINUTE: ${ECOMMERCE_AGENT_AGENT_OWNER_REQUESTS_PER_MINUTE:-20}
+      ECOMMERCE_AGENT_AGENT_TENANT_DAILY_TOKENS: ${ECOMMERCE_AGENT_AGENT_TENANT_DAILY_TOKENS:-1000000000}
+      ECOMMERCE_AGENT_AGENT_OWNER_DAILY_TOKENS: ${ECOMMERCE_AGENT_AGENT_OWNER_DAILY_TOKENS:-1000000000}
+      ECOMMERCE_AGENT_AGENT_MAX_INPUT_BYTES: ${ECOMMERCE_AGENT_AGENT_MAX_INPUT_BYTES:-262144}
+    command: ["uvicorn", "ecommerce_agent.entrypoints.demo:create_app", "--factory", "--host", "0.0.0.0", "--port", "8000", "--no-access-log"]
+    ports:
+      - "127.0.0.1:${ECOMMERCE_DEMO_PORT:-8002}:8000"
+    stop_grace_period: 20s
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health/ready', timeout=2).read()"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+      start_period: 5s
+
+volumes:
+  postgres_data:
+  demo_postgres_data:
+    labels: *demo_labels
+
+networks:
+  demo:
+    labels: *demo_labels

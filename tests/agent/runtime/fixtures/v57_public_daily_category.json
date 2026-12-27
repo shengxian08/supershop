@@ -1,0 +1,115 @@
+{
+  "provenance": {
+    "case_sha256": "2fb0ac704ca378ac683d34b3f16a2c87216df85faa343f5e0462aae9a99e731a",
+    "public_sha256": "770d0dc0db3da4c768980e331c8d8a59a513dc03848ea06aed34d4d873c43bca",
+    "raw_first_request_json_utf8_base64": "ew0KICAgICAgICAgICJ0b29sX2NhbGxfaWQiOiAiY2FsbF8wMF94aVZ6dDU1NVZuSDc3alZLYVphajExNjEiLA0KICAgICAgICAgICJuYW1lIjogInNlYXJjaF9wcm9kdWN0c19maWx0ZXJlZCIsDQogICAgICAgICAgImFyZ3VtZW50cyI6IHsNCiAgICAgICAgICAgICJxdWVyeSI6ICIiLA0KICAgICAgICAgICAgImNhdGVnb3J5IjogImRhaWx5IiwNCiAgICAgICAgICAgICJsaW1pdCI6IDIwLA0KICAgICAgICAgICAgImRpYWxvZ3VlIjogew0KICAgICAgICAgICAgICAiZGVjaXNpb25fdmVyc2lvbiI6IDIsDQogICAgICAgICAgICAgICJpbnRlbnQiOiAicmVjb21tZW5kIiwNCiAgICAgICAgICAgICAgInVwZGF0ZXMiOiB7DQogICAgICAgICAgICAgICAgImNhdGVnb3J5IjogImRhaWx5IiwNCiAgICAgICAgICAgICAgICAicmVxdWVzdGVkX2NvdW50IjogMw0KICAgICAgICAgICAgICB9LA0KICAgICAgICAgICAgICAiZXZpZGVuY2UiOiB7DQogICAgICAgICAgICAgICAgImNhdGVnb3J5IjogIuaDs+aMkeaXpeeUqOWTgSIsDQogICAgICAgICAgICAgICAgInJlcXVlc3RlZF9jb3VudCI6ICLkuInmrL4iDQogICAgICAgICAgICAgIH0sDQogICAgICAgICAgICAgICJldmlkZW5jZV9zb3VyY2UiOiAiY3VycmVudF91c2VyX21lc3NhZ2UiLA0KICAgICAgICAgICAgICAicmV2aXNpb25fbW9kZSI6IG51bGwsDQogICAgICAgICAgICAgICJyZXZpc2lvbl9yZWZlcmVuY2UiOiBudWxsLA0KICAgICAgICAgICAgICAicmV2aXNpb25fdGFyZ2V0IjogbnVsbA0KICAgICAgICAgICAgfQ0KICAgICAgICAgIH0NCiAgICAgICAgfQ==",
+    "raw_message_json_token_utf8_base64": "IuaDs+aMkeaXpeeUqOWTge+8jOWFiOe7meaIkeS4ieasvuS4jeWQjOeahOWunueUqOmAieaLqe+8jOebruWJjeS4jeiuvuS7t+agvOS4iumZkOOAgiI=",
+    "derived_observation": "No original first tool result exists. Tests construct a controlled catalog result and controlled ModelAnswer; these are not original model continuations."
+  },
+  "user_message": "想挑日用品，先给我三款不同的实用选择，目前不设价格上限。",
+  "submitted_body": {
+    "message": "想挑日用品，先给我三款不同的实用选择，目前不设价格上限。",
+    "client_request_id": "dd1674bf-1f7d-4897-ae7f-9814c9c45d5e",
+    "task_mode": "shopping",
+    "reasoning_effort": "high"
+  },
+  "first_request": {
+    "tool_call_id": "call_00_xiVzt555VnH77jVKaZaj1161",
+    "name": "search_products_filtered",
+    "arguments": {
+      "query": "",
+      "category": "daily",
+      "limit": 20,
+      "dialogue": {
+        "decision_version": 2,
+        "intent": "recommend",
+        "updates": {
+          "category": "daily",
+          "requested_count": 3
+        },
+        "evidence": {
+          "category": "想挑日用品",
+          "requested_count": "三款"
+        },
+        "evidence_source": "current_user_message",
+        "revision_mode": null,
+        "revision_reference": null,
+        "revision_target": null
+      }
+    }
+  },
+  "derived_catalog_items": [
+    {
+      "product_id": "4f0e60aa-2bcf-52c7-906f-fa136789e096",
+      "sku": "PF-DAILY-CUP-01",
+      "name": "随行保温杯",
+      "price_minor": 9900,
+      "currency": "CNY",
+      "category": "daily",
+      "description": "适合日常携带的保温杯。",
+      "specifications": {
+        "product_type": null,
+        "wearing_style": null,
+        "weight_g": null,
+        "battery_hours": null,
+        "noise_cancelling": null,
+        "use_cases": [],
+        "source": null
+      }
+    },
+    {
+      "product_id": "c1a2331e-b635-57f7-bee5-ebfe3d452e86",
+      "sku": "PF-DAILY-DIFFUSER-01",
+      "name": "香氛扩香器",
+      "price_minor": 14900,
+      "currency": "CNY",
+      "category": "daily",
+      "description": "简洁外形的家用扩香器。",
+      "specifications": {
+        "product_type": null,
+        "wearing_style": null,
+        "weight_g": null,
+        "battery_hours": null,
+        "noise_cancelling": null,
+        "use_cases": [],
+        "source": null
+      }
+    },
+    {
+      "product_id": "873f8a2c-5bc8-59c6-9a44-54256a47b5c7",
+      "sku": "PF-DAILY-TOTE-01",
+      "name": "帆布收纳包",
+      "price_minor": 11900,
+      "currency": "CNY",
+      "category": "daily",
+      "description": "装下随身小物的帆布包。",
+      "specifications": {
+        "product_type": null,
+        "wearing_style": null,
+        "weight_g": null,
+        "battery_hours": null,
+        "noise_cancelling": null,
+        "use_cases": [],
+        "source": null
+      }
+    },
+    {
+      "product_id": "41644b90-9415-5fd6-a3e2-1bb19435dc25",
+      "sku": "PF-DAILY-UMBRELLA-01",
+      "name": "折叠雨伞",
+      "price_minor": 7900,
+      "currency": "CNY",
+      "category": "daily",
+      "description": "方便收纳的轻巧雨伞。",
+      "specifications": {
+        "product_type": null,
+        "wearing_style": null,
+        "weight_g": null,
+        "battery_hours": null,
+        "noise_cancelling": null,
+        "use_cases": [],
+        "source": null
+      }
+    }
+  ]
+}

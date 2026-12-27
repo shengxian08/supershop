@@ -1,0 +1,1073 @@
+{
+  "apiVersion": "v1",
+  "kind": "List",
+  "items": [
+    {
+      "apiVersion": "v1",
+      "kind": "Namespace",
+      "metadata": {
+        "name": "agent-deepening",
+        "labels": {
+          "agent-deepening.owner": "20261003",
+          "agent-deepening.purpose": "synthetic-local-drill"
+        }
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "ConfigMap",
+      "metadata": {
+        "name": "app-settings",
+        "labels": {
+          "agent-deepening.owner": "20261003",
+          "agent-deepening.purpose": "synthetic-local-drill"
+        },
+        "namespace": "agent-deepening"
+      },
+      "data": {
+        "APP_ENV": "portfolio-demo",
+        "ECOMMERCE_AGENT_ENVIRONMENT": "demo",
+        "ECOMMERCE_AGENT_DEMO_PROVIDER": "deterministic",
+        "ECOMMERCE_AGENT_DEMO_STATIC_DIR": "/app/frontend/dist",
+        "ECOMMERCE_AGENT_IMAGE_STORAGE_DIR": "/var/lib/ecommerce/portfolio-images",
+        "ECOMMERCE_AGENT_PORTFOLIO_DEMO_ORIGIN": "http://127.0.0.1:18202",
+        "ECOMMERCE_AGENT_AGENT_MCP_ENABLED": "true",
+        "ECOMMERCE_AGENT_AGENT_MERCHANT_STRATEGY": "multi",
+        "ECOMMERCE_AGENT_AGENT_MAX_STEPS": "12",
+        "ECOMMERCE_AGENT_AGENT_MAX_TOOL_CALLS": "12",
+        "ECOMMERCE_AGENT_AGENT_RUN_TIMEOUT_SECONDS": "90",
+        "ECOMMERCE_AGENT_DATABASE_POOL_SIZE": "2",
+        "ECOMMERCE_AGENT_DATABASE_MAX_OVERFLOW": "0",
+        "ECOMMERCE_AGENT_AGENT_TENANT_DAILY_TOKENS": "1000000000",
+        "ECOMMERCE_AGENT_AGENT_OWNER_DAILY_TOKENS": "1000000000"
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Secret",
+      "metadata": {
+        "name": "synthetic-local-credentials",
+        "labels": {
+          "agent-deepening.owner": "20261003",
+          "agent-deepening.purpose": "synthetic-local-drill"
+        },
+        "namespace": "agent-deepening"
+      },
+      "type": "Opaque",
+      "stringData": {
+        "POSTGRES_DB": "agent_deepening",
+        "POSTGRES_USER": "agent_demo",
+        "POSTGRES_PASSWORD": "synthetic-isolated-drill-only",
+        "ECOMMERCE_AGENT_DATABASE_URL": "postgresql+asyncpg://agent_demo:synthetic-isolated-drill-only@postgres:5432/agent_deepening",
+        "ECOMMERCE_AGENT_PORTFOLIO_DEMO_SESSION_KEY": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Service",
+      "metadata": {
+        "name": "postgres",
+        "labels": {
+          "agent-deepening.owner": "20261003",
+          "agent-deepening.purpose": "synthetic-local-drill"
+        },
+        "namespace": "agent-deepening"
+      },
+      "spec": {
+        "clusterIP": "None",
+        "selector": {
+          "app": "postgres"
+        },
+        "ports": [
+          {
+            "port": 5432,
+            "targetPort": 5432
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "apps/v1",
+      "kind": "StatefulSet",
+      "metadata": {
+        "name": "postgres",
+        "labels": {
+          "agent-deepening.owner": "20261003",
+          "agent-deepening.purpose": "synthetic-local-drill"
+        },
+        "namespace": "agent-deepening"
+      },
+      "spec": {
+        "serviceName": "postgres",
+        "replicas": 1,
+        "selector": {
+          "matchLabels": {
+            "app": "postgres"
+          }
+        },
+        "template": {
+          "metadata": {
+            "labels": {
+              "app": "postgres",
+              "agent-deepening.owner": "20261003",
+              "agent-deepening.purpose": "synthetic-local-drill"
+            }
+          },
+          "spec": {
+            "nodeSelector": {
+              "kubernetes.io/hostname": "agent-deepening-20261003-worker"
+            },
+            "automountServiceAccountToken": false,
+            "containers": [
+              {
+                "name": "postgres",
+                "image": "postgres:16-alpine@sha256:cf78e76683b9ca8c5733cbbdce6c9262b45b6767934dd0a95e671f9a0fc20685",
+                "envFrom": [
+                  {
+                    "secretRef": {
+                      "name": "synthetic-local-credentials"
+                    }
+                  }
+                ],
+                "ports": [
+                  {
+                    "containerPort": 5432
+                  }
+                ],
+                "resources": {
+                  "requests": {
+                    "cpu": "100m",
+                    "memory": "128Mi"
+                  },
+                  "limits": {
+                    "cpu": "1",
+                    "memory": "512Mi"
+                  }
+                },
+                "readinessProbe": {
+                  "exec": {
+                    "command": [
+                      "pg_isready",
+                      "-U",
+                      "agent_demo",
+                      "-d",
+                      "agent_deepening"
+                    ]
+                  },
+                  "periodSeconds": 2
+                },
+                "volumeMounts": [
+                  {
+                    "name": "data",
+                    "mountPath": "/var/lib/postgresql/data"
+                  }
+                ]
+              }
+            ],
+            "volumes": [
+              {
+                "name": "data",
+                "hostPath": {
+                  "path": "/var/local/agent-deepening-20261003/postgres",
+                  "type": "DirectoryOrCreate"
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "apiVersion": "batch/v1",
+      "kind": "Job",
+      "metadata": {
+        "name": "migrate",
+        "labels": {
+          "agent-deepening.owner": "20261003",
+          "agent-deepening.purpose": "synthetic-local-drill"
+        },
+        "namespace": "agent-deepening"
+      },
+      "spec": {
+        "backoffLimit": 0,
+        "activeDeadlineSeconds": 120,
+        "template": {
+          "metadata": {
+            "labels": {
+              "agent-deepening.owner": "20261003",
+              "agent-deepening.purpose": "synthetic-local-drill"
+            }
+          },
+          "spec": {
+            "nodeSelector": {
+              "kubernetes.io/hostname": "agent-deepening-20261003-worker"
+            },
+            "automountServiceAccountToken": false,
+            "terminationGracePeriodSeconds": 30,
+            "securityContext": {
+              "seccompProfile": {
+                "type": "RuntimeDefault"
+              }
+            },
+            "initContainers": [
+              {
+                "name": "owned-image-directory",
+                "image": "agent-deepening-commerce:20261004-v11",
+                "imagePullPolicy": "IfNotPresent",
+                "command": [
+                  "python",
+                  "-c",
+                  "import os; os.chown('/var/lib/ecommerce/portfolio-images',10001,10001); os.chmod('/var/lib/ecommerce/portfolio-images',0o700)"
+                ],
+                "securityContext": {
+                  "runAsUser": 0,
+                  "allowPrivilegeEscalation": false
+                },
+                "resources": {
+                  "requests": {
+                    "cpu": "10m",
+                    "memory": "16Mi"
+                  },
+                  "limits": {
+                    "cpu": "100m",
+                    "memory": "64Mi"
+                  }
+                },
+                "volumeMounts": [
+                  {
+                    "name": "images",
+                    "mountPath": "/var/lib/ecommerce/portfolio-images"
+                  }
+                ]
+              }
+            ],
+            "containers": [
+              {
+                "name": "app",
+                "image": "agent-deepening-commerce:20261004-v11",
+                "imagePullPolicy": "IfNotPresent",
+                "envFrom": [
+                  {
+                    "configMapRef": {
+                      "name": "app-settings"
+                    }
+                  },
+                  {
+                    "secretRef": {
+                      "name": "synthetic-local-credentials"
+                    }
+                  }
+                ],
+                "env": [
+                  {
+                    "name": "ECOMMERCE_AGENT_RUNTIME_ROLE",
+                    "value": "api"
+                  }
+                ],
+                "resources": {
+                  "requests": {
+                    "cpu": "100m",
+                    "memory": "160Mi"
+                  },
+                  "limits": {
+                    "cpu": "1",
+                    "memory": "512Mi"
+                  }
+                },
+                "securityContext": {
+                  "runAsNonRoot": true,
+                  "runAsUser": 10001,
+                  "allowPrivilegeEscalation": false,
+                  "capabilities": {
+                    "drop": [
+                      "ALL"
+                    ]
+                  }
+                },
+                "volumeMounts": [
+                  {
+                    "name": "images",
+                    "mountPath": "/var/lib/ecommerce/portfolio-images"
+                  }
+                ],
+                "command": [
+                  "alembic",
+                  "upgrade",
+                  "head"
+                ]
+              }
+            ],
+            "volumes": [
+              {
+                "name": "images",
+                "hostPath": {
+                  "path": "/var/local/agent-deepening-20261003/images",
+                  "type": "DirectoryOrCreate"
+                }
+              }
+            ],
+            "restartPolicy": "Never"
+          }
+        }
+      }
+    },
+    {
+      "apiVersion": "batch/v1",
+      "kind": "Job",
+      "metadata": {
+        "name": "seed",
+        "labels": {
+          "agent-deepening.owner": "20261003",
+          "agent-deepening.purpose": "synthetic-local-drill"
+        },
+        "namespace": "agent-deepening"
+      },
+      "spec": {
+        "backoffLimit": 0,
+        "activeDeadlineSeconds": 120,
+        "template": {
+          "metadata": {
+            "labels": {
+              "agent-deepening.owner": "20261003",
+              "agent-deepening.purpose": "synthetic-local-drill"
+            }
+          },
+          "spec": {
+            "nodeSelector": {
+              "kubernetes.io/hostname": "agent-deepening-20261003-worker"
+            },
+            "automountServiceAccountToken": false,
+            "terminationGracePeriodSeconds": 30,
+            "securityContext": {
+              "seccompProfile": {
+                "type": "RuntimeDefault"
+              }
+            },
+            "initContainers": [
+              {
+                "name": "owned-image-directory",
+                "image": "agent-deepening-commerce:20261004-v11",
+                "imagePullPolicy": "IfNotPresent",
+                "command": [
+                  "python",
+                  "-c",
+                  "import os; os.chown('/var/lib/ecommerce/portfolio-images',10001,10001); os.chmod('/var/lib/ecommerce/portfolio-images',0o700)"
+                ],
+                "securityContext": {
+                  "runAsUser": 0,
+                  "allowPrivilegeEscalation": false
+                },
+                "resources": {
+                  "requests": {
+                    "cpu": "10m",
+                    "memory": "16Mi"
+                  },
+                  "limits": {
+                    "cpu": "100m",
+                    "memory": "64Mi"
+                  }
+                },
+                "volumeMounts": [
+                  {
+                    "name": "images",
+                    "mountPath": "/var/lib/ecommerce/portfolio-images"
+                  }
+                ]
+              }
+            ],
+            "containers": [
+              {
+                "name": "app",
+                "image": "agent-deepening-commerce:20261004-v11",
+                "imagePullPolicy": "IfNotPresent",
+                "envFrom": [
+                  {
+                    "configMapRef": {
+                      "name": "app-settings"
+                    }
+                  },
+                  {
+                    "secretRef": {
+                      "name": "synthetic-local-credentials"
+                    }
+                  }
+                ],
+                "env": [
+                  {
+                    "name": "ECOMMERCE_AGENT_RUNTIME_ROLE",
+                    "value": "api"
+                  }
+                ],
+                "resources": {
+                  "requests": {
+                    "cpu": "100m",
+                    "memory": "160Mi"
+                  },
+                  "limits": {
+                    "cpu": "1",
+                    "memory": "512Mi"
+                  }
+                },
+                "securityContext": {
+                  "runAsNonRoot": true,
+                  "runAsUser": 10001,
+                  "allowPrivilegeEscalation": false,
+                  "capabilities": {
+                    "drop": [
+                      "ALL"
+                    ]
+                  }
+                },
+                "volumeMounts": [
+                  {
+                    "name": "images",
+                    "mountPath": "/var/lib/ecommerce/portfolio-images"
+                  }
+                ],
+                "command": [
+                  "python",
+                  "scripts/seed_portfolio_demo.py"
+                ]
+              }
+            ],
+            "volumes": [
+              {
+                "name": "images",
+                "hostPath": {
+                  "path": "/var/local/agent-deepening-20261003/images",
+                  "type": "DirectoryOrCreate"
+                }
+              }
+            ],
+            "restartPolicy": "Never"
+          }
+        }
+      }
+    },
+    {
+      "apiVersion": "apps/v1",
+      "kind": "Deployment",
+      "metadata": {
+        "name": "api",
+        "labels": {
+          "agent-deepening.owner": "20261003",
+          "agent-deepening.purpose": "synthetic-local-drill"
+        },
+        "namespace": "agent-deepening"
+      },
+      "spec": {
+        "replicas": 2,
+        "selector": {
+          "matchLabels": {
+            "app": "api"
+          }
+        },
+        "strategy": {
+          "type": "RollingUpdate",
+          "rollingUpdate": {
+            "maxUnavailable": 0,
+            "maxSurge": 1
+          }
+        },
+        "template": {
+          "metadata": {
+            "labels": {
+              "app": "api",
+              "agent-deepening.owner": "20261003",
+              "agent-deepening.purpose": "synthetic-local-drill"
+            }
+          },
+          "spec": {
+            "nodeSelector": {
+              "kubernetes.io/hostname": "agent-deepening-20261003-worker"
+            },
+            "automountServiceAccountToken": false,
+            "terminationGracePeriodSeconds": 30,
+            "securityContext": {
+              "seccompProfile": {
+                "type": "RuntimeDefault"
+              }
+            },
+            "initContainers": [
+              {
+                "name": "owned-image-directory",
+                "image": "agent-deepening-commerce:20261004-v11",
+                "imagePullPolicy": "IfNotPresent",
+                "command": [
+                  "python",
+                  "-c",
+                  "import os; os.chown('/var/lib/ecommerce/portfolio-images',10001,10001); os.chmod('/var/lib/ecommerce/portfolio-images',0o700)"
+                ],
+                "securityContext": {
+                  "runAsUser": 0,
+                  "allowPrivilegeEscalation": false
+                },
+                "resources": {
+                  "requests": {
+                    "cpu": "10m",
+                    "memory": "16Mi"
+                  },
+                  "limits": {
+                    "cpu": "100m",
+                    "memory": "64Mi"
+                  }
+                },
+                "volumeMounts": [
+                  {
+                    "name": "images",
+                    "mountPath": "/var/lib/ecommerce/portfolio-images"
+                  }
+                ]
+              }
+            ],
+            "containers": [
+              {
+                "name": "app",
+                "image": "agent-deepening-commerce:20261004-v11",
+                "imagePullPolicy": "IfNotPresent",
+                "envFrom": [
+                  {
+                    "configMapRef": {
+                      "name": "app-settings"
+                    }
+                  },
+                  {
+                    "secretRef": {
+                      "name": "synthetic-local-credentials"
+                    }
+                  }
+                ],
+                "env": [
+                  {
+                    "name": "ECOMMERCE_AGENT_RUNTIME_ROLE",
+                    "value": "api"
+                  }
+                ],
+                "resources": {
+                  "requests": {
+                    "cpu": "100m",
+                    "memory": "160Mi"
+                  },
+                  "limits": {
+                    "cpu": "1",
+                    "memory": "512Mi"
+                  }
+                },
+                "securityContext": {
+                  "runAsNonRoot": true,
+                  "runAsUser": 10001,
+                  "allowPrivilegeEscalation": false,
+                  "capabilities": {
+                    "drop": [
+                      "ALL"
+                    ]
+                  }
+                },
+                "volumeMounts": [
+                  {
+                    "name": "images",
+                    "mountPath": "/var/lib/ecommerce/portfolio-images"
+                  }
+                ],
+                "ports": [
+                  {
+                    "containerPort": 8000
+                  }
+                ],
+                "startupProbe": {
+                  "httpGet": {
+                    "path": "/health/ready",
+                    "port": 8000,
+                    "httpHeaders": [
+                      {
+                        "name": "Host",
+                        "value": "127.0.0.1:18202"
+                      }
+                    ]
+                  },
+                  "periodSeconds": 3,
+                  "timeoutSeconds": 2,
+                  "failureThreshold": 40
+                },
+                "readinessProbe": {
+                  "httpGet": {
+                    "path": "/health/ready",
+                    "port": 8000,
+                    "httpHeaders": [
+                      {
+                        "name": "Host",
+                        "value": "127.0.0.1:18202"
+                      }
+                    ]
+                  },
+                  "periodSeconds": 3,
+                  "timeoutSeconds": 2,
+                  "failureThreshold": 3
+                },
+                "livenessProbe": {
+                  "httpGet": {
+                    "path": "/health/live",
+                    "port": 8000,
+                    "httpHeaders": [
+                      {
+                        "name": "Host",
+                        "value": "127.0.0.1:18202"
+                      }
+                    ]
+                  },
+                  "periodSeconds": 3,
+                  "timeoutSeconds": 2,
+                  "failureThreshold": 3
+                },
+                "command": [
+                  "uvicorn",
+                  "ecommerce_agent.entrypoints.portfolio_demo:create_app",
+                  "--factory",
+                  "--host",
+                  "0.0.0.0",
+                  "--port",
+                  "8000",
+                  "--no-access-log"
+                ]
+              }
+            ],
+            "volumes": [
+              {
+                "name": "images",
+                "hostPath": {
+                  "path": "/var/local/agent-deepening-20261003/images",
+                  "type": "DirectoryOrCreate"
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "apiVersion": "apps/v1",
+      "kind": "Deployment",
+      "metadata": {
+        "name": "agent-worker",
+        "labels": {
+          "agent-deepening.owner": "20261003",
+          "agent-deepening.purpose": "synthetic-local-drill"
+        },
+        "namespace": "agent-deepening"
+      },
+      "spec": {
+        "replicas": 2,
+        "selector": {
+          "matchLabels": {
+            "app": "agent-worker"
+          }
+        },
+        "strategy": {
+          "type": "RollingUpdate",
+          "rollingUpdate": {
+            "maxUnavailable": 0,
+            "maxSurge": 1
+          }
+        },
+        "template": {
+          "metadata": {
+            "labels": {
+              "app": "agent-worker",
+              "agent-deepening.owner": "20261003",
+              "agent-deepening.purpose": "synthetic-local-drill"
+            }
+          },
+          "spec": {
+            "nodeSelector": {
+              "kubernetes.io/hostname": "agent-deepening-20261003-worker"
+            },
+            "automountServiceAccountToken": false,
+            "terminationGracePeriodSeconds": 30,
+            "securityContext": {
+              "seccompProfile": {
+                "type": "RuntimeDefault"
+              }
+            },
+            "initContainers": [
+              {
+                "name": "owned-image-directory",
+                "image": "agent-deepening-commerce:20261004-v11",
+                "imagePullPolicy": "IfNotPresent",
+                "command": [
+                  "python",
+                  "-c",
+                  "import os; os.chown('/var/lib/ecommerce/portfolio-images',10001,10001); os.chmod('/var/lib/ecommerce/portfolio-images',0o700)"
+                ],
+                "securityContext": {
+                  "runAsUser": 0,
+                  "allowPrivilegeEscalation": false
+                },
+                "resources": {
+                  "requests": {
+                    "cpu": "10m",
+                    "memory": "16Mi"
+                  },
+                  "limits": {
+                    "cpu": "100m",
+                    "memory": "64Mi"
+                  }
+                },
+                "volumeMounts": [
+                  {
+                    "name": "images",
+                    "mountPath": "/var/lib/ecommerce/portfolio-images"
+                  }
+                ]
+              }
+            ],
+            "containers": [
+              {
+                "name": "app",
+                "image": "agent-deepening-commerce:20261004-v11",
+                "imagePullPolicy": "IfNotPresent",
+                "envFrom": [
+                  {
+                    "configMapRef": {
+                      "name": "app-settings"
+                    }
+                  },
+                  {
+                    "secretRef": {
+                      "name": "synthetic-local-credentials"
+                    }
+                  }
+                ],
+                "env": [
+                  {
+                    "name": "ECOMMERCE_AGENT_RUNTIME_ROLE",
+                    "value": "agent-worker"
+                  }
+                ],
+                "resources": {
+                  "requests": {
+                    "cpu": "100m",
+                    "memory": "160Mi"
+                  },
+                  "limits": {
+                    "cpu": "1",
+                    "memory": "512Mi"
+                  }
+                },
+                "securityContext": {
+                  "runAsNonRoot": true,
+                  "runAsUser": 10001,
+                  "allowPrivilegeEscalation": false,
+                  "capabilities": {
+                    "drop": [
+                      "ALL"
+                    ]
+                  }
+                },
+                "volumeMounts": [
+                  {
+                    "name": "images",
+                    "mountPath": "/var/lib/ecommerce/portfolio-images"
+                  }
+                ],
+                "ports": [
+                  {
+                    "containerPort": 8000
+                  }
+                ],
+                "startupProbe": {
+                  "httpGet": {
+                    "path": "/health/ready",
+                    "port": 8000,
+                    "httpHeaders": [
+                      {
+                        "name": "Host",
+                        "value": "127.0.0.1:18202"
+                      }
+                    ]
+                  },
+                  "periodSeconds": 3,
+                  "timeoutSeconds": 2,
+                  "failureThreshold": 40
+                },
+                "readinessProbe": {
+                  "httpGet": {
+                    "path": "/health/ready",
+                    "port": 8000,
+                    "httpHeaders": [
+                      {
+                        "name": "Host",
+                        "value": "127.0.0.1:18202"
+                      }
+                    ]
+                  },
+                  "periodSeconds": 3,
+                  "timeoutSeconds": 2,
+                  "failureThreshold": 3
+                },
+                "livenessProbe": {
+                  "httpGet": {
+                    "path": "/health/live",
+                    "port": 8000,
+                    "httpHeaders": [
+                      {
+                        "name": "Host",
+                        "value": "127.0.0.1:18202"
+                      }
+                    ]
+                  },
+                  "periodSeconds": 3,
+                  "timeoutSeconds": 2,
+                  "failureThreshold": 3
+                },
+                "command": [
+                  "uvicorn",
+                  "ecommerce_agent.entrypoints.portfolio_demo:create_app",
+                  "--factory",
+                  "--host",
+                  "0.0.0.0",
+                  "--port",
+                  "8000",
+                  "--no-access-log"
+                ]
+              }
+            ],
+            "volumes": [
+              {
+                "name": "images",
+                "hostPath": {
+                  "path": "/var/local/agent-deepening-20261003/images",
+                  "type": "DirectoryOrCreate"
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "apiVersion": "apps/v1",
+      "kind": "Deployment",
+      "metadata": {
+        "name": "business-worker",
+        "labels": {
+          "agent-deepening.owner": "20261003",
+          "agent-deepening.purpose": "synthetic-local-drill"
+        },
+        "namespace": "agent-deepening"
+      },
+      "spec": {
+        "replicas": 1,
+        "selector": {
+          "matchLabels": {
+            "app": "business-worker"
+          }
+        },
+        "strategy": {
+          "type": "RollingUpdate",
+          "rollingUpdate": {
+            "maxUnavailable": 0,
+            "maxSurge": 1
+          }
+        },
+        "template": {
+          "metadata": {
+            "labels": {
+              "app": "business-worker",
+              "agent-deepening.owner": "20261003",
+              "agent-deepening.purpose": "synthetic-local-drill"
+            }
+          },
+          "spec": {
+            "nodeSelector": {
+              "kubernetes.io/hostname": "agent-deepening-20261003-worker"
+            },
+            "automountServiceAccountToken": false,
+            "terminationGracePeriodSeconds": 30,
+            "securityContext": {
+              "seccompProfile": {
+                "type": "RuntimeDefault"
+              }
+            },
+            "initContainers": [
+              {
+                "name": "owned-image-directory",
+                "image": "agent-deepening-commerce:20261004-v11",
+                "imagePullPolicy": "IfNotPresent",
+                "command": [
+                  "python",
+                  "-c",
+                  "import os; os.chown('/var/lib/ecommerce/portfolio-images',10001,10001); os.chmod('/var/lib/ecommerce/portfolio-images',0o700)"
+                ],
+                "securityContext": {
+                  "runAsUser": 0,
+                  "allowPrivilegeEscalation": false
+                },
+                "resources": {
+                  "requests": {
+                    "cpu": "10m",
+                    "memory": "16Mi"
+                  },
+                  "limits": {
+                    "cpu": "100m",
+                    "memory": "64Mi"
+                  }
+                },
+                "volumeMounts": [
+                  {
+                    "name": "images",
+                    "mountPath": "/var/lib/ecommerce/portfolio-images"
+                  }
+                ]
+              }
+            ],
+            "containers": [
+              {
+                "name": "app",
+                "image": "agent-deepening-commerce:20261004-v11",
+                "imagePullPolicy": "IfNotPresent",
+                "envFrom": [
+                  {
+                    "configMapRef": {
+                      "name": "app-settings"
+                    }
+                  },
+                  {
+                    "secretRef": {
+                      "name": "synthetic-local-credentials"
+                    }
+                  }
+                ],
+                "env": [
+                  {
+                    "name": "ECOMMERCE_AGENT_RUNTIME_ROLE",
+                    "value": "business-worker"
+                  }
+                ],
+                "resources": {
+                  "requests": {
+                    "cpu": "100m",
+                    "memory": "160Mi"
+                  },
+                  "limits": {
+                    "cpu": "1",
+                    "memory": "512Mi"
+                  }
+                },
+                "securityContext": {
+                  "runAsNonRoot": true,
+                  "runAsUser": 10001,
+                  "allowPrivilegeEscalation": false,
+                  "capabilities": {
+                    "drop": [
+                      "ALL"
+                    ]
+                  }
+                },
+                "volumeMounts": [
+                  {
+                    "name": "images",
+                    "mountPath": "/var/lib/ecommerce/portfolio-images"
+                  }
+                ],
+                "ports": [
+                  {
+                    "containerPort": 8000
+                  }
+                ],
+                "startupProbe": {
+                  "httpGet": {
+                    "path": "/health/ready",
+                    "port": 8000,
+                    "httpHeaders": [
+                      {
+                        "name": "Host",
+                        "value": "127.0.0.1:18202"
+                      }
+                    ]
+                  },
+                  "periodSeconds": 3,
+                  "timeoutSeconds": 2,
+                  "failureThreshold": 40
+                },
+                "readinessProbe": {
+                  "httpGet": {
+                    "path": "/health/ready",
+                    "port": 8000,
+                    "httpHeaders": [
+                      {
+                        "name": "Host",
+                        "value": "127.0.0.1:18202"
+                      }
+                    ]
+                  },
+                  "periodSeconds": 3,
+                  "timeoutSeconds": 2,
+                  "failureThreshold": 3
+                },
+                "livenessProbe": {
+                  "httpGet": {
+                    "path": "/health/live",
+                    "port": 8000,
+                    "httpHeaders": [
+                      {
+                        "name": "Host",
+                        "value": "127.0.0.1:18202"
+                      }
+                    ]
+                  },
+                  "periodSeconds": 3,
+                  "timeoutSeconds": 2,
+                  "failureThreshold": 3
+                },
+                "command": [
+                  "uvicorn",
+                  "ecommerce_agent.entrypoints.portfolio_demo:create_app",
+                  "--factory",
+                  "--host",
+                  "0.0.0.0",
+                  "--port",
+                  "8000",
+                  "--no-access-log"
+                ]
+              }
+            ],
+            "volumes": [
+              {
+                "name": "images",
+                "hostPath": {
+                  "path": "/var/local/agent-deepening-20261003/images",
+                  "type": "DirectoryOrCreate"
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "apiVersion": "v1",
+      "kind": "Service",
+      "metadata": {
+        "name": "api",
+        "labels": {
+          "agent-deepening.owner": "20261003",
+          "agent-deepening.purpose": "synthetic-local-drill"
+        },
+        "namespace": "agent-deepening"
+      },
+      "spec": {
+        "type": "NodePort",
+        "selector": {
+          "app": "api"
+        },
+        "ports": [
+          {
+            "port": 8000,
+            "targetPort": 8000,
+            "nodePort": 30080
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" width="40" height="40">
+  <title>商枢</title>
+  <path fill="#10265b" d="M20 1 37 10.5v19L20 39 3 29.5v-19Z"/>
+  <path fill="#1f5fbc" d="m20 1 17 9.5-8.5 4.75L20 10.5l-8.5 4.75L3 10.5Z"/>
+  <path fill="#23acc3" d="M37 10.5v19l-8.5 4.75v-9.5L20 29.5V20Z"/>
+  <path fill="#fff" d="m20 10.5 8.5 4.75v9.5L20 29.5l-8.5-4.75v-9.5Z"/>
+  <path fill="#d2f0f5" d="m20 20 8.5-4.75v9.5L20 29.5Z"/>
+</svg>

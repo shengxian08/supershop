@@ -1,0 +1,23 @@
+.task-compass { position:relative; display:inline-flex; align-items:center; flex:none; z-index:20; }
+.composer .task-compass-trigger { display:grid; place-items:center; flex:none; width:34px; height:34px; padding:6px; border:1px solid #e4e4e7; border-radius:50%; background:#fff; color:#71717a; cursor:pointer; }
+.composer .task-compass-trigger:hover:not(:disabled),.composer .task-compass-trigger[aria-expanded="true"] { background:#f4f4f5; border-color:#d4d4d8; color:#27272a; }
+.task-compass-trigger > svg { width:21px; height:21px; transform:rotate(-45deg); transition:transform 160ms ease; }
+.task-compass-trigger[data-mode="shopping"] > svg { transform:rotate(-135deg); }
+.task-compass-trigger[data-mode="aftersales"] > svg { transform:rotate(45deg); }
+.task-compass-trigger[data-mode="merchant_ops"] > svg { transform:rotate(135deg); }
+.task-compass-trigger:disabled { opacity:.45; cursor:default; }
+.task-compass[data-open="true"]::before { content:""; position:absolute; bottom:100%; left:50%; width:324px; max-width:calc(100vw - 32px); height:14px; transform:translateX(-50%); }
+.task-compass-menu { position:absolute; bottom:calc(100% + 12px); left:50%; transform:translateX(-50%); width:324px; max-width:calc(100vw - 32px); display:grid; grid-template-columns:1fr 1fr 1fr; align-items:center; gap:4px; padding:14px 10px 12px; border:1px solid #e4e4e7; border-radius:18px; background:#fff; box-shadow:0 8px 28px #18181b12,0 2px 6px #18181b06; isolation:isolate; }
+.task-compass-axis { position:absolute; left:49px; right:49px; top:39px; border-top:1px solid #e4e4e7; z-index:-1; }
+.composer .task-compass-option { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:7px; min-width:0; min-height:74px; margin:0; padding:7px 3px; border:1px solid transparent; border-radius:12px; background:transparent; color:#71717a; font-size:12px; line-height:1.4; white-space:nowrap; cursor:pointer; }
+.composer .task-compass-option:hover { background:#f4f4f5; color:#27272a; }
+.composer .task-compass-option[aria-checked="true"] { background:#f4f4f5; color:#27272a; font-weight:600; }
+.task-compass-node { display:grid; place-items:center; width:32px; height:32px; border:1px solid #e4e4e7; border-radius:50%; background:#fff; }
+.task-compass-node > svg { width:16px; height:16px; }
+.task-compass-center .task-compass-node { width:40px; height:40px; border-color:#d4d4d8; }
+.task-compass-center .task-compass-node > svg { width:24px; height:24px; }
+.composer .task-compass-bottom { grid-column:1 / -1; flex-direction:row; gap:7px; min-height:32px; margin-top:2px; padding:5px 9px; border-top-color:#f4f4f5; border-radius:8px; font-size:11px; }
+.task-compass-bottom .task-compass-node { width:22px; height:22px; border:0; background:transparent; }
+.task-compass-bottom .task-compass-node > svg { width:14px; height:14px; }
+@media (max-width:600px) { .composer .task-compass-trigger { width:32px; height:32px; padding:5px; } }
+@media (prefers-reduced-motion:reduce) { .task-compass-trigger > svg { transition:none; } }

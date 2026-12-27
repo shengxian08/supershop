@@ -1,0 +1,43 @@
+"""Stable synthetic identities and business identifiers for the portfolio Demo."""
+# ruff: noqa: RUF001
+
+from uuid import UUID
+
+from ecommerce_agent.security.actor import ActorContext
+
+PORTFOLIO_TENANT_ID = UUID("e1000000-0000-4000-8000-000000000001")
+PORTFOLIO_CUSTOMER_ID = UUID("e2000000-0000-4000-8000-000000000001")
+PORTFOLIO_MERCHANT_ID = UUID("e2000000-0000-4000-8000-000000000002")
+PORTFOLIO_CUSTOMER = ActorContext(
+    PORTFOLIO_TENANT_ID, PORTFOLIO_CUSTOMER_ID, "portfolio:synthetic-customer"
+)
+PORTFOLIO_MERCHANT = ActorContext(
+    PORTFOLIO_TENANT_ID, PORTFOLIO_MERCHANT_ID, "portfolio:synthetic-merchant"
+)
+PORTFOLIO_PRODUCT_ID = UUID("e3000000-0000-4000-8000-000000000001")
+PORTFOLIO_DRAFT_PRODUCT_ID = UUID("e3000000-0000-4000-8000-000000000002")
+PORTFOLIO_ORDER_ID = UUID("e4000000-0000-4000-8000-000000000001")
+PORTFOLIO_PAYMENT_ID = UUID("e5000000-0000-4000-8000-000000000001")
+PORTFOLIO_MEMBERSHIP_EVENT_ID = UUID("e2100000-0000-4000-8000-000000000001")
+PORTFOLIO_CHECKOUT_TRACE_ID = UUID("e4100000-0000-4000-8000-000000000001")
+PORTFOLIO_PAYMENT_REQUEST_ID = UUID("e5100000-0000-4000-8000-000000000001")
+PORTFOLIO_ORDER_NO = "SYNTH-20260916-001"
+PORTFOLIO_PRODUCT_NAME = "青岚降噪耳机（合成商品）"
+PORTFOLIO_SHIPPING: dict[str, object] = {
+    "recipient": "合成顾客",
+    "phone": "000-0000-0000",
+    "country": "CN",
+    "region": "演示省",
+    "city": "演示市",
+    "address_line": "合成数据路 1 号",
+    "postal_code": "000000",
+}
+PORTFOLIO_CART_PROMPT = "把青岚降噪耳机的购物车数量改为 2。"
+PORTFOLIO_BUY_PROMPT = "我想买一件青岚降噪耳机。"
+PORTFOLIO_BUY_ANSWER = (
+    "合成订单已创建，模拟付款正在处理。请在订单页查看服务器确认的最新状态。"
+)
+PORTFOLIO_CATALOG_PROMPT = "把青岚降噪耳机的价格改为 329 元，准备商品修改提案。"
+PORTFOLIO_DISPATCH_PROMPT = (
+    "为待发货订单批量准备发货提案，承运商：作品集模拟承运商；模拟运单由服务器逐笔自动生成，核对后再统一确认。"
+)

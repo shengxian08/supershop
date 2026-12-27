@@ -1,0 +1,4 @@
+# Install with Python 3.12 in a separate environment from the storefront.
+py-openjudge==0.2.5
+# The adapter reads the checked-in synthetic product catalog definitions.
+Pillow==12.2.0

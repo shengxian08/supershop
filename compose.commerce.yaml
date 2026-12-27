@@ -1,0 +1,97 @@
+# Single-merchant commerce distribution. Supply paths to protected host files, never credentials
+# in environment variables. Use a dedicated project/database; see COMMERCE_DEPLOYMENT_RUNBOOK.md.
+x-security: &security
+  user: "10001:10001"
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: [no-new-privileges:true]
+  tmpfs: ["/tmp:rw,noexec,nosuid,size=256m,mode=1777"]
+  logging:
+    driver: json-file
+    options: {max-size: 10m, max-file: "3"}
+  stop_grace_period: 45s
+
+services:
+  postgres:
+    image: postgres:16-bookworm@sha256:bb3e1a57e5407e0a5280b4211980a5e537f4abd234a87014ac979849a78dd825
+    environment:
+      POSTGRES_DB: commerce
+      POSTGRES_USER: commerce_admin
+      POSTGRES_PASSWORD_FILE: /run/secrets/commerce_postgres_password
+    secrets: [commerce_postgres_password]
+    volumes: [database:/var/lib/postgresql/data]
+    networks: [database]
+    healthcheck:
+      test: [CMD-SHELL, pg_isready -U commerce_admin -d commerce]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+    logging:
+      driver: json-file
+      options: {max-size: 10m, max-file: "3"}
+
+  migrate:
+    <<: *security
+    image: ${COMMERCE_WEB_IMAGE:-ecommerce-commerce-web:local}
+    build: {context: ., target: commerce-web}
+    command: [python, -m, ecommerce_agent.operations.deployment.cli, migrate]
+    secrets: [commerce_admin_database, commerce_database]
+    networks: [database]
+    depends_on:
+      postgres: {condition: service_healthy}
+    restart: "no"
+
+  web:
+    <<: *security
+    image: ${COMMERCE_WEB_IMAGE:-ecommerce-commerce-web:local}
+    build: {context: ., target: commerce-web}
+    secrets: [commerce_database, commerce_application]
+    volumes: [images:/var/lib/ecommerce/images]
+    networks: [database, outbound]
+    ports:
+      - "127.0.0.1:${COMMERCE_PORT:-8080}:8000"
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+      postgres: {condition: service_healthy}
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health/ready', timeout=3).close()"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+    restart: unless-stopped
+
+  ops:
+    <<: *security
+    profiles: [operations]
+    image: ${COMMERCE_OPS_IMAGE:-ecommerce-commerce-ops:local}
+    build: {context: ., target: commerce-ops}
+    secrets: [commerce_admin_database, commerce_checkpoint_key]
+    volumes:
+      - images:/var/lib/ecommerce/images
+      - checkpoints:/var/lib/ecommerce/checkpoints
+    networks: [database]
+    depends_on:
+      postgres: {condition: service_healthy}
+    restart: "no"
+
+secrets:
+  commerce_postgres_password:
+    file: ${COMMERCE_SECRETS_DIR:?Set the protected secrets directory}/postgres_password
+  commerce_admin_database:
+    file: ${COMMERCE_SECRETS_DIR:?Set the protected secrets directory}/admin_database
+  commerce_database:
+    file: ${COMMERCE_SECRETS_DIR:?Set the protected secrets directory}/runtime_database
+  commerce_application:
+    file: ${COMMERCE_SECRETS_DIR:?Set the protected secrets directory}/application.json
+  commerce_checkpoint_key:
+    file: ${COMMERCE_SECRETS_DIR:?Set the protected secrets directory}/checkpoint_key
+
+volumes:
+  database:
+  images:
+  checkpoints:
+networks:
+  database: {internal: true}
+  outbound: {}

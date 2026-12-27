@@ -1,0 +1,146 @@
+:root { font-family:"Times New Roman","Noto Serif SC","Songti SC",SimSun,serif;color:#292929;background:#fff;font-synthesis:none;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased;color-scheme:light; }
+* { box-sizing:border-box; }
+body { margin:0;background:#fff; }
+button,input,select,textarea { font:inherit; }
+button,a,select,summary { -webkit-tap-highlight-color:transparent; }
+button { cursor:pointer;color:inherit; }
+button:disabled { cursor:default;opacity:.38; }
+button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,[tabindex]:focus-visible,summary:focus-visible { outline:2px solid #d8a027;outline-offset:3px; }
+a { color:#666;text-decoration:underline;text-underline-offset:3px; }
+.reference-page { width:min(1480px,calc(100% - 64px));margin:34px auto 60px; }
+.reference-intro h1 { margin:0 0 12px;font-size:36px;font-weight:700;line-height:1.35;letter-spacing:-.35px; }
+.reference-intro p { color:#6f6f6f;font-size:18px;line-height:1.8;margin:0;max-width:1420px; }
+.reference-scenario { display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:38px 0 18px;font-size:17px;line-height:1.6; }
+.reference-scenario>label { color:#727272; }
+.reference-scenario select { appearance:none;border:0;border-bottom:1px solid transparent;background:transparent;color:#343434;padding:0 16px 0 0;font-weight:600;cursor:pointer;max-width:100%; }
+.reference-scenario select:hover { border-bottom-color:#d7c48b; }
+.reference-mode-links { margin-left:auto;display:flex;gap:16px;font-size:14px;white-space:nowrap; }
+.reference-mode-links .is-current { text-decoration:none;color:#9b7a2e; }
+.reference-stepper { background:#f9f9f9;border:1px solid #e4e4e4;border-radius:18px;padding:20px 23px 18px;margin-bottom:24px; }
+.reference-stepper-row { display:flex;align-items:flex-start;gap:28px; }
+.reference-step-controls { display:flex;align-items:center;gap:18px;flex-shrink:0; }
+.reference-step-controls>button { display:flex;align-items:center;justify-content:center;gap:7px;min-width:109px;height:45px;border:1px solid #dedede;border-radius:10px;padding:7px 14px;background:#fff;box-shadow:0 1px 2px #00000003;font-size:18px;white-space:nowrap; }
+.reference-step-controls>button.reference-next { border-color:#dfb440;box-shadow:0 0 0 .4px #dfb440; }
+.reference-step-controls>button:not(:disabled):hover { background:#fff8df; }
+.reference-step-controls svg { width:10px;height:12px;fill:currentColor; }
+.reference-step-count { font-size:16px;color:#777;min-width:48px;text-align:center;font-variant-numeric:tabular-nums;white-space:nowrap; }
+.reference-step-copy { flex:1;min-width:0;padding-top:1px; }
+.reference-step-copy h2 { margin:0 0 8px;font-size:24px;line-height:1.4;font-weight:700; }
+.reference-step-copy p { margin:0;font-size:18px;line-height:1.75;color:#444; }
+.reference-segments { display:flex;gap:6px;width:min(100%,610px);margin-top:20px; }
+.reference-segments>button { min-width:0;height:8px;border:0;background:#e4e4e4;padding:0;flex:1;border-radius:5px; }
+.reference-segments>button.is-past { background:#cbcbcb; }
+.reference-segments>button.is-current { background:#e7a913; }
+.reference-segments.is-medium { gap:2px; }
+.reference-segments.is-dense { gap:0; }
+.reference-panels { container-type:inline-size;display:grid;grid-template-columns:1.05fr 1fr;gap:24px;align-items:start; }
+.reference-graph { border:1px solid #e3e3e3;border-radius:18px;overflow:hidden;background:#f9f9f9;min-width:0; }
+.reference-graph>svg { display:block;width:100%;height:auto; }
+.reference-module-band { fill:#f7f7f7;stroke:#e7e7e7;stroke-width:1.3; }
+.reference-foundation-band { fill:#f1f5fb;stroke:#e3e6ed;stroke-width:1.3; }
+.reference-band-label { fill:#7b7b7b;font-size:14px; }
+.reference-connection { stroke:#d7d7d7;stroke-width:1.5;stroke-dasharray:3 4; }
+.reference-connection.is-current { stroke:#dfa509;stroke-width:2.5;stroke-dasharray:none; }
+.reference-module { cursor:pointer;outline:none; }
+.reference-module>rect { fill:#fff;stroke:#d5d5d5;stroke-width:1.5; }
+.reference-module:hover>rect { fill:#fffaf0;stroke:#d3b65e; }
+.reference-module:focus-visible>rect { stroke:#c78d0c;stroke-width:3; }
+.reference-module.is-active>rect { fill:#fff5cf;stroke:#dea70f;stroke-width:2.3; }
+.reference-module-title { fill:#343434;font-size:17px;font-weight:700; }
+.reference-module-file { fill:#7c7c7c;font-family:"Cascadia Code",Consolas,monospace;font-size:11px; }
+.reference-data-point { fill:#e6a80e; }
+.reference-right { min-width:0; }
+.reference-source { background:rgb(250,250,250);border:1px solid #e3e3e3;border-radius:18px;height:calc((100cqw - 24px) * .396951);overflow:hidden;display:flex;flex-direction:column;min-width:0; }
+.reference-source-header { display:flex;align-items:center;gap:12px;justify-content:space-between;min-height:49px;padding:10px 17px;border-bottom:1px solid #e5e5e5;flex:none; }
+.reference-source-path { border:0;background:none;padding:0;text-align:left;font:14px/1.5 "Cascadia Code",Consolas,monospace;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#444; }
+.reference-source-link { border:0;border-radius:0;background:none;padding:0;color:#777;font-size:16px;line-height:1.5;white-space:nowrap;text-decoration:underline;text-underline-offset:3px; }
+.reference-source-scope { border:0;background:none;padding:0;color:#777;font-size:14px;white-space:nowrap;text-decoration:underline;text-underline-offset:3px; }
+.reference-source-context { display:flex;flex-wrap:wrap;gap:4px 14px;justify-content:space-between;padding:7px 16px;border-bottom:1px solid #e8e8e8;font:11px/1.5 "Cascadia Code",Consolas,monospace;color:#909090; }
+.reference-source-context>span { min-width:0;overflow-wrap:anywhere; }
+.reference-source .atlas-code-line.is-focused { box-shadow:inset 3px 0 #dfb13c;background:#ffed9d; }
+.reference-inspection { display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 8px;font-size:14px;color:#967723; }
+.reference-inspection>button { background:none;border:0;padding:0;color:#947729;text-decoration:underline;text-underline-offset:3px;white-space:nowrap;font-size:14px; }
+.reference-reading-state { display:block;color:#a18c56;font-size:13px;line-height:1.5;margin-bottom:5px; }
+.reference-data-summary { margin-bottom:15px;font-size:16px;line-height:1.8; }
+.reference-data-summary>span { color:#aa8734;font-size:13px; }
+.reference-data-summary>p { margin:4px 0 0;color:#5e5e5e; }
+.reference-learning { margin:14px 0; }
+.learning-toggle { display:block;border:0;background:none;padding:0;font-size:16px;color:#676767;text-align:left; }
+.learning-explanation { container-type:inline-size;font-size:15px;line-height:1.8;color:#666;padding-top:8px; }
+.learning-explanation>p { margin:8px 0; }
+.learning-explanation strong { display:block;color:#555;font-weight:600; }
+.learning-explanation ol { padding-left:22px;margin:12px 0; }
+.learning-explanation li { padding:0 0 9px; }
+.learning-block { position:relative;display:grid;grid-template-columns:minmax(0,1fr);align-items:start;gap:12px; }
+.learning-block-copy>p { margin:5px 0 0;overflow-wrap:anywhere; }
+.learning-block-button { border:0;background:none;text-decoration:underline;text-underline-offset:3px;text-align:left;padding:0;color:#8a6b19;font-size:15px;line-height:1.8; }
+.learning-block-button>span { color:#a8a08c;font:11px/1.5 "Cascadia Code",Consolas,monospace;white-space:nowrap; }
+.learning-preview-toggle { display:none;margin-inline-start:8px;padding:1px 7px;border:1px solid #e3d6ac;border-radius:6px;background:#fffaf0;color:#80651f;font-size:12px; }
+.learning-code-preview { min-width:0;max-height:min(20rem,50vh);overflow:auto;border:1px solid #e4d59f;border-radius:8px;background:#fffcf0;font:12px/1.65 "Cascadia Code","JetBrains Mono",Consolas,monospace;scrollbar-width:thin; }
+.learning-preview-heading { display:flex;flex-wrap:wrap;gap:0 8px;padding:5px 9px;border-bottom:1px solid #e4d59f;color:#766337;font-size:11px;overflow-wrap:anywhere; }
+.learning-preview-heading>span:last-child { white-space:nowrap; }
+.learning-code-preview>code { display:block;font:inherit; }
+@container (min-width:560px) {
+  .learning-code-preview[data-placement=above] {
+    position:absolute;
+    z-index:2;
+    inset-block-end:100%;
+    inset-inline-start:0;
+    width:100%;
+    max-height:min(32rem,var(--learning-preview-room));
+    box-shadow:0 7px 20px #46371426;
+  }
+}
+@media (any-pointer:coarse), (hover:none) { .learning-preview-toggle { display:inline-block; } }
+.learning-next { border-left:2px solid #dfc779;padding:5px 0 5px 12px;margin-top:12px; }
+.learning-next>p { margin:4px 0; }
+.learning-next>small { display:block;color:#929292;font-size:13px; }
+.reference-module-guide { font-size:15px;line-height:1.9;color:#727272; }
+.reference-module-guide p { margin:8px 0; }
+.reference-module-guide code { font-size:12px;overflow-wrap:anywhere; }
+.reference-module-guide small { font-size:13px;color:#999; }
+.reference-guide-history { border-top:1px solid #e5e5e5;margin-top:18px;padding-top:12px; }
+.reference-guide-history>h3 { font-size:15px;font-weight:400;color:#999;margin:0 0 8px; }
+.reference-guide-history>ol { margin:0;padding:0;list-style:none;max-height:180px;overflow:auto; }
+.reference-guide-history button { background:none;border:0;padding:3px 0;color:#858585;text-align:left;font-size:14px;line-height:1.7; }
+.reference-guide-history button[aria-current=step] { color:#8d6b16; }
+.reference-execution-record { margin-top:17px; }
+.reference-execution-record>summary { color:#888;cursor:pointer;font-size:15px; }
+.reference-execution-record pre { margin:10px 0 0; }
+.reference-result h3 { margin:17px 0 7px;font-size:16px;font-weight:400;color:#777; }
+.reference-source .atlas-code-scroll { position:relative;flex:1;min-height:0;overflow:auto;padding:8px 0;scrollbar-color:#bcbcbc #f7f7f7;scrollbar-width:thin; }
+.reference-source .atlas-code-scroll>code { display:block;min-width:max-content;font:14px/1.75 "Cascadia Code","JetBrains Mono",Consolas,"Microsoft YaHei",monospace; }
+:is(.reference-source,.learning-code-preview) .atlas-code-line { display:flex;white-space:pre;min-height:24.5px;padding-right:18px; }
+:is(.reference-source,.learning-code-preview) .atlas-code-line.is-highlighted { background:#fff0a9; }
+:is(.reference-source,.learning-code-preview) .atlas-line-number { color:#929292;font-size:13px;flex-shrink:0;width:58px;text-align:right;padding-right:18px;user-select:none; }
+:is(.reference-source,.learning-code-preview) .atlas-line-content { color:#292929;white-space:pre; }
+:is(.reference-source,.learning-code-preview) .atlas-syntax-keyword { color:#90449e; }
+:is(.reference-source,.learning-code-preview) .atlas-syntax-string { color:#578a4d; }
+:is(.reference-source,.learning-code-preview) .atlas-syntax-number { color:#a17e29; }
+:is(.reference-source,.learning-code-preview) .atlas-syntax-comment { color:#999;font-style:italic; }
+.learning-code-preview .atlas-code-line { box-shadow:inset 3px 0 #dfb13c;min-height:0;padding-right:8px; }
+.learning-code-preview .atlas-line-number { width:37px;padding-right:8px;font-size:11px; }
+.learning-code-preview .atlas-line-content { min-width:0;white-space:pre-wrap;overflow-wrap:anywhere; }
+.reference-source-empty { padding:28px;color:#999;font-size:17px; }
+.reference-log { border:1px solid #e3e3e3;border-radius:18px;background:#f9f9f9;padding:19px 21px;margin-top:18px;overflow:hidden; }
+.reference-log>h2 { margin:0 0 17px;font-size:20px;font-weight:400; }
+.reference-log-empty { color:#8c8c8c;font-size:17px;margin:0 0 20px; }
+.reference-log-footer { margin-top:18px;font-size:16px;color:#888;line-height:1.7; }
+.reference-log-lines { margin:0;font:13px/1.9 "Cascadia Code",Consolas,"Microsoft YaHei",monospace;color:#777;max-height:180px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere; }
+.reference-data { margin-top:17px; }
+.reference-data>summary { cursor:pointer;color:#828282;font-size:15px; }
+.reference-data dl { margin:12px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:14px; }
+.reference-data dt { font-size:13px;color:#8b8b8b;margin-bottom:5px; }
+.reference-data dd { margin:0;padding:9px 10px;background:#fff;border:1px solid #e5e5e5;border-radius:6px;font:12px/1.8 "Cascadia Code",Consolas,"Microsoft YaHei",monospace;white-space:pre-wrap;overflow-wrap:anywhere;max-height:160px;overflow:auto; }
+.reference-footnote { margin:24px 0 0;font-size:14px;color:#999;line-height:1.8; }
+.reference-live-message { display:flex;gap:10px;align-items:center;flex:1;min-width:240px;margin-bottom:14px; }
+.reference-live-message>input { min-width:0;flex:1;height:36px;border:1px solid #ddd;border-radius:7px;padding:6px 10px;background:#fff;font-size:16px; }
+.reference-live-message>button,.reference-live-login>button { border:1px solid #d8b04b;background:#fffaf0;border-radius:7px;padding:6px 14px;font-size:16px;white-space:nowrap; }
+.reference-live-login { font-size:16px;color:#888;display:flex;align-items:center;gap:14px; }
+.reference-live-actions { display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 16px;color:#999;font-size:14px; }
+.reference-live-actions>button { padding:0;border:0;background:none;text-decoration:underline;text-underline-offset:3px;color:#888;font-size:14px; }
+.reference-live-error { margin:0 0 16px;color:#a47b28;font-size:15px;line-height:1.8; }
+.reference-answer { font-size:17px;line-height:1.9;white-space:pre-wrap;color:#555; }
+@media(min-width:2100px) { .reference-page{width:min(1748px,calc(100% - 128px));margin-top:36px;}.reference-intro h1{font-size:40px;}.reference-intro p{max-width:1660px;font-size:19px;}.reference-step-copy h2{font-size:26px;}.reference-step-copy p{font-size:19px;}.reference-source .atlas-code-scroll>code{font-size:16px;line-height:1.65;}.reference-source .atlas-code-line{min-height:26.4px;}.reference-source-header{min-height:54px;}.reference-source-path{font-size:15px;} }
+@media(max-width:1100px) { .reference-page{width:calc(100% - 44px);margin-top:25px;}.reference-intro h1{font-size:30px;}.reference-intro p{font-size:16px;}.reference-scenario{margin-top:25px;}.reference-stepper-row{gap:20px;}.reference-step-controls{gap:10px;}.reference-step-controls>button{min-width:90px;height:40px;font-size:16px;padding:6px 10px;}.reference-step-copy h2{font-size:21px;}.reference-step-copy p{font-size:16px;}.reference-stepper{padding:17px;}.reference-source-header{padding:9px 12px;min-height:42px;}.reference-source-path{font-size:11px;}.reference-source-link{font-size:13px;}.reference-source .atlas-code-scroll>code{font-size:12px;}.reference-source .atlas-code-line{min-height:21px;}.reference-source .atlas-line-number{font-size:11px;width:42px;padding-right:12px;} }
+@media(max-width:800px) { .reference-page{width:calc(100% - 28px);margin:24px auto 36px;}.reference-intro h1{font-size:26px;line-height:1.45;}.reference-intro p{font-size:15px;line-height:1.9;}.reference-intro br{display:none;}.reference-scenario{font-size:15px;gap:8px;margin:24px 0 14px;}.reference-mode-links{font-size:12px;gap:12px;}.reference-stepper{padding:16px;border-radius:13px;margin-bottom:16px;}.reference-stepper-row{flex-direction:column;gap:16px;}.reference-step-controls{gap:13px;}.reference-step-controls>button{min-width:90px;}.reference-step-copy h2{font-size:20px;margin-bottom:6px;}.reference-step-copy p{font-size:15px;line-height:1.8;}.reference-segments{gap:4px;margin-top:18px;}.reference-segments>button{height:7px;}.reference-panels{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;}.reference-graph{overflow:auto;border-radius:13px;}.reference-graph>svg{min-width:620px;}.reference-source{height:450px;border-radius:13px;}.reference-source-header{padding:10px 12px;}.reference-source-path{font-size:11px;}.reference-source-link{font-size:13px;}.reference-source .atlas-code-scroll>code{font-size:12px;line-height:1.8;}.reference-log{border-radius:13px;padding:16px;margin-top:16px;}.reference-log>h2{font-size:19px;}.reference-data dl{grid-template-columns:1fr;}.reference-live-message{min-width:100%;}.reference-live-login{flex-wrap:wrap;}.reference-footnote{font-size:12px;} }

@@ -1,0 +1,22 @@
+/* The programmatically focused page is a container; control focus rings stay intact. */
+.catalog-proposal-page:focus { outline: none; }
+
+/* Short publication choices keep their own size; detail dialogs stay roomy. */
+.aftersale-dialog:has(.catalog-publication-choice) {
+  width:min(520px,calc(100vw - 32px)); height:fit-content; max-height:calc(100dvh - 32px);
+  border:1px solid #e4e4e7; border-radius:14px;
+}
+.aftersale-dialog:has(.catalog-publication-choice) .aftersale-dialog-shell { height:auto; max-height:calc(100dvh - 34px); }
+.aftersale-dialog:has(.catalog-publication-choice) .aftersale-dialog-header { padding:20px 24px; gap:12px; }
+.aftersale-dialog:has(.catalog-publication-choice) .aftersale-dialog-header h2 { font-size:20px; line-height:1.4; }
+.aftersale-dialog:has(.catalog-publication-choice) .aftersale-dialog-close { width:32px; height:32px; font-size:22px; }
+.aftersale-dialog:has(.catalog-publication-choice) .aftersale-dialog-body { padding:20px 24px 24px; }
+.catalog-publication-choice > p { margin:0; color:#71717a; font-size:14px; line-height:1.65; }
+.catalog-publication-choice > p:first-child { margin-bottom:10px; color:#27272a; font-size:16px; font-weight:500; }
+.catalog-publication-choice .proposal-actions { justify-content:flex-end; gap:10px; margin:20px 0 0; }
+.catalog-publication-choice .proposal-actions > button { min-width:76px; min-height:40px; padding:8px 18px; font-size:14px; }
+@media (max-width:600px) {
+  .aftersale-dialog:has(.catalog-publication-choice) .aftersale-dialog-header { padding:18px 20px; }
+  .aftersale-dialog:has(.catalog-publication-choice) .aftersale-dialog-header h2 { font-size:18px; }
+  .aftersale-dialog:has(.catalog-publication-choice) .aftersale-dialog-body { padding:18px 20px 20px; }
+}

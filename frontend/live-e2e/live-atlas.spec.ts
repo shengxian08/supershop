@@ -1,0 +1,66 @@
+import { test, expect } from '@playwright/test'
+
+test('real execution uses the same reference page, verified source and recoverable event steps', async ({ page }) => {
+  const errors: string[] = [], submissions: { client_request_id: string }[] = []
+  page.on('pageerror', error => errors.push(error.message))
+  page.on('request', request => { if (request.method() === 'POST' && new URL(request.url()).pathname === '/agent/requests') submissions.push(request.postDataJSON() as { client_request_id: string }) })
+  await page.goto('/demo/learn?mode=live')
+  await expect(page.getByRole('heading', { name: '一张图看懂 Supershop：请求如何流转' })).toBeVisible()
+  await page.getByRole('button', { name: '使用顾客演示账号登录', exact: true }).click()
+  await page.getByRole('textbox', { name: '发送给真实 Agent 的消息' }).fill('搜索耳机。')
+  await expect(page.locator('.reference-live-actions')).toContainText('DeepSeek Flash')
+  await page.getByRole('button', { name: '发送', exact: true }).click()
+  await expect(page.locator('.reference-panels')).toHaveAttribute('data-run-status', 'running')
+  await expect(page.getByTestId('source-path')).toBeVisible()
+  await expect(page.locator('.reference-panels')).toHaveAttribute('data-run-status', 'succeeded', { timeout: 120_000 })
+  await expect(page.locator('.reference-live-actions')).toContainText('本次观察完成')
+  await expect(page.locator('.reference-answer')).not.toBeEmpty()
+  await expect(page.locator('.atlas-code-line.is-highlighted').first()).toBeInViewport({ ratio: .5 })
+  const count = Number(await page.locator('.reference-panels').getAttribute('data-event-count'))
+  expect(count).toBeGreaterThan(8)
+  await page.getByRole('button', { name: '上一步', exact: true }).click()
+  await expect(page.locator('.reference-step-count')).toHaveText(`${count - 1} / ${count}`)
+  await page.getByRole('button', { name: '继续跟随', exact: true }).click()
+  await expect(page.locator('.reference-step-count')).toHaveText(`${count} / ${count}`)
+  await page.screenshot({ path: 'D:/Codex-Data/Runtime/.codex-final/visualizations/2026/11/06/01a1af5e-92bf-7681-bd0f-f484ce910148/reference-live-desktop.png', fullPage: true })
+  const location = page.url()
+  await page.reload()
+  await expect(page.locator('.reference-live-actions')).toContainText('本次观察完成')
+  await expect(page.locator('.reference-panels')).toHaveAttribute('data-event-count', String(count))
+  expect(submissions).toHaveLength(1)
+  expect(page.url()).toBe(location)
+  await page.setViewportSize({ width: 390, height: 844 })
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
+  expect(errors).toEqual([])
+})
+
+test('an unknown submission remains locked and retries only the original request', async ({ page }) => {
+  await page.goto('/demo/learn?mode=live')
+  await page.getByRole('button', { name: '使用顾客演示账号登录', exact: true }).click()
+  const bodies: unknown[] = []
+  await page.route('**/agent/requests', async route => {
+    bodies.push(route.request().postDataJSON() as unknown)
+    await route.fulfill({ status: bodies.length === 1 ? 503 : 422, json: { error: { code: 'UNAVAILABLE' } } })
+  })
+  await page.getByRole('button', { name: '发送', exact: true }).click()
+  await expect(page.getByRole('button', { name: '提交待核对', exact: true })).toBeDisabled()
+  await page.getByRole('button', { name: '用原请求号重试', exact: true }).click()
+  await expect(page.getByRole('alert')).toContainText('HTTP 422')
+  expect(bodies).toHaveLength(2)
+  expect(bodies[0]).toEqual(bodies[1])
+})
+
+test('observation and explicit cancellation keep their actual semantics', async ({ page }) => {
+  await page.goto('/demo/learn?mode=live')
+  await page.getByRole('button', { name: '使用顾客演示账号登录', exact: true }).click()
+  await page.getByRole('button', { name: '发送', exact: true }).click()
+  await expect(page.locator('.reference-log-lines')).toContainText('调用当前配置的模型 · 进入')
+  const request = new URL(page.url()).searchParams.get('request')!
+  await page.getByRole('button', { name: '停止观察', exact: true }).click()
+  const original = await (await page.request.get(`/agent/requests/${request}`)).json() as { status: string }
+  expect(original.status).not.toBe('interrupted')
+  await page.getByRole('button', { name: '恢复观察', exact: true }).click()
+  await page.getByRole('button', { name: '取消执行', exact: true }).click()
+  await expect(page.locator('.reference-panels')).toHaveAttribute('data-run-status', 'interrupted', { timeout: 20_000 })
+  await expect(page.getByRole('alert')).toContainText('中断')
+})

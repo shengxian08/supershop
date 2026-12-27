@@ -1,0 +1,29 @@
+.merchant-message-bell { position:relative; }
+.merchant-message-state { display:inline-flex; flex:none; align-items:center; gap:6px; }
+.merchant-message-unread-count { display:inline-flex; align-items:center; justify-content:center; box-sizing:border-box; min-width:20px; height:20px; padding:0 5px; border-radius:999px; background:#b42318; color:#fff; font-size:12px; font-weight:600; line-height:20px; }
+.merchant-message-badge { position:absolute; top:0; right:-4px; min-width:18px; padding:1px 4px; border:2px solid #fff; border-radius:12px; background:#b74236; color:#fff; font-size:10px; line-height:14px; }
+.merchant-message-offline { position:absolute; bottom:2px; right:0; width:7px; height:7px; border-radius:50%; background:#a47324; }
+.merchant-message-toast { position:fixed; z-index:60; top:90px; right:24px; display:grid; gap:8px; width:min(340px,calc(100vw - 32px)); padding:20px; border:1px solid #e4e4e7; border-radius:14px; background:#fff; color:#253421; box-shadow:0 10px 40px #18181b20; }
+.merchant-message-toast > div { display:flex; gap:10px; }
+.merchant-message-list { margin-top:18px; }
+.merchant-messages-overlay .drawer-backdrop .panel-content { width:min(480px,100vw); }
+.merchant-message-panel { flex:1; min-height:0; overflow-y:auto; padding:20px; }
+.merchant-message-panel > .muted { margin-top:0; }
+.merchant-message-toolbar { display:flex; align-items:center; gap:10px; min-width:0; }
+.merchant-message-toolbar > p { margin:0; min-width:0; line-height:1.6; }
+.merchant-message-toolbar > .merchant-message-refresh { display:inline-grid; place-items:center; flex:none; box-sizing:border-box; width:32px; height:32px; padding:6px; border:1px solid transparent; border-radius:8px; background:transparent; color:#71717a; }
+.merchant-message-toolbar > .merchant-message-refresh:hover:not(:disabled) { background:#f4f4f5; color:#27272a; }
+.merchant-message-refresh[aria-busy="true"] svg { animation:merchant-message-refresh-spin 1s linear infinite; }
+@keyframes merchant-message-refresh-spin { to { transform:rotate(360deg); } }
+@media(prefers-reduced-motion:reduce) { .merchant-message-refresh[aria-busy="true"] svg { animation:none; } }
+.merchant-message .card-title h3 { min-width:0; flex:1; }
+.merchant-message { padding:18px 0; border-bottom:1px solid #e4e4e7; }
+.merchant-message h3 { overflow-wrap:anywhere; font-size:15px; }
+.merchant-message > button { display:block; margin-top:14px; overflow-wrap:anywhere; text-align:left; }
+.merchant-message > .merchant-message-open { display:flex; align-items:center; justify-content:space-between; box-sizing:border-box; gap:12px; width:100%; max-width:100%; }
+.merchant-message-open > span:first-child { flex:1; min-width:0; }
+.merchant-message-open > .merchant-message-unread-count { flex:none; }
+.merchant-message.unread .catalog-badge { background:#f4f4f5; color:#395b21; }
+@media(max-width:600px) {
+  .merchant-message-toast { top:72px; right:16px; }
+}

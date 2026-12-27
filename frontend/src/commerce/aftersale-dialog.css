@@ -1,0 +1,52 @@
+.aftersales-workspace .aftersales-list-layout { grid-template-columns:minmax(0,1fr); }
+.aftersale-dialog { box-sizing:border-box; width:min(960px,calc(100vw - 48px)); max-width:none; max-height:calc(100dvh - 48px); overflow:hidden; margin:auto; padding:0; border:1px solid #e4e4e7; border-radius:16px; background:#fff; color:#27272a; font-family:inherit; box-shadow:0 24px 80px #18181b40; }
+.aftersale-dialog::backdrop { background:#18181b80; }
+.aftersale-dialog-shell { display:flex; flex-direction:column; min-height:0; max-height:calc(100dvh - 50px); }
+.aftersale-dialog-header { flex:none; display:flex; align-items:center; justify-content:space-between; gap:16px; padding:22px 28px; border-bottom:1px solid #e4e4e7; }
+.aftersale-dialog-header h2 { margin:0; font-size:23px; }
+.aftersale-dialog-header > div { display:flex; align-items:center; gap:12px; }
+.aftersale-dialog button { padding:10px 14px; border:1px solid #dcdce1; border-radius:8px; background:#fff; color:#3f3f46; font:inherit; font-size:13px; cursor:pointer; }
+.aftersale-dialog button:disabled { opacity:.5; cursor:not-allowed; }
+.aftersale-dialog .aftersale-dialog-close { width:36px; height:36px; flex:none; padding:0; border:0; background:#f4f4f5; font-size:24px; }
+.aftersale-dialog :is(button,input,select,textarea,summary):focus-visible { outline:2px solid #a1a1aa; outline-offset:3px; }
+.aftersale-dialog-body { flex:1; box-sizing:border-box; min-height:0; overflow-y:auto; overscroll-behavior:contain; padding:24px 28px; }
+.aftersale-dialog-body h3 { margin:20px 0 14px; font-size:17px; }
+.aftersale-dialog-body h3:first-child { margin-top:0; }
+.aftersale-dialog-body h4 { margin:0 0 6px; font-size:15px; }
+.aftersale-dialog-body p { line-height:1.7; overflow-wrap:anywhere; }
+.aftersale-dialog .catalog-notice { padding:12px 14px; background:#f7f7f8; border:1px solid #e5e5e8; border-radius:8px; color:#52525b; }
+.aftersale-dialog .shipment-facts { margin:20px 0; }
+.aftersale-dialog .shipment-facts > div { display:grid; grid-template-columns:140px minmax(0,1fr); gap:18px; padding:9px 0; }
+.aftersale-dialog .shipment-facts dt { color:#71717a; }
+.aftersale-dialog .shipment-facts dd { margin:0; overflow-wrap:anywhere; line-height:1.6; }
+.aftersale-dialog .payment-review-operation { padding:14px 0; border-top:1px solid #e4e4e7; }
+.aftersale-dialog .product-form { display:grid; gap:14px; }
+.aftersale-dialog label { font-size:13px; color:#3f3f46; }
+.aftersale-dialog :is(input:not([type=checkbox]),select,textarea) { width:100%; box-sizing:border-box; padding:10px 12px; border:1px solid #dcdce1; border-radius:8px; background:#fff; color:#27272a; font:inherit; }
+.aftersale-dialog .primary { background:#27272a; border-color:#27272a; color:#fff; }
+.aftersale-dialog .primary:hover:not(:disabled) { background:#3f3f46; border-color:#3f3f46; color:#fff; }
+.aftersale-dialog .safe-error { color:#a53332; }
+.aftersale-dialog .aftersale-order-info { margin-top:20px; color:#71717a; overflow-wrap:anywhere; }
+.aftersale-request-order { margin:0 0 18px; }
+.aftersale-request-products { border-top:1px solid #ececef; border-bottom:1px solid #ececef; }
+.aftersale-request-product + .aftersale-request-product { padding-top:16px; border-top:1px solid #ececef; }
+.aftersale-request-product > strong { white-space:nowrap; }
+.aftersale-request-total { display:flex; align-items:center; justify-content:space-between; gap:16px; padding:20px 0; }
+.aftersale-request-total > strong { font-size:25px; white-space:nowrap; color:#285846; }
+.aftersale-request-total p { margin:4px 0 0; font-size:13px; }
+.aftersale-request-form > label:not(.purchase-confirm) { display:grid; gap:10px; font-weight:600; }
+.aftersale-request-form > p { margin:0; font-size:13px; }
+.aftersale-request-form textarea { resize:vertical; min-height:96px; }
+.aftersale-request-form .purchase-confirm { display:flex; align-items:flex-start; gap:8px; }
+.aftersale-request-form .editor-actions,.aftersale-request-result .editor-actions { display:flex; justify-content:flex-end; flex-wrap:wrap; gap:10px; padding-top:14px; border-top:1px solid #ececef; }
+@media (max-width:600px) {
+  .aftersale-dialog { width:100%; height:100dvh; max-height:100dvh; border:0; border-radius:0; }
+  .aftersale-dialog-shell { height:100%; max-height:100dvh; }
+  .aftersale-dialog-header { padding:18px 16px; }
+  .aftersale-dialog-header h2 { font-size:21px; }
+  .aftersale-dialog-body { padding:20px 16px; }
+  .aftersale-dialog .shipment-facts > div { grid-template-columns:100px minmax(0,1fr); gap:12px; }
+  .aftersale-request-product { display:grid; grid-template-columns:72px minmax(0,1fr); }
+  .aftersale-request-product > strong { grid-column:2; }
+  .aftersale-request-total > strong { font-size:22px; }
+}

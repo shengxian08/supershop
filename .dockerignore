@@ -1,0 +1,33 @@
+# The image only needs package metadata, application source, and Alembic files.
+# Everything else (including .env*, Git data, tests, caches, and scratch files)
+# stays outside the build context.
+*
+!pyproject.toml
+!requirements/
+!requirements/build.txt
+!requirements/runtime.txt
+!README.md
+!alembic.ini
+!src/
+!src/**
+!migrations/
+!migrations/**
+!frontend/
+!frontend/package.json
+!frontend/package-lock.json
+!frontend/index.html
+!frontend/tsconfig.json
+!frontend/vite.config.ts
+!frontend/src/
+!frontend/src/**
+!frontend/public/
+!frontend/public/**
+!frontend/scripts/
+!frontend/scripts/build-learning-source.mjs
+!scripts/
+!scripts/seed_demo_data.py
+!scripts/seed_portfolio_demo.py
+frontend/**/*.test.*
+frontend/src/test/
+**/__pycache__/
+**/*.py[cod]

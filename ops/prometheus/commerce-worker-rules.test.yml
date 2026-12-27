@@ -1,0 +1,162 @@
+rule_files:
+  - commerce-worker-rules.yml
+evaluation_interval: 1m
+tests:
+  - name: healthy-idle-slots-do-not-alert
+    interval: 1m
+    input_series:
+      - series: 'up{job="ecommerce-agent",instance="test"}'
+        values: '1x10'
+      - series: 'commerce_workers_expected{worker_kind="payment",slot="0"}'
+        values: '1x10'
+      - series: 'commerce_workers_active{worker_kind="payment",slot="0"}'
+        values: '1x10'
+      - series: 'commerce_worker_last_activity_seconds{worker_kind="payment",slot="0"}'
+        values: '0+60x10'
+      - series: 'commerce_worker_events_total{worker_kind="payment",slot="0",event="cycle_failed"}'
+        values: '0x10'
+    alert_rule_test:
+      - eval_time: 10m
+        alertname: EcommerceTargetUnavailable
+        exp_alerts: []
+      - eval_time: 10m
+        alertname: EcommerceWorkerSlotMissing
+        exp_alerts: []
+      - eval_time: 10m
+        alertname: EcommerceWorkerStalled
+        exp_alerts: []
+      - eval_time: 10m
+        alertname: EcommerceWorkerCycleFailures
+        exp_alerts: []
+  - name: missing-slot-fires-and-resolves
+    interval: 1m
+    input_series:
+      - series: 'commerce_workers_expected{worker_kind="refund",slot="0"}'
+        values: '1x5'
+      - series: 'commerce_workers_active{worker_kind="refund",slot="0"}'
+        values: '0 0 1 1 1 1'
+    alert_rule_test:
+      - eval_time: 0m
+        alertname: EcommerceWorkerSlotMissing
+        exp_alerts: []
+      - eval_time: 1m
+        alertname: EcommerceWorkerSlotMissing
+        exp_alerts:
+          - exp_labels: {worker_kind: refund, slot: '0', severity: critical}
+            exp_annotations: {summary: '后台槽已退出：refund / 0'}
+      - eval_time: 2m
+        alertname: EcommerceWorkerSlotMissing
+        exp_alerts: []
+  - name: a-healthy-image-slot-cannot-hide-a-stalled-slot
+    interval: 1m
+    input_series:
+      - series: 'commerce_workers_expected{worker_kind="image",slot="0"}'
+        values: '1x10'
+      - series: 'commerce_workers_expected{worker_kind="image",slot="1"}'
+        values: '1x10'
+      - series: 'commerce_workers_active{worker_kind="image",slot="0"}'
+        values: '1x10'
+      - series: 'commerce_workers_active{worker_kind="image",slot="1"}'
+        values: '1x10'
+      - series: 'commerce_worker_last_activity_seconds{worker_kind="image",slot="0"}'
+        values: '0x10'
+      - series: 'commerce_worker_last_activity_seconds{worker_kind="image",slot="1"}'
+        values: '0+60x10'
+    alert_rule_test:
+      - eval_time: 5m
+        alertname: EcommerceWorkerStalled
+        exp_alerts: []
+      - eval_time: 8m
+        alertname: EcommerceWorkerStalled
+        exp_alerts:
+          - exp_labels: {worker_kind: image, slot: '0', severity: warning}
+            exp_annotations: {summary: '后台槽长时间无活动：image / 0'}
+  - name: recurrent-failure-is-distinct-from-idle
+    interval: 1m
+    input_series:
+      - series: 'commerce_workers_expected{worker_kind="trade_bill",slot="0"}'
+        values: '1x10'
+      - series: 'commerce_worker_events_total{worker_kind="trade_bill",slot="0",event="cycle_failed"}'
+        values: '0+1x10'
+    alert_rule_test:
+      - eval_time: 1m
+        alertname: EcommerceWorkerCycleFailures
+        exp_alerts: []
+      - eval_time: 6m
+        alertname: EcommerceWorkerCycleFailures
+        exp_alerts:
+          - exp_labels: {worker_kind: trade_bill, slot: '0', severity: warning}
+            exp_annotations: {summary: '后台循环持续失败：trade_bill / 0'}
+  - name: unavailable-target-has-a-grace-period
+    interval: 1m
+    input_series:
+      - series: 'up{job="ecommerce-agent",instance="test"}'
+        values: '0 0 0 1 1'
+    alert_rule_test:
+      - eval_time: 1m
+        alertname: EcommerceTargetUnavailable
+        exp_alerts: []
+      - eval_time: 2m
+        alertname: EcommerceTargetUnavailable
+        exp_alerts:
+          - exp_labels: {job: ecommerce-agent, instance: test, severity: critical}
+            exp_annotations: {summary: 电商指标抓取不可用}
+      - eval_time: 3m
+        alertname: EcommerceTargetUnavailable
+        exp_alerts: []
+  - name: partial-capacity-loss-is-visible
+    interval: 1m
+    input_series:
+      - series: 'commerce_workers_expected{worker_kind="payment",slot="0"}'
+        values: '2x2'
+      - series: 'commerce_workers_active{worker_kind="payment",slot="0"}'
+        values: '1x2'
+    alert_rule_test:
+      - eval_time: 1m
+        alertname: EcommerceWorkerSlotMissing
+        exp_alerts:
+          - exp_labels: {worker_kind: payment, slot: '0', severity: critical}
+            exp_annotations: {summary: '后台槽已退出：payment / 0'}
+  - name: missing-target-group-is-not-silently-healthy
+    interval: 1m
+    input_series: []
+    alert_rule_test:
+      - eval_time: 2m
+        alertname: EcommerceTargetUnavailable
+        exp_alerts:
+          - exp_labels: {job: ecommerce-agent, severity: critical}
+            exp_annotations: {summary: 电商指标抓取不可用}
+  - name: absent-activity-is-detected-while-the-slot-is-active
+    interval: 1m
+    input_series:
+      - series: 'commerce_workers_expected{worker_kind="image",slot="0"}'
+        values: '1x3'
+      - series: 'commerce_workers_active{worker_kind="image",slot="0"}'
+        values: '1x3'
+    alert_rule_test:
+      - eval_time: 2m
+        alertname: EcommerceWorkerStalled
+        exp_alerts:
+          - exp_labels: {worker_kind: image, slot: '0', severity: warning}
+            exp_annotations: {summary: '后台槽长时间无活动：image / 0'}
+  - name: stopped-lifespans-do-not-report-business-worker-failures
+    interval: 1m
+    input_series:
+      - series: 'commerce_workers_expected{worker_kind="refund",slot="0"}'
+        values: '0x10'
+      - series: 'commerce_workers_active{worker_kind="refund",slot="0"}'
+        values: '0x10'
+      - series: 'commerce_worker_last_activity_seconds{worker_kind="refund",slot="0"}'
+        values: '0x10'
+      - series: 'commerce_worker_events_total{worker_kind="refund",slot="0",event="cycle_failed"}'
+        values: '0+1x10'
+    alert_rule_test:
+      - eval_time: 8m
+        alertname: EcommerceWorkerSlotMissing
+        exp_alerts: []
+      - eval_time: 8m
+        alertname: EcommerceWorkerStalled
+        exp_alerts: []
+      - eval_time: 8m
+        alertname: EcommerceWorkerCycleFailures
+        exp_alerts: []

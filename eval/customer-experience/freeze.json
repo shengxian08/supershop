@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "data_version": "customer-experience-2026-10-10-v1",
+  "source_note": "Fixed synthetic customer contract cases; no human relevance or semantic labels yet.",
+  "independent_human_review_status": "pending",
+  "real_model_quality_status": "unmeasured",
+  "datasets": {
+    "acceptance": {
+      "sha256": "b717dc6b7833e2fa0ea432b27602dab6b84ebebe59889bc52b09e23247fd7bb5",
+      "count": 16
+    },
+    "development": {
+      "sha256": "718d3f519c6275460d77ec2d476f57cf78f92f405ecba660210a20aba77c1e2c",
+      "count": 4
+    }
+  }
+}

@@ -1,0 +1,15 @@
+.order-details-heading { display:flex; align-items:center; justify-content:space-between; gap:16px; }
+.order-details-heading h3 { margin:0; overflow-wrap:anywhere; }
+.order-details-products { margin-top:24px; }
+.order-details-products article { padding:14px 0; border-bottom:1px solid #ececef; }
+.order-details-products article p { margin:8px 0 0; font-size:13px; }
+.order-details-total { display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; padding:22px 0; }
+.order-details-total strong { margin-left:10px; font-size:24px; color:#285846; }
+.order-details-address { padding:18px; border:1px solid #e4e4e7; border-radius:10px; background:#fafafa; }
+.order-details-address p { margin:8px 0 0; }
+.order-details-address strong { margin-right:16px; }
+.order-details-actions { display:flex; justify-content:flex-end; padding-top:18px; border-top:1px solid #ececef; }
+.order-details-aftersale { padding:18px 0; border-top:1px solid #ececef; }
+.order-details-aftersale > div { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:12px; }
+.order-details-aftersale h3 { margin:0; }
+@media(max-width:600px) { .order-details-heading { align-items:flex-start; } .order-details-heading h3 { font-size:15px; } .order-details-total strong { font-size:21px; } }

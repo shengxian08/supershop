@@ -1,0 +1,382 @@
+{
+  "provenance": {
+    "classification": "CAPTURED public provider frames + DERIVED ToolSuccess/current dialogue",
+    "inputs": {
+      "D:\\Docker\\shopping-dialogue-20261015\\evidence\\v59-unseen_02-public\\all-public-responses.json": "5dc89a6a74d7d1332f9a4c551c371063d0c016a7f361768a4024368232facb5f",
+      "D:\\Docker\\shopping-dialogue-20261015\\resume-20261017-r2\\v59-acceptance-controller\\actual\\unseen_02\\holdout-v5-07-01.json": "130080c886ae2bbb1bb9da084b63f65b3fe323ab2415b027c151aa40a35f8ce1",
+      "D:\\Docker\\shopping-dialogue-20261015\\resume-20261017-r2\\v59-acceptance-controller\\unseen_02-independent-review.json": "f1b31ced051eb4b7b32a7d3afbf080d6e8bc8d4f1b4c7465e2b863f2117be4fe"
+    },
+    "captured": [
+      "message",
+      "run_id",
+      "tool_request",
+      "provider_answer",
+      "captured_result"
+    ],
+    "derived": [
+      "ToolSuccess.output.items use public card order and saved current catalog properties, not raw tool output",
+      "query/has_more/next_offset from recorded args and complete bounded public candidate list",
+      "SessionReferences selected_task=shopping; runtime metadata accepted from captured dialogue"
+    ],
+    "raw_tool_display_output": [],
+    "model_replay": false,
+    "no_live_tools": true
+  },
+  "message": "我想买点家居用品，先看两款，每件不要超过150元。",
+  "run_id": "7332ce06-90b4-4905-a515-642880642d79",
+  "tool_request": {
+    "tool_call_id": "call_00_OLBWpeZ7jA4Z4e9CjOP07182",
+    "name": "search_products_filtered",
+    "arguments": {
+      "query": "",
+      "category": "home",
+      "max_price_minor": 15000,
+      "currency": "CNY",
+      "limit": 20,
+      "dialogue": {
+        "decision_version": 2,
+        "intent": "recommend",
+        "updates": {
+          "category": "home",
+          "max_price_minor": 15000,
+          "currency": "CNY",
+          "requested_count": 2
+        },
+        "evidence": {
+          "category": "家居用品",
+          "max_price_minor": "每件不要超过150元",
+          "requested_count": "先看两款"
+        },
+        "evidence_source": "current_user_message",
+        "revision_mode": null,
+        "revision_reference": null,
+        "revision_target": null
+      }
+    }
+  },
+  "provider_answer": "{\"outcome\":\"answer\",\"content\":\"目前符合150元内的家居用品有两款：一款偏布艺靠枕，一款是插花用小花瓶。你更偏向装饰摆件还是日常靠枕？\",\"facts\":[],\"recommendations\":[{\"product_id\":\"691d8d26-0219-56a4-a2af-1b36d7f10ad8\",\"reason\":\"如果你想给沙发增添舒适靠垫，可考虑这款；公开介绍为自然触感的居家靠枕，具体填充材质尚未提供。\",\"fact_refs\":[{\"tool_call_id\":\"call_00_OLBWpeZ7jA4Z4e9CjOP07182\",\"path\":\"output.items.0.description\"}]},{\"product_id\":\"1c8147e7-549c-5dd8-b250-7a50b9520995\",\"reason\":\"如果你有单枝花材想摆放，可考虑这款；公开介绍为适合单枝花材的陶瓷花瓶，尺寸尚未提供。\",\"fact_refs\":[{\"tool_call_id\":\"call_00_OLBWpeZ7jA4Z4e9CjOP07182\",\"path\":\"output.items.1.description\"}]}],\"next_question\":\"use_case\",\"dialogue\":{\"decision_version\":2,\"intent\":\"recommend\",\"updates\":{\"category\":\"home\",\"max_price_minor\":15000,\"currency\":\"CNY\",\"requested_count\":2},\"evidence\":{\"category\":\"家居用品\",\"max_price_minor\":\"每件不要超过150元\",\"requested_count\":\"先看两款\"},\"evidence_source\":\"current_user_message\",\"revision_mode\":null,\"revision_reference\":null,\"revision_target\":null}}",
+  "captured_result": {
+    "status": "success",
+    "session_id": "bc27d99d-080c-4234-a4ed-ebbce50a8ec2",
+    "run_id": "7332ce06-90b4-4905-a515-642880642d79",
+    "trace_id": "6f8ac0d2-15af-a2d6-1adc-8d8bae56864b",
+    "answer": "目前符合150元内的家居用品有两款：一款偏布艺靠枕，一款是插花用小花瓶。你更偏向装饰摆件还是日常靠枕？\n\n1. **亚麻靠枕，89.00 元**：如果你想给沙发增添舒适靠垫，可考虑这款；公开介绍为自然触感的居家靠枕，具体填充材质尚未提供。\n\n2. **陶瓷花瓶，129.00 元**：如果你有单枝花材想摆放，可考虑这款；公开介绍为适合单枝花材的陶瓷花瓶，尺寸尚未提供。",
+    "model_steps": 2,
+    "tool_calls": 1,
+    "replayed": true,
+    "presentation": {
+      "version": 1,
+      "blocks": [
+        {
+          "kind": "product_search",
+          "data": {
+            "items": [
+              {
+                "product_id": "691d8d26-0219-56a4-a2af-1b36d7f10ad8",
+                "sku": "PF-HOME-CUSHION-01",
+                "name": "亚麻靠枕",
+                "price_minor": 8900,
+                "currency": "CNY",
+                "specifications": {
+                  "product_type": null,
+                  "wearing_style": null,
+                  "weight_g": null,
+                  "battery_hours": null,
+                  "noise_cancelling": null,
+                  "use_cases": [],
+                  "source": null
+                },
+                "available": 24,
+                "observed_at": "2026-10-19T13:56:33.332163Z",
+                "images": [
+                  {
+                    "asset_id": "b0c3f754-5ace-4946-a0c4-2056d56916ec",
+                    "alt": "沙发上的原色亚麻靠枕"
+                  }
+                ]
+              },
+              {
+                "product_id": "1c8147e7-549c-5dd8-b250-7a50b9520995",
+                "sku": "PF-HOME-VASE-01",
+                "name": "陶瓷花瓶",
+                "price_minor": 12900,
+                "currency": "CNY",
+                "specifications": {
+                  "product_type": null,
+                  "wearing_style": null,
+                  "weight_g": null,
+                  "battery_hours": null,
+                  "noise_cancelling": null,
+                  "use_cases": [],
+                  "source": null
+                },
+                "available": 24,
+                "observed_at": "2026-10-19T13:56:33.332163Z",
+                "images": [
+                  {
+                    "asset_id": "7a12c226-2f13-4750-8431-9387831cec81",
+                    "alt": "木桌上的浅色陶瓷花瓶"
+                  }
+                ]
+              }
+            ],
+            "has_more": false,
+            "next_offset": null,
+            "display_mode": "recommendation"
+          }
+        },
+        {
+          "kind": "agent_task",
+          "data": {
+            "task_mode": "shopping",
+            "outcome": "verified",
+            "facts": [
+              {
+                "tool_call_id": "call_00_OLBWpeZ7jA4Z4e9CjOP07182",
+                "tool_name": "search_products_filtered",
+                "path": "items.0.description",
+                "value": "自然触感的居家靠枕。",
+                "observed_at": null,
+                "label": "商品说明",
+                "display_value": "自然触感的居家靠枕。",
+                "subject": "亚麻靠枕",
+                "product_id": "691d8d26-0219-56a4-a2af-1b36d7f10ad8"
+              },
+              {
+                "tool_call_id": "call_00_OLBWpeZ7jA4Z4e9CjOP07182",
+                "tool_name": "search_products_filtered",
+                "path": "items.1.description",
+                "value": "适合单枝花材的陶瓷花瓶。",
+                "observed_at": null,
+                "label": "商品说明",
+                "display_value": "适合单枝花材的陶瓷花瓶。",
+                "subject": "陶瓷花瓶",
+                "product_id": "1c8147e7-549c-5dd8-b250-7a50b9520995"
+              },
+              {
+                "tool_call_id": "call_00_OLBWpeZ7jA4Z4e9CjOP07182",
+                "tool_name": "search_products_filtered",
+                "path": "items.0.price_minor",
+                "value": 8900,
+                "observed_at": null,
+                "label": "当前售价",
+                "display_value": "89.00 元",
+                "subject": "亚麻靠枕",
+                "product_id": "691d8d26-0219-56a4-a2af-1b36d7f10ad8"
+              },
+              {
+                "tool_call_id": "call_00_OLBWpeZ7jA4Z4e9CjOP07182",
+                "tool_name": "search_products_filtered",
+                "path": "items.0.available",
+                "value": 24,
+                "observed_at": null,
+                "label": "可用库存",
+                "display_value": "24",
+                "subject": "亚麻靠枕",
+                "product_id": "691d8d26-0219-56a4-a2af-1b36d7f10ad8"
+              },
+              {
+                "tool_call_id": "call_00_OLBWpeZ7jA4Z4e9CjOP07182",
+                "tool_name": "search_products_filtered",
+                "path": "items.1.price_minor",
+                "value": 12900,
+                "observed_at": null,
+                "label": "当前售价",
+                "display_value": "129.00 元",
+                "subject": "陶瓷花瓶",
+                "product_id": "1c8147e7-549c-5dd8-b250-7a50b9520995"
+              },
+              {
+                "tool_call_id": "call_00_OLBWpeZ7jA4Z4e9CjOP07182",
+                "tool_name": "search_products_filtered",
+                "path": "items.1.available",
+                "value": 24,
+                "observed_at": null,
+                "label": "可用库存",
+                "display_value": "24",
+                "subject": "陶瓷花瓶",
+                "product_id": "1c8147e7-549c-5dd8-b250-7a50b9520995"
+              },
+              {
+                "tool_call_id": "call_00_OLBWpeZ7jA4Z4e9CjOP07182",
+                "tool_name": "search_products_filtered",
+                "path": "items.1.name",
+                "value": "陶瓷花瓶",
+                "observed_at": null,
+                "label": "商品名称",
+                "display_value": "陶瓷花瓶",
+                "subject": "陶瓷花瓶",
+                "product_id": "1c8147e7-549c-5dd8-b250-7a50b9520995"
+              },
+              {
+                "tool_call_id": "call_00_OLBWpeZ7jA4Z4e9CjOP07182",
+                "tool_name": "search_products_filtered",
+                "path": "items.1.currency",
+                "value": "CNY",
+                "observed_at": null,
+                "label": "币种",
+                "display_value": "CNY",
+                "subject": "陶瓷花瓶",
+                "product_id": "1c8147e7-549c-5dd8-b250-7a50b9520995"
+              },
+              {
+                "tool_call_id": "call_00_OLBWpeZ7jA4Z4e9CjOP07182",
+                "tool_name": "search_products_filtered",
+                "path": "items.0.name",
+                "value": "亚麻靠枕",
+                "observed_at": null,
+                "label": "商品名称",
+                "display_value": "亚麻靠枕",
+                "subject": "亚麻靠枕",
+                "product_id": "691d8d26-0219-56a4-a2af-1b36d7f10ad8"
+              },
+              {
+                "tool_call_id": "call_00_OLBWpeZ7jA4Z4e9CjOP07182",
+                "tool_name": "search_products_filtered",
+                "path": "items.0.currency",
+                "value": "CNY",
+                "observed_at": null,
+                "label": "币种",
+                "display_value": "CNY",
+                "subject": "亚麻靠枕",
+                "product_id": "691d8d26-0219-56a4-a2af-1b36d7f10ad8"
+              }
+            ],
+            "constraints": {
+              "category": "home",
+              "currency": "CNY",
+              "max_price_minor": 15000
+            },
+            "constraint_origin": "model_interpretation",
+            "free_text_support": "unverified",
+            "draft": null,
+            "issues": [],
+            "subtasks": [],
+            "summary": "目前符合150元内的家居用品有两款：一款偏布艺靠枕，一款是插花用小花瓶。你更偏向装饰摆件还是日常靠枕？",
+            "clarification_fields": [],
+            "intent": "recommend",
+            "recommended_product_id": "691d8d26-0219-56a4-a2af-1b36d7f10ad8",
+            "recommendations": [
+              {
+                "product_id": "691d8d26-0219-56a4-a2af-1b36d7f10ad8",
+                "reason": "如果你想给沙发增添舒适靠垫，可考虑这款；公开介绍为自然触感的居家靠枕，具体填充材质尚未提供。",
+                "fact_refs": [
+                  {
+                    "tool_call_id": "call_00_OLBWpeZ7jA4Z4e9CjOP07182",
+                    "path": "items.0.description"
+                  }
+                ]
+              },
+              {
+                "product_id": "1c8147e7-549c-5dd8-b250-7a50b9520995",
+                "reason": "如果你有单枝花材想摆放，可考虑这款；公开介绍为适合单枝花材的陶瓷花瓶，尺寸尚未提供。",
+                "fact_refs": [
+                  {
+                    "tool_call_id": "call_00_OLBWpeZ7jA4Z4e9CjOP07182",
+                    "path": "items.1.description"
+                  }
+                ]
+              }
+            ],
+            "comparison_details": null,
+            "recommendation_source_run_id": "7332ce06-90b4-4905-a515-642880642d79",
+            "recommendation_count_mode": "specified",
+            "requested_recommendation_count": 2,
+            "selected_product_id": null,
+            "selected_order_no": null,
+            "recommendation_reasons": [
+              "如果你想给沙发增添舒适靠垫，可考虑这款；公开介绍为自然触感的居家靠枕，具体填充材质尚未提供。",
+              "如果你有单枝花材想摆放，可考虑这款；公开介绍为适合单枝花材的陶瓷花瓶，尺寸尚未提供。"
+            ],
+            "assumptions": {},
+            "preference_fields": [],
+            "next_question": null,
+            "answer_origin": "grounded"
+          }
+        }
+      ],
+      "truncated": false
+    },
+    "workflow": {
+      "version": 1,
+      "id": "7332ce06-90b4-4905-a515-642880642d79",
+      "title": "挑选商品",
+      "status": "completed",
+      "task_mode": "shopping",
+      "steps": [
+        {
+          "id": "step-1",
+          "kind": "search",
+          "title": "挑选商品",
+          "status": "completed",
+          "target": null,
+          "operation": null,
+          "detail": "已依据本次查询结果完成核对。",
+          "missing_fields": [],
+          "proposal": null,
+          "action": null
+        }
+      ],
+      "summary": "已依据本次查询结果完成核对。",
+      "clarification": null,
+      "choices": []
+    }
+  },
+  "derived_tool_output": {
+    "items": [
+      {
+        "product_id": "691d8d26-0219-56a4-a2af-1b36d7f10ad8",
+        "name": "亚麻靠枕",
+        "description": "自然触感的居家靠枕。",
+        "category": "home",
+        "price_minor": 8900,
+        "currency": "CNY",
+        "available": 24,
+        "images": [
+          {
+            "asset_id": "b0c3f754-5ace-4946-a0c4-2056d56916ec",
+            "alt": "沙发上的原色亚麻靠枕"
+          }
+        ],
+        "specifications": {
+          "product_type": null,
+          "wearing_style": null,
+          "weight_g": null,
+          "battery_hours": null,
+          "noise_cancelling": null,
+          "use_cases": [],
+          "source": null
+        },
+        "sku": "PF-HOME-CUSHION-01"
+      },
+      {
+        "product_id": "1c8147e7-549c-5dd8-b250-7a50b9520995",
+        "name": "陶瓷花瓶",
+        "description": "适合单枝花材的陶瓷花瓶。",
+        "category": "home",
+        "price_minor": 12900,
+        "currency": "CNY",
+        "available": 24,
+        "images": [
+          {
+            "asset_id": "7a12c226-2f13-4750-8431-9387831cec81",
+            "alt": "木桌上的浅色陶瓷花瓶"
+          }
+        ],
+        "specifications": {
+          "product_type": null,
+          "wearing_style": null,
+          "weight_g": null,
+          "battery_hours": null,
+          "noise_cancelling": null,
+          "use_cases": [],
+          "source": null
+        },
+        "sku": "PF-HOME-VASE-01"
+      }
+    ],
+    "query": "",
+    "has_more": false,
+    "next_offset": null
+  }
+}

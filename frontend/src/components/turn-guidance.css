@@ -1,0 +1,10 @@
+.turn-guidance { display: flex; align-items: center; gap: 14px; margin: 14px 0; padding: 12px 14px; border: 1px solid #e4e4e7; border-radius: 10px; background: #fafafa; color: #46583f; font-size: 13px; line-height: 1.65; overflow-wrap: anywhere; }
+.turn-guidance dl { display: grid; gap: 4px; flex: 1; min-width: 0; margin: 0; }
+.turn-guidance dl > div { display: grid; grid-template-columns: 4em minmax(0, 1fr); gap: 10px; }
+.turn-guidance dt { color: #64735d; font-weight: 600; }
+.turn-guidance dd { margin: 0; }
+.turn-guidance .turn-guidance-action { flex-shrink: 0; max-width: 100%; padding: 7px 10px; border: 1px solid #d4d4d8; border-radius: 7px; background: #fff; color: #486440; font: inherit; cursor: pointer; white-space: normal; }
+.turn-guidance .turn-guidance-action:hover:not(:disabled) { border-color: #d4d4d8; background: #f4f4f5; }
+.turn-guidance .turn-guidance-action:focus-visible { outline: 2px solid #a1a1aa; outline-offset: 3px; }
+.turn-guidance .turn-guidance-action:disabled { opacity: .5; cursor: default; }
+@media (max-width: 600px) { .turn-guidance { flex-wrap: wrap; gap: 10px; padding: 10px 12px; } .turn-guidance dl { flex-basis: 100%; } .turn-guidance dl > div { gap: 8px; } .turn-guidance .turn-guidance-action { margin-left: calc(4em + 8px); } }

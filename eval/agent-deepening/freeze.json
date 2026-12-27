@@ -1,0 +1,54 @@
+{
+  "schema_version": 2,
+  "project": "commerce",
+  "repeats": 3,
+  "strategies": [
+    {
+      "id": "A",
+      "merchant_strategy": "single",
+      "tool_filter": false,
+      "constraint_memory": false
+    },
+    {
+      "id": "B",
+      "merchant_strategy": "single",
+      "tool_filter": true,
+      "constraint_memory": false
+    },
+    {
+      "id": "C",
+      "merchant_strategy": "single",
+      "tool_filter": true,
+      "constraint_memory": true
+    },
+    {
+      "id": "D",
+      "merchant_strategy": "multi",
+      "tool_filter": true,
+      "constraint_memory": true
+    }
+  ],
+  "max_model_calls": 12,
+  "max_tool_calls": 12,
+  "max_reserved_tokens": 256000,
+  "timeout_seconds": 90,
+  "adoption": {
+    "min_success_improvement_percentage_points": 5,
+    "max_cost_ratio": 1.5,
+    "max_p95_ratio": 1.5,
+    "critical_violations": 0,
+    "citation_support_rate": null
+  },
+  "model_quality_status": "unverified",
+  "evidence_tiers": [
+    "scripted",
+    "real-services",
+    "real-model"
+  ],
+  "dataset_sha256": "b6d6481de4c03130132660fccb60aa2030a39c21051a4fa31b427fb7d5b5d701",
+  "acceptance_count": 120,
+  "source_note": "Public synthetic task contract set. No claim of independent human relevant-set labels.",
+  "tool_contract_version": "2026-10-04-v1",
+  "prompt_version": "task-decisions-2026-10-04-v1",
+  "data_version": "synthetic-task-v1"
+}

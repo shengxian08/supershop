@@ -1,0 +1,3 @@
+export const runId = '10000000-0000-4000-8000-000000000001'
+export const stepFixture = { sequence: 2, model_step: 1, kind: 'tool', tool_name: 'propose_image_task', status: 'succeeded', started_at: '2026-09-13T00:00:00Z', completed_at: '2026-09-13T00:00:01Z', duration_ms: 1000, error: null, display: { input: [{ key: 'prompt', value: '白底耳机主图', currency: null }], output: [], proposal: { kind: 'image', proposal_id: runId }, presentation: null, truncated: false } }
+export const stepPage = { version: 1, run_id: runId, run_status: 'succeeded', access_role: 'catalog_manager', items: [stepFixture], has_more: false, next_after: null }

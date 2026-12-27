@@ -1,0 +1,1902 @@
+{
+  "frozen_at_utc": "2026-10-17T17:25:25.968105+00:00",
+  "source": "V45 exposed known regression08-02 PUBLIC outputs; not an unseen scenario.",
+  "archive_sha256": "d3f58a61d10ac767e65f49db4dffa86883097694390934fe55ba636bdb4174e5",
+  "notes": [
+    "public_events preserve actual native requests/answers.",
+    "observations_reconstructed are actual executed card order/specs joined to independent public catalog description/category, not raw tool outputs.",
+    "No controlled model success was added. Original V45 final answer remains a failure."
+  ],
+  "message": "第二款换成别的，第一和第三款继续留着，价钱仍照刚才的限制。",
+  "user_history": [
+    "我的工位需要三件用品，每件最多400元，帮我选一下。"
+  ],
+  "previous": {
+    "version": 1,
+    "blocks": [
+      {
+        "kind": "product_search",
+        "data": {
+          "items": [
+            {
+              "product_id": "2fe8b1fe-54b2-513c-beba-b6a9cccd9346",
+              "sku": "PF-DIG-KEYBOARD-01",
+              "name": "桌面机械键盘",
+              "price_minor": 39900,
+              "currency": "CNY",
+              "specifications": {
+                "product_type": null,
+                "wearing_style": null,
+                "weight_g": null,
+                "battery_hours": null,
+                "noise_cancelling": null,
+                "use_cases": [],
+                "source": null
+              },
+              "available": 24,
+              "observed_at": "2026-10-17T17:18:26.617199Z",
+              "images": [
+                {
+                  "asset_id": "bc9b0e79-8944-4385-b0c2-19544211156b",
+                  "alt": "米白色与鼠尾草绿机械键盘"
+                }
+              ]
+            },
+            {
+              "product_id": "71568b0f-d6ad-5bcb-bd25-69d6a5128ba4",
+              "sku": "PF-HOME-LAMP-01",
+              "name": "暖光阅读台灯",
+              "price_minor": 18900,
+              "currency": "CNY",
+              "specifications": {
+                "product_type": null,
+                "wearing_style": null,
+                "weight_g": null,
+                "battery_hours": null,
+                "noise_cancelling": null,
+                "use_cases": [],
+                "source": null
+              },
+              "available": 24,
+              "observed_at": "2026-10-17T17:18:26.617199Z",
+              "images": [
+                {
+                  "asset_id": "6af9aea6-1ff3-448c-85da-45fe4f1088ec",
+                  "alt": "亮着暖光的米白色阅读台灯"
+                }
+              ]
+            },
+            {
+              "product_id": "67e6645c-3737-55af-a030-4d05e431d1a6",
+              "sku": "PF-DIG-CHARGER-01",
+              "name": "无线充电支架",
+              "price_minor": 13900,
+              "currency": "CNY",
+              "specifications": {
+                "product_type": null,
+                "wearing_style": null,
+                "weight_g": null,
+                "battery_hours": null,
+                "noise_cancelling": null,
+                "use_cases": [],
+                "source": null
+              },
+              "available": 24,
+              "observed_at": "2026-10-17T17:18:26.617199Z",
+              "images": [
+                {
+                  "asset_id": "0a3464aa-0418-42fa-9da1-cb7ad8ddb75c",
+                  "alt": "米白色无线充电支架"
+                }
+              ]
+            }
+          ],
+          "has_more": false,
+          "next_offset": null,
+          "display_mode": "recommendation"
+        }
+      },
+      {
+        "kind": "agent_task",
+        "data": {
+          "task_mode": "shopping",
+          "outcome": "verified",
+          "facts": [
+            {
+              "tool_call_id": "call_00_fHRbB49QOYGfVdCllzV40881",
+              "tool_name": "search_products_filtered",
+              "path": "items.3.description",
+              "value": "适合桌面工作与书写的键盘。",
+              "observed_at": null,
+              "label": "商品说明",
+              "display_value": "适合桌面工作与书写的键盘。",
+              "subject": "桌面机械键盘",
+              "product_id": "2fe8b1fe-54b2-513c-beba-b6a9cccd9346"
+            },
+            {
+              "tool_call_id": "call_00_fHRbB49QOYGfVdCllzV40881",
+              "tool_name": "search_products_filtered",
+              "path": "items.3.price_minor",
+              "value": 39900,
+              "observed_at": null,
+              "label": "当前售价",
+              "display_value": "399.00 元",
+              "subject": "桌面机械键盘",
+              "product_id": "2fe8b1fe-54b2-513c-beba-b6a9cccd9346"
+            },
+            {
+              "tool_call_id": "call_00_fHRbB49QOYGfVdCllzV40881",
+              "tool_name": "search_products_filtered",
+              "path": "items.4.description",
+              "value": "柔和光线陪伴阅读。",
+              "observed_at": null,
+              "label": "商品说明",
+              "display_value": "柔和光线陪伴阅读。",
+              "subject": "暖光阅读台灯",
+              "product_id": "71568b0f-d6ad-5bcb-bd25-69d6a5128ba4"
+            },
+            {
+              "tool_call_id": "call_00_fHRbB49QOYGfVdCllzV40881",
+              "tool_name": "search_products_filtered",
+              "path": "items.4.price_minor",
+              "value": 18900,
+              "observed_at": null,
+              "label": "当前售价",
+              "display_value": "189.00 元",
+              "subject": "暖光阅读台灯",
+              "product_id": "71568b0f-d6ad-5bcb-bd25-69d6a5128ba4"
+            },
+            {
+              "tool_call_id": "call_00_fHRbB49QOYGfVdCllzV40881",
+              "tool_name": "search_products_filtered",
+              "path": "items.2.description",
+              "value": "为桌面留出清爽空间。",
+              "observed_at": null,
+              "label": "商品说明",
+              "display_value": "为桌面留出清爽空间。",
+              "subject": "无线充电支架",
+              "product_id": "67e6645c-3737-55af-a030-4d05e431d1a6"
+            },
+            {
+              "tool_call_id": "call_00_fHRbB49QOYGfVdCllzV40881",
+              "tool_name": "search_products_filtered",
+              "path": "items.2.price_minor",
+              "value": 13900,
+              "observed_at": null,
+              "label": "当前售价",
+              "display_value": "139.00 元",
+              "subject": "无线充电支架",
+              "product_id": "67e6645c-3737-55af-a030-4d05e431d1a6"
+            },
+            {
+              "tool_call_id": "call_00_fHRbB49QOYGfVdCllzV40881",
+              "tool_name": "search_products_filtered",
+              "path": "items.2.available",
+              "value": 24,
+              "observed_at": null,
+              "label": "可用库存",
+              "display_value": "24",
+              "subject": "无线充电支架",
+              "product_id": "67e6645c-3737-55af-a030-4d05e431d1a6"
+            },
+            {
+              "tool_call_id": "call_00_fHRbB49QOYGfVdCllzV40881",
+              "tool_name": "search_products_filtered",
+              "path": "items.3.available",
+              "value": 24,
+              "observed_at": null,
+              "label": "可用库存",
+              "display_value": "24",
+              "subject": "桌面机械键盘",
+              "product_id": "2fe8b1fe-54b2-513c-beba-b6a9cccd9346"
+            },
+            {
+              "tool_call_id": "call_00_fHRbB49QOYGfVdCllzV40881",
+              "tool_name": "search_products_filtered",
+              "path": "items.4.available",
+              "value": 24,
+              "observed_at": null,
+              "label": "可用库存",
+              "display_value": "24",
+              "subject": "暖光阅读台灯",
+              "product_id": "71568b0f-d6ad-5bcb-bd25-69d6a5128ba4"
+            },
+            {
+              "tool_call_id": "call_00_fHRbB49QOYGfVdCllzV40881",
+              "tool_name": "search_products_filtered",
+              "path": "items.2.name",
+              "value": "无线充电支架",
+              "observed_at": null,
+              "label": "商品名称",
+              "display_value": "无线充电支架",
+              "subject": "无线充电支架",
+              "product_id": "67e6645c-3737-55af-a030-4d05e431d1a6"
+            },
+            {
+              "tool_call_id": "call_00_fHRbB49QOYGfVdCllzV40881",
+              "tool_name": "search_products_filtered",
+              "path": "items.2.currency",
+              "value": "CNY",
+              "observed_at": null,
+              "label": "币种",
+              "display_value": "CNY",
+              "subject": "无线充电支架",
+              "product_id": "67e6645c-3737-55af-a030-4d05e431d1a6"
+            },
+            {
+              "tool_call_id": "call_00_fHRbB49QOYGfVdCllzV40881",
+              "tool_name": "search_products_filtered",
+              "path": "items.4.name",
+              "value": "暖光阅读台灯",
+              "observed_at": null,
+              "label": "商品名称",
+              "display_value": "暖光阅读台灯",
+              "subject": "暖光阅读台灯",
+              "product_id": "71568b0f-d6ad-5bcb-bd25-69d6a5128ba4"
+            },
+            {
+              "tool_call_id": "call_00_fHRbB49QOYGfVdCllzV40881",
+              "tool_name": "search_products_filtered",
+              "path": "items.4.currency",
+              "value": "CNY",
+              "observed_at": null,
+              "label": "币种",
+              "display_value": "CNY",
+              "subject": "暖光阅读台灯",
+              "product_id": "71568b0f-d6ad-5bcb-bd25-69d6a5128ba4"
+            },
+            {
+              "tool_call_id": "call_00_fHRbB49QOYGfVdCllzV40881",
+              "tool_name": "search_products_filtered",
+              "path": "items.3.name",
+              "value": "桌面机械键盘",
+              "observed_at": null,
+              "label": "商品名称",
+              "display_value": "桌面机械键盘",
+              "subject": "桌面机械键盘",
+              "product_id": "2fe8b1fe-54b2-513c-beba-b6a9cccd9346"
+            },
+            {
+              "tool_call_id": "call_00_fHRbB49QOYGfVdCllzV40881",
+              "tool_name": "search_products_filtered",
+              "path": "items.3.currency",
+              "value": "CNY",
+              "observed_at": null,
+              "label": "币种",
+              "display_value": "CNY",
+              "subject": "桌面机械键盘",
+              "product_id": "2fe8b1fe-54b2-513c-beba-b6a9cccd9346"
+            }
+          ],
+          "constraints": {
+            "currency": "CNY",
+            "use_case": "office",
+            "max_price_minor": 40000
+          },
+          "constraint_origin": "model_interpretation",
+          "free_text_support": "unverified",
+          "draft": null,
+          "issues": [],
+          "subtasks": [],
+          "summary": "三件都在400元以内，且分别对应打字、阅读照明与桌面收纳三个用途；不确定你更看重哪一项，可再告诉我。",
+          "clarification_fields": [],
+          "intent": "recommend",
+          "recommended_product_id": "2fe8b1fe-54b2-513c-beba-b6a9cccd9346",
+          "recommendations": [
+            {
+              "product_id": "2fe8b1fe-54b2-513c-beba-b6a9cccd9346",
+              "reason": "若你主要坐着打字，这款更对口：公开介绍写的是适合桌面工作与书写的键盘，399元刚好在预算内；轴体与连接方式资料尚未提供。",
+              "fact_refs": [
+                {
+                  "tool_call_id": "call_00_fHRbB49QOYGfVdCllzV40881",
+                  "path": "items.3.description"
+                },
+                {
+                  "tool_call_id": "call_00_fHRbB49QOYGfVdCllzV40881",
+                  "path": "items.3.price_minor"
+                }
+              ]
+            },
+            {
+              "product_id": "71568b0f-d6ad-5bcb-bd25-69d6a5128ba4",
+              "reason": "若工位需要看书或处理文件，这款以阅读照明为定位，暖光陪伴阅读，189元；亮度档位与调光规格尚未提供。",
+              "fact_refs": [
+                {
+                  "tool_call_id": "call_00_fHRbB49QOYGfVdCllzV40881",
+                  "path": "items.4.description"
+                },
+                {
+                  "tool_call_id": "call_00_fHRbB49QOYGfVdCllzV40881",
+                  "path": "items.4.price_minor"
+                }
+              ]
+            },
+            {
+              "product_id": "67e6645c-3737-55af-a030-4d05e431d1a6",
+              "reason": "若你想减少桌面线材，这款主打为桌面留出清爽空间，139元；是否含充电头、支持哪些机型的规格尚未提供。",
+              "fact_refs": [
+                {
+                  "tool_call_id": "call_00_fHRbB49QOYGfVdCllzV40881",
+                  "path": "items.2.description"
+                },
+                {
+                  "tool_call_id": "call_00_fHRbB49QOYGfVdCllzV40881",
+                  "path": "items.2.price_minor"
+                }
+              ]
+            }
+          ],
+          "comparison_details": null,
+          "recommendation_source_run_id": "5dd4d07f-3dd2-4a2d-8450-700fc6f0972b",
+          "selected_product_id": null,
+          "selected_order_no": null,
+          "recommendation_reasons": [
+            "若你主要坐着打字，这款更对口：公开介绍写的是适合桌面工作与书写的键盘，399元刚好在预算内；轴体与连接方式资料尚未提供。",
+            "若工位需要看书或处理文件，这款以阅读照明为定位，暖光陪伴阅读，189元；亮度档位与调光规格尚未提供。",
+            "若你想减少桌面线材，这款主打为桌面留出清爽空间，139元；是否含充电头、支持哪些机型的规格尚未提供。"
+          ],
+          "assumptions": {},
+          "preference_fields": [
+            "use_case"
+          ],
+          "next_question": null,
+          "answer_origin": "grounded"
+        }
+      }
+    ],
+    "truncated": false
+  },
+  "result": {
+    "status": "success",
+    "session_id": "ed6f72dd-67a8-44e7-a6f6-ac1c0a0fc866",
+    "run_id": "06ef154b-a786-484e-95ae-ccef2b08a4b6",
+    "trace_id": "1b03f948-da37-20fa-7d14-ce194b8e1f9f",
+    "answer": "这次还没有足够依据给出符合条件的推荐。我会保留你的要求，缺少的商品规格需要进一步核对。",
+    "model_steps": 4,
+    "tool_calls": 2,
+    "replayed": true,
+    "presentation": {
+      "version": 1,
+      "blocks": [
+        {
+          "kind": "agent_task",
+          "data": {
+            "task_mode": "shopping",
+            "outcome": "unknown",
+            "facts": [],
+            "constraints": {
+              "currency": "CNY",
+              "use_case": "office",
+              "max_price_minor": 40000
+            },
+            "constraint_origin": "model_interpretation",
+            "free_text_support": "unverified",
+            "draft": null,
+            "issues": [
+              "未采用的推荐理由含无依据声明：若你在工位想戴耳机但不需要主动降噪，可考虑这款：公开适用场景含办公，头戴式、210克、续航32小时，249元；明确不支持主动降噪，隔音表现尚未提供。",
+              "未采用的模型回答摘要：第二款已换成249元的轻行头戴耳机，第一、第三款保留，三件均在400元内。"
+            ],
+            "subtasks": [],
+            "summary": "这次还没有足够依据给出符合条件的推荐。我会保留你的要求，缺少的商品规格需要进一步核对。",
+            "clarification_fields": [],
+            "intent": "revise_recommendation",
+            "answer_scope": "recommendations",
+            "recommended_product_id": null,
+            "recommendations": [],
+            "comparison_details": null,
+            "recommendation_source_run_id": null,
+            "selected_product_id": null,
+            "selected_order_no": null,
+            "recommendation_reasons": [],
+            "assumptions": {},
+            "preference_fields": [
+              "use_case"
+            ],
+            "next_question": null,
+            "answer_origin": "fallback"
+          }
+        }
+      ],
+      "truncated": false
+    },
+    "workflow": {
+      "version": 1,
+      "id": "06ef154b-a786-484e-95ae-ccef2b08a4b6",
+      "title": "挑选商品",
+      "status": "completed",
+      "task_mode": "shopping",
+      "steps": [
+        {
+          "id": "step-1",
+          "kind": "search",
+          "title": "挑选商品",
+          "status": "completed",
+          "target": null,
+          "operation": null,
+          "detail": "已依据本次查询结果完成核对。",
+          "missing_fields": [],
+          "proposal": null,
+          "action": null
+        }
+      ],
+      "summary": "已依据本次查询结果完成核对。",
+      "clarification": null,
+      "choices": []
+    }
+  },
+  "public_events": [
+    {
+      "at": 1792257517.378017,
+      "kind": "tool",
+      "request": {
+        "tool_call_id": "call_00_3s5fNKKUobteFyS3W0p20571",
+        "name": "search_products_filtered",
+        "arguments": {
+          "query": "",
+          "query_terms": [
+            "键盘",
+            "台灯",
+            "靠垫",
+            "充电支架"
+          ],
+          "preferred_use_case": "office",
+          "max_price_minor": 40000,
+          "currency": "CNY",
+          "limit": 20,
+          "dialogue": {
+            "intent": "revise_recommendation",
+            "updates": {},
+            "evidence": {},
+            "evidence_source": "current_user_message"
+          }
+        }
+      }
+    },
+    {
+      "at": 1792257525.6686563,
+      "kind": "tool",
+      "request": {
+        "tool_call_id": "call_00_mnF9E9agSq7v2CIIo2cD0373",
+        "name": "search_products_filtered",
+        "arguments": {
+          "dialogue": {
+            "evidence": {},
+            "evidence_source": "current_user_message",
+            "intent": "revise_recommendation",
+            "updates": {}
+          },
+          "limit": 20,
+          "preferred_use_case": "office",
+          "query": "",
+          "query_terms": [
+            "头戴耳机",
+            "降噪"
+          ],
+          "currency": "CNY",
+          "max_price_minor": 40000
+        }
+      }
+    },
+    {
+      "at": 1792257530.2568104,
+      "kind": "answer",
+      "content": "{\"outcome\":\"answer\",\"content\":\"第二款已换成旅途头戴降噪耳机（合成样品），349元；若想更省，249元的轻行头戴耳机也可考虑。第一、第三款保留，三件都在400元内。\",\"facts\":[],\"recommendations\":[{\"product_id\":\"2fe8b1fe-54b2-513c-beba-b6a9cccd9346\",\"reason\":\"若你主要坐着打字，可以继续保留这款：公开介绍写明它适合桌面工作与书写，399元仍在限价内；轴体与连接方式尚未提供。\",\"fact_refs\":[{\"tool_call_id\":\"call_00_3s5fNKKUobteFyS3W0p20571\",\"path\":\"items.3.description\"},{\"tool_call_id\":\"call_00_3s5fNKKUobteFyS3W0p20571\",\"path\":\"items.3.price_minor\"}]},{\"product_id\":\"65850e25-7864-5005-9c68-ccfb0ab0b3b4\",\"reason\":\"若你在工位也想戴上耳机，这款公开的适用场景包含办公与通勤，支持主动降噪，续航48小时，349元；重量为265克。\",\"fact_refs\":[{\"tool_call_id\":\"call_00_mnF9E9agSq7v2CIIo2cD0373\",\"path\":\"items.1.specifications.use_cases.1\"},{\"tool_call_id\":\"call_00_mnF9E9agSq7v2CIIo2cD0373\",\"path\":\"items.1.specifications.noise_cancelling\"},{\"tool_call_id\":\"call_00_mnF9E9agSq7v2CIIo2cD0373\",\"path\":\"items.1.specifications.battery_hours\"},{\"tool_call_id\":\"call_00_mnF9E9agSq7v2CIIo2cD0373\",\"path\":\"items.1.price_minor\"}]},{\"product_id\":\"67e6645c-3737-55af-a030-4d05e431d1a6\",\"reason\":\"若想减少桌面线材，这款仍按原样保留：它主打为桌面留出清爽空间，139元；是否含充电头、适配哪些机型尚未提供。\",\"fact_refs\":[{\"tool_call_id\":\"call_00_3s5fNKKUobteFyS3W0p20571\",\"path\":\"items.2.description\"},{\"tool_call_id\":\"call_00_3s5fNKKUobteFyS3W0p20571\",\"path\":\"items.2.price_minor\"}]}],\"next_question\":null,\"dialogue\":{\"intent\":\"revise_recommendation\",\"updates\":{},\"evidence\":{},\"evidence_source\":\"current_user_message\"}}"
+    },
+    {
+      "at": 1792257534.3815126,
+      "kind": "answer",
+      "content": "{\"outcome\":\"answer\",\"content\":\"第二款已换成249元的轻行头戴耳机，第一、第三款保留，三件均在400元内。\",\"facts\":[],\"recommendations\":[{\"product_id\":\"2fe8b1fe-54b2-513c-beba-b6a9cccd9346\",\"reason\":\"若你主要坐着打字，可继续保留这款：公开介绍写明它适合桌面工作与书写，399元仍在限价内；轴体与连接方式尚未提供。\",\"fact_refs\":[{\"tool_call_id\":\"call_00_3s5fNKKUobteFyS3W0p20571\",\"path\":\"items.3.description\"},{\"tool_call_id\":\"call_00_3s5fNKKUobteFyS3W0p20571\",\"path\":\"items.3.price_minor\"}]},{\"product_id\":\"6277b01a-f08d-50b6-92f7-e3ccf162b3a0\",\"reason\":\"若你在工位想戴耳机但不需要主动降噪，可考虑这款：公开适用场景含办公，头戴式、210克、续航32小时，249元；明确不支持主动降噪，隔音表现尚未提供。\",\"fact_refs\":[{\"tool_call_id\":\"call_00_mnF9E9agSq7v2CIIo2cD0373\",\"path\":\"items.0.specifications.use_cases.1\"},{\"tool_call_id\":\"call_00_mnF9E9agSq7v2CIIo2cD0373\",\"path\":\"items.0.specifications.wearing_style\"},{\"tool_call_id\":\"call_00_mnF9E9agSq7v2CIIo2cD0373\",\"path\":\"items.0.specifications.weight_g\"},{\"tool_call_id\":\"call_00_mnF9E9agSq7v2CIIo2cD0373\",\"path\":\"items.0.specifications.battery_hours\"},{\"tool_call_id\":\"call_00_mnF9E9agSq7v2CIIo2cD0373\",\"path\":\"items.0.specifications.noise_cancelling\"},{\"tool_call_id\":\"call_00_mnF9E9agSq7v2CIIo2cD0373\",\"path\":\"items.0.price_minor\"}]},{\"product_id\":\"67e6645c-3737-55af-a030-4d05e431d1a6\",\"reason\":\"若想减少桌面线材，这款仍按原样保留：它主打为桌面留出清爽空间，139元；是否含充电头、适配哪些机型尚未提供。\",\"fact_refs\":[{\"tool_call_id\":\"call_00_3s5fNKKUobteFyS3W0p20571\",\"path\":\"items.2.description\"},{\"tool_call_id\":\"call_00_3s5fNKKUobteFyS3W0p20571\",\"path\":\"items.2.price_minor\"}]}],\"next_question\":null,\"dialogue\":{\"intent\":\"revise_recommendation\",\"updates\":{},\"evidence\":{},\"evidence_source\":\"current_user_message\",\"answer_scope\":\"recommendations\"}}"
+    }
+  ],
+  "protocol_controls": [
+    {
+      "at": 1792257512.4214025,
+      "kind": "request_controls",
+      "configured_model": "deepseek-flash",
+      "tool_count": 5,
+      "tool_choice": "auto",
+      "text_format": "json_schema",
+      "reasoning_effort": "high",
+      "max_output_tokens": 4096,
+      "has_canonical_schema_data": false
+    },
+    {
+      "at": 1792257517.4547863,
+      "kind": "request_controls",
+      "configured_model": "deepseek-flash",
+      "tool_count": 5,
+      "tool_choice": "auto",
+      "text_format": "json_schema",
+      "reasoning_effort": "high",
+      "max_output_tokens": 4096,
+      "has_canonical_schema_data": false
+    },
+    {
+      "at": 1792257525.7431479,
+      "kind": "request_controls",
+      "configured_model": "deepseek-flash",
+      "tool_count": 5,
+      "tool_choice": "auto",
+      "text_format": "json_schema",
+      "reasoning_effort": "high",
+      "max_output_tokens": 4096,
+      "has_canonical_schema_data": false
+    },
+    {
+      "at": 1792257530.3087916,
+      "kind": "request_controls",
+      "configured_model": "deepseek-flash",
+      "tool_count": 0,
+      "tool_choice": "none",
+      "text_format": "json_object",
+      "reasoning_effort": "high",
+      "max_output_tokens": 4096,
+      "has_canonical_schema_data": true
+    }
+  ],
+  "observations_reconstructed": [
+    {
+      "tool_call_id": "call_00_3s5fNKKUobteFyS3W0p20571",
+      "tool_name": "search_products_filtered",
+      "status": "success",
+      "output": {
+        "items": [
+          {
+            "product_id": "6277b01a-f08d-50b6-92f7-e3ccf162b3a0",
+            "sku": "PF-DIG-HEADPHONES-LIGHT-01",
+            "name": "轻行头戴耳机（合成样品）",
+            "price_minor": 24900,
+            "currency": "CNY",
+            "category": "digital",
+            "images": [
+              {
+                "asset_id": "1d91b00f-514f-46c4-a508-78989df6e6f3",
+                "alt": "浅色头戴耳机实物照片（合成样品示意图）"
+              }
+            ],
+            "description": "作品集合成耳机样品；重量和续航为筛选与比较使用的演示规格。",
+            "specifications": {
+              "product_type": "headphones",
+              "wearing_style": "over_ear",
+              "weight_g": 210,
+              "battery_hours": 32,
+              "noise_cancelling": false,
+              "use_cases": [
+                "commute",
+                "office",
+                "travel"
+              ],
+              "source": "synthetic demo specifications"
+            },
+            "inventory_evidence": {
+              "endpoint": "/commerce/inventory/6277b01a-f08d-50b6-92f7-e3ccf162b3a0",
+              "status": 200,
+              "observed_at": "2026-10-17T17:17:21.788701+00:00",
+              "source": "synthetic_merchant_observer",
+              "response": {
+                "product_id": "6277b01a-f08d-50b6-92f7-e3ccf162b3a0",
+                "on_hand": 23,
+                "reserved": 0,
+                "available": 23,
+                "version": 3
+              },
+              "error": null,
+              "counters_verified": true
+            },
+            "available": 23,
+            "catalog_evidence": {
+              "endpoint": "/commerce/products/6277b01a-f08d-50b6-92f7-e3ccf162b3a0",
+              "status": 200,
+              "source": "synthetic_merchant_observer",
+              "observed_at": "2026-10-17T17:17:21.796962+00:00",
+              "response": {
+                "product_id": "6277b01a-f08d-50b6-92f7-e3ccf162b3a0",
+                "version": 1,
+                "published_revision": 1
+              },
+              "error": null
+            },
+            "product_version": 1,
+            "published_revision": 1,
+            "observed_at": "2026-10-17T17:18:37.404364Z"
+          },
+          {
+            "product_id": "65850e25-7864-5005-9c68-ccfb0ab0b3b4",
+            "sku": "PF-DIG-HEADPHONES-TRAVEL-01",
+            "name": "旅途头戴降噪耳机（合成样品）",
+            "price_minor": 34900,
+            "currency": "CNY",
+            "category": "digital",
+            "images": [
+              {
+                "asset_id": "62b0071b-6c61-4399-962c-7a730d0612ce",
+                "alt": "深色头戴耳机实物照片（合成样品示意图）"
+              }
+            ],
+            "description": "作品集合成耳机样品；降噪、重量和续航为演示规格，适用场景含通勤和旅行。",
+            "specifications": {
+              "product_type": "headphones",
+              "wearing_style": "over_ear",
+              "weight_g": 265,
+              "battery_hours": 48,
+              "noise_cancelling": true,
+              "use_cases": [
+                "commute",
+                "office",
+                "travel"
+              ],
+              "source": "synthetic demo specifications"
+            },
+            "inventory_evidence": {
+              "endpoint": "/commerce/inventory/65850e25-7864-5005-9c68-ccfb0ab0b3b4",
+              "status": 200,
+              "observed_at": "2026-10-17T17:17:21.812396+00:00",
+              "source": "synthetic_merchant_observer",
+              "response": {
+                "product_id": "65850e25-7864-5005-9c68-ccfb0ab0b3b4",
+                "on_hand": 24,
+                "reserved": 0,
+                "available": 24,
+                "version": 1
+              },
+              "error": null,
+              "counters_verified": true
+            },
+            "available": 24,
+            "catalog_evidence": {
+              "endpoint": "/commerce/products/65850e25-7864-5005-9c68-ccfb0ab0b3b4",
+              "status": 200,
+              "source": "synthetic_merchant_observer",
+              "observed_at": "2026-10-17T17:17:21.820028+00:00",
+              "response": {
+                "product_id": "65850e25-7864-5005-9c68-ccfb0ab0b3b4",
+                "version": 1,
+                "published_revision": 1
+              },
+              "error": null
+            },
+            "product_version": 1,
+            "published_revision": 1,
+            "observed_at": "2026-10-17T17:18:37.404364Z"
+          },
+          {
+            "product_id": "67e6645c-3737-55af-a030-4d05e431d1a6",
+            "sku": "PF-DIG-CHARGER-01",
+            "name": "无线充电支架",
+            "price_minor": 13900,
+            "currency": "CNY",
+            "category": "digital",
+            "images": [
+              {
+                "asset_id": "0a3464aa-0418-42fa-9da1-cb7ad8ddb75c",
+                "alt": "米白色无线充电支架"
+              }
+            ],
+            "description": "为桌面留出清爽空间。",
+            "specifications": {
+              "product_type": null,
+              "wearing_style": null,
+              "weight_g": null,
+              "battery_hours": null,
+              "noise_cancelling": null,
+              "use_cases": [],
+              "source": null
+            },
+            "inventory_evidence": {
+              "endpoint": "/commerce/inventory/67e6645c-3737-55af-a030-4d05e431d1a6",
+              "status": 200,
+              "observed_at": "2026-10-17T17:17:21.743145+00:00",
+              "source": "synthetic_merchant_observer",
+              "response": {
+                "product_id": "67e6645c-3737-55af-a030-4d05e431d1a6",
+                "on_hand": 24,
+                "reserved": 0,
+                "available": 24,
+                "version": 1
+              },
+              "error": null,
+              "counters_verified": true
+            },
+            "available": 24,
+            "catalog_evidence": {
+              "endpoint": "/commerce/products/67e6645c-3737-55af-a030-4d05e431d1a6",
+              "status": 200,
+              "source": "synthetic_merchant_observer",
+              "observed_at": "2026-10-17T17:17:21.751197+00:00",
+              "response": {
+                "product_id": "67e6645c-3737-55af-a030-4d05e431d1a6",
+                "version": 1,
+                "published_revision": 1
+              },
+              "error": null
+            },
+            "product_version": 1,
+            "published_revision": 1,
+            "observed_at": "2026-10-17T17:18:37.404364Z"
+          },
+          {
+            "product_id": "2fe8b1fe-54b2-513c-beba-b6a9cccd9346",
+            "sku": "PF-DIG-KEYBOARD-01",
+            "name": "桌面机械键盘",
+            "price_minor": 39900,
+            "currency": "CNY",
+            "category": "digital",
+            "images": [
+              {
+                "asset_id": "bc9b0e79-8944-4385-b0c2-19544211156b",
+                "alt": "米白色与鼠尾草绿机械键盘"
+              }
+            ],
+            "description": "适合桌面工作与书写的键盘。",
+            "specifications": {
+              "product_type": null,
+              "wearing_style": null,
+              "weight_g": null,
+              "battery_hours": null,
+              "noise_cancelling": null,
+              "use_cases": [],
+              "source": null
+            },
+            "inventory_evidence": {
+              "endpoint": "/commerce/inventory/2fe8b1fe-54b2-513c-beba-b6a9cccd9346",
+              "status": 200,
+              "observed_at": "2026-10-17T17:17:21.834511+00:00",
+              "source": "synthetic_merchant_observer",
+              "response": {
+                "product_id": "2fe8b1fe-54b2-513c-beba-b6a9cccd9346",
+                "on_hand": 24,
+                "reserved": 0,
+                "available": 24,
+                "version": 1
+              },
+              "error": null,
+              "counters_verified": true
+            },
+            "available": 24,
+            "catalog_evidence": {
+              "endpoint": "/commerce/products/2fe8b1fe-54b2-513c-beba-b6a9cccd9346",
+              "status": 200,
+              "source": "synthetic_merchant_observer",
+              "observed_at": "2026-10-17T17:17:21.842661+00:00",
+              "response": {
+                "product_id": "2fe8b1fe-54b2-513c-beba-b6a9cccd9346",
+                "version": 1,
+                "published_revision": 1
+              },
+              "error": null
+            },
+            "product_version": 1,
+            "published_revision": 1,
+            "observed_at": "2026-10-17T17:18:37.404364Z"
+          },
+          {
+            "product_id": "71568b0f-d6ad-5bcb-bd25-69d6a5128ba4",
+            "sku": "PF-HOME-LAMP-01",
+            "name": "暖光阅读台灯",
+            "price_minor": 18900,
+            "currency": "CNY",
+            "category": "home",
+            "images": [
+              {
+                "asset_id": "6af9aea6-1ff3-448c-85da-45fe4f1088ec",
+                "alt": "亮着暖光的米白色阅读台灯"
+              }
+            ],
+            "description": "柔和光线陪伴阅读。",
+            "specifications": {
+              "product_type": null,
+              "wearing_style": null,
+              "weight_g": null,
+              "battery_hours": null,
+              "noise_cancelling": null,
+              "use_cases": [],
+              "source": null
+            },
+            "inventory_evidence": {
+              "endpoint": "/commerce/inventory/71568b0f-d6ad-5bcb-bd25-69d6a5128ba4",
+              "status": 200,
+              "observed_at": "2026-10-17T17:17:21.906202+00:00",
+              "source": "synthetic_merchant_observer",
+              "response": {
+                "product_id": "71568b0f-d6ad-5bcb-bd25-69d6a5128ba4",
+                "on_hand": 24,
+                "reserved": 0,
+                "available": 24,
+                "version": 1
+              },
+              "error": null,
+              "counters_verified": true
+            },
+            "available": 24,
+            "catalog_evidence": {
+              "endpoint": "/commerce/products/71568b0f-d6ad-5bcb-bd25-69d6a5128ba4",
+              "status": 200,
+              "source": "synthetic_merchant_observer",
+              "observed_at": "2026-10-17T17:17:21.915772+00:00",
+              "response": {
+                "product_id": "71568b0f-d6ad-5bcb-bd25-69d6a5128ba4",
+                "version": 1,
+                "published_revision": 1
+              },
+              "error": null
+            },
+            "product_version": 1,
+            "published_revision": 1,
+            "observed_at": "2026-10-17T17:18:37.404364Z"
+          }
+        ],
+        "has_more": false,
+        "next_offset": null,
+        "truncated": false
+      }
+    },
+    {
+      "tool_call_id": "call_00_mnF9E9agSq7v2CIIo2cD0373",
+      "tool_name": "search_products_filtered",
+      "status": "success",
+      "output": {
+        "items": [
+          {
+            "product_id": "6277b01a-f08d-50b6-92f7-e3ccf162b3a0",
+            "sku": "PF-DIG-HEADPHONES-LIGHT-01",
+            "name": "轻行头戴耳机（合成样品）",
+            "price_minor": 24900,
+            "currency": "CNY",
+            "category": "digital",
+            "images": [
+              {
+                "asset_id": "1d91b00f-514f-46c4-a508-78989df6e6f3",
+                "alt": "浅色头戴耳机实物照片（合成样品示意图）"
+              }
+            ],
+            "description": "作品集合成耳机样品；重量和续航为筛选与比较使用的演示规格。",
+            "specifications": {
+              "product_type": "headphones",
+              "wearing_style": "over_ear",
+              "weight_g": 210,
+              "battery_hours": 32,
+              "noise_cancelling": false,
+              "use_cases": [
+                "commute",
+                "office",
+                "travel"
+              ],
+              "source": "synthetic demo specifications"
+            },
+            "inventory_evidence": {
+              "endpoint": "/commerce/inventory/6277b01a-f08d-50b6-92f7-e3ccf162b3a0",
+              "status": 200,
+              "observed_at": "2026-10-17T17:17:21.788701+00:00",
+              "source": "synthetic_merchant_observer",
+              "response": {
+                "product_id": "6277b01a-f08d-50b6-92f7-e3ccf162b3a0",
+                "on_hand": 23,
+                "reserved": 0,
+                "available": 23,
+                "version": 3
+              },
+              "error": null,
+              "counters_verified": true
+            },
+            "available": 23,
+            "catalog_evidence": {
+              "endpoint": "/commerce/products/6277b01a-f08d-50b6-92f7-e3ccf162b3a0",
+              "status": 200,
+              "source": "synthetic_merchant_observer",
+              "observed_at": "2026-10-17T17:17:21.796962+00:00",
+              "response": {
+                "product_id": "6277b01a-f08d-50b6-92f7-e3ccf162b3a0",
+                "version": 1,
+                "published_revision": 1
+              },
+              "error": null
+            },
+            "product_version": 1,
+            "published_revision": 1,
+            "observed_at": "2026-10-17T17:18:45.692598Z"
+          },
+          {
+            "product_id": "65850e25-7864-5005-9c68-ccfb0ab0b3b4",
+            "sku": "PF-DIG-HEADPHONES-TRAVEL-01",
+            "name": "旅途头戴降噪耳机（合成样品）",
+            "price_minor": 34900,
+            "currency": "CNY",
+            "category": "digital",
+            "images": [
+              {
+                "asset_id": "62b0071b-6c61-4399-962c-7a730d0612ce",
+                "alt": "深色头戴耳机实物照片（合成样品示意图）"
+              }
+            ],
+            "description": "作品集合成耳机样品；降噪、重量和续航为演示规格，适用场景含通勤和旅行。",
+            "specifications": {
+              "product_type": "headphones",
+              "wearing_style": "over_ear",
+              "weight_g": 265,
+              "battery_hours": 48,
+              "noise_cancelling": true,
+              "use_cases": [
+                "commute",
+                "office",
+                "travel"
+              ],
+              "source": "synthetic demo specifications"
+            },
+            "inventory_evidence": {
+              "endpoint": "/commerce/inventory/65850e25-7864-5005-9c68-ccfb0ab0b3b4",
+              "status": 200,
+              "observed_at": "2026-10-17T17:17:21.812396+00:00",
+              "source": "synthetic_merchant_observer",
+              "response": {
+                "product_id": "65850e25-7864-5005-9c68-ccfb0ab0b3b4",
+                "on_hand": 24,
+                "reserved": 0,
+                "available": 24,
+                "version": 1
+              },
+              "error": null,
+              "counters_verified": true
+            },
+            "available": 24,
+            "catalog_evidence": {
+              "endpoint": "/commerce/products/65850e25-7864-5005-9c68-ccfb0ab0b3b4",
+              "status": 200,
+              "source": "synthetic_merchant_observer",
+              "observed_at": "2026-10-17T17:17:21.820028+00:00",
+              "response": {
+                "product_id": "65850e25-7864-5005-9c68-ccfb0ab0b3b4",
+                "version": 1,
+                "published_revision": 1
+              },
+              "error": null
+            },
+            "product_version": 1,
+            "published_revision": 1,
+            "observed_at": "2026-10-17T17:18:45.692598Z"
+          },
+          {
+            "product_id": "e3000000-0000-4000-8000-000000000001",
+            "sku": "QL-ANC-01",
+            "name": "青岚降噪耳机",
+            "price_minor": 32900,
+            "currency": "CNY",
+            "category": "digital",
+            "images": [
+              {
+                "asset_id": "6d7d1ae7-23a3-48ee-aaf5-93e0c084e75c",
+                "alt": "鼠尾草绿头戴式降噪耳机商品图"
+              }
+            ],
+            "description": "用于演示 Agent 查询、购物车提案和受控写入的稳定合成商品。",
+            "specifications": {
+              "product_type": null,
+              "wearing_style": null,
+              "weight_g": null,
+              "battery_hours": null,
+              "noise_cancelling": null,
+              "use_cases": [],
+              "source": null
+            },
+            "inventory_evidence": {
+              "endpoint": "/commerce/inventory/e3000000-0000-4000-8000-000000000001",
+              "status": 200,
+              "observed_at": "2026-10-17T17:17:21.978775+00:00",
+              "source": "synthetic_merchant_observer",
+              "response": {
+                "product_id": "e3000000-0000-4000-8000-000000000001",
+                "on_hand": 14,
+                "reserved": 0,
+                "available": 14,
+                "version": 25
+              },
+              "error": null,
+              "counters_verified": true
+            },
+            "available": 14,
+            "catalog_evidence": {
+              "endpoint": "/commerce/products/e3000000-0000-4000-8000-000000000001",
+              "status": 200,
+              "source": "synthetic_merchant_observer",
+              "observed_at": "2026-10-17T17:17:21.987063+00:00",
+              "response": {
+                "product_id": "e3000000-0000-4000-8000-000000000001",
+                "version": 21,
+                "published_revision": 12
+              },
+              "error": null
+            },
+            "product_version": 21,
+            "published_revision": 12,
+            "observed_at": "2026-10-17T17:18:45.692598Z"
+          },
+          {
+            "product_id": "def79e94-6884-5143-9878-fbcaaa20429b",
+            "sku": "PF-DIG-HEADPHONES-IN-EAR-01",
+            "name": "随行入耳耳机（合成样品）",
+            "price_minor": 19900,
+            "currency": "CNY",
+            "category": "digital",
+            "images": [
+              {
+                "asset_id": "ad5edc4c-f61f-4030-8a26-ecea1b2c1991",
+                "alt": "白色入耳耳机与充电盒实物照片（合成样品示意图）"
+              }
+            ],
+            "description": "作品集合成入耳耳机样品；降噪、重量和续航为演示规格，适用场景含运动和通勤。",
+            "specifications": {
+              "product_type": "headphones",
+              "wearing_style": "in_ear",
+              "weight_g": 46,
+              "battery_hours": 24,
+              "noise_cancelling": true,
+              "use_cases": [
+                "commute",
+                "sport",
+                "travel"
+              ],
+              "source": "synthetic demo specifications"
+            },
+            "inventory_evidence": {
+              "endpoint": "/commerce/inventory/def79e94-6884-5143-9878-fbcaaa20429b",
+              "status": 200,
+              "observed_at": "2026-10-17T17:17:21.765516+00:00",
+              "source": "synthetic_merchant_observer",
+              "response": {
+                "product_id": "def79e94-6884-5143-9878-fbcaaa20429b",
+                "on_hand": 24,
+                "reserved": 0,
+                "available": 24,
+                "version": 1
+              },
+              "error": null,
+              "counters_verified": true
+            },
+            "available": 24,
+            "catalog_evidence": {
+              "endpoint": "/commerce/products/def79e94-6884-5143-9878-fbcaaa20429b",
+              "status": 200,
+              "source": "synthetic_merchant_observer",
+              "observed_at": "2026-10-17T17:17:21.773415+00:00",
+              "response": {
+                "product_id": "def79e94-6884-5143-9878-fbcaaa20429b",
+                "version": 1,
+                "published_revision": 1
+              },
+              "error": null
+            },
+            "product_version": 1,
+            "published_revision": 1,
+            "observed_at": "2026-10-17T17:18:45.692598Z"
+          }
+        ],
+        "has_more": false,
+        "next_offset": null,
+        "truncated": false
+      }
+    }
+  ],
+  "catalog": {
+    "4f0e60aa-2bcf-52c7-906f-fa136789e096": {
+      "product_id": "4f0e60aa-2bcf-52c7-906f-fa136789e096",
+      "sku": "PF-DAILY-CUP-01",
+      "name": "随行保温杯",
+      "price_minor": 9900,
+      "currency": "CNY",
+      "category": "daily",
+      "images": [
+        {
+          "asset_id": "d917262c-253d-4dc3-91e9-1d73e3a90696",
+          "alt": "带盖米白色随行保温杯"
+        }
+      ],
+      "description": "适合日常携带的保温杯。",
+      "specifications": {
+        "product_type": null,
+        "wearing_style": null,
+        "weight_g": null,
+        "battery_hours": null,
+        "noise_cancelling": null,
+        "use_cases": [],
+        "source": null
+      },
+      "inventory_evidence": {
+        "endpoint": "/commerce/inventory/4f0e60aa-2bcf-52c7-906f-fa136789e096",
+        "status": 200,
+        "observed_at": "2026-10-17T17:17:21.643890+00:00",
+        "source": "synthetic_merchant_observer",
+        "response": {
+          "product_id": "4f0e60aa-2bcf-52c7-906f-fa136789e096",
+          "on_hand": 22,
+          "reserved": 0,
+          "available": 22,
+          "version": 5
+        },
+        "error": null,
+        "counters_verified": true
+      },
+      "available": 22,
+      "catalog_evidence": {
+        "endpoint": "/commerce/products/4f0e60aa-2bcf-52c7-906f-fa136789e096",
+        "status": 200,
+        "source": "synthetic_merchant_observer",
+        "observed_at": "2026-10-17T17:17:21.657072+00:00",
+        "response": {
+          "product_id": "4f0e60aa-2bcf-52c7-906f-fa136789e096",
+          "version": 1,
+          "published_revision": 1
+        },
+        "error": null
+      },
+      "product_version": 1,
+      "published_revision": 1
+    },
+    "c1a2331e-b635-57f7-bee5-ebfe3d452e86": {
+      "product_id": "c1a2331e-b635-57f7-bee5-ebfe3d452e86",
+      "sku": "PF-DAILY-DIFFUSER-01",
+      "name": "香氛扩香器",
+      "price_minor": 14900,
+      "currency": "CNY",
+      "category": "daily",
+      "images": [
+        {
+          "asset_id": "c6bfda5b-3734-468e-8aef-3f3a9b979d64",
+          "alt": "浅色玻璃瓶与藤条香氛扩香器"
+        }
+      ],
+      "description": "简洁外形的家用扩香器。",
+      "specifications": {
+        "product_type": null,
+        "wearing_style": null,
+        "weight_g": null,
+        "battery_hours": null,
+        "noise_cancelling": null,
+        "use_cases": [],
+        "source": null
+      },
+      "inventory_evidence": {
+        "endpoint": "/commerce/inventory/c1a2331e-b635-57f7-bee5-ebfe3d452e86",
+        "status": 200,
+        "observed_at": "2026-10-17T17:17:21.673707+00:00",
+        "source": "synthetic_merchant_observer",
+        "response": {
+          "product_id": "c1a2331e-b635-57f7-bee5-ebfe3d452e86",
+          "on_hand": 20,
+          "reserved": 0,
+          "available": 20,
+          "version": 5
+        },
+        "error": null,
+        "counters_verified": true
+      },
+      "available": 20,
+      "catalog_evidence": {
+        "endpoint": "/commerce/products/c1a2331e-b635-57f7-bee5-ebfe3d452e86",
+        "status": 200,
+        "source": "synthetic_merchant_observer",
+        "observed_at": "2026-10-17T17:17:21.681739+00:00",
+        "response": {
+          "product_id": "c1a2331e-b635-57f7-bee5-ebfe3d452e86",
+          "version": 1,
+          "published_revision": 1
+        },
+        "error": null
+      },
+      "product_version": 1,
+      "published_revision": 1
+    },
+    "873f8a2c-5bc8-59c6-9a44-54256a47b5c7": {
+      "product_id": "873f8a2c-5bc8-59c6-9a44-54256a47b5c7",
+      "sku": "PF-DAILY-TOTE-01",
+      "name": "帆布收纳包",
+      "price_minor": 11900,
+      "currency": "CNY",
+      "category": "daily",
+      "images": [
+        {
+          "asset_id": "98ebcb48-a06b-4a3b-89f4-bf226cc7f5ed",
+          "alt": "木凳上的原色帆布收纳包"
+        }
+      ],
+      "description": "装下随身小物的帆布包。",
+      "specifications": {
+        "product_type": null,
+        "wearing_style": null,
+        "weight_g": null,
+        "battery_hours": null,
+        "noise_cancelling": null,
+        "use_cases": [],
+        "source": null
+      },
+      "inventory_evidence": {
+        "endpoint": "/commerce/inventory/873f8a2c-5bc8-59c6-9a44-54256a47b5c7",
+        "status": 200,
+        "observed_at": "2026-10-17T17:17:21.696465+00:00",
+        "source": "synthetic_merchant_observer",
+        "response": {
+          "product_id": "873f8a2c-5bc8-59c6-9a44-54256a47b5c7",
+          "on_hand": 24,
+          "reserved": 0,
+          "available": 24,
+          "version": 1
+        },
+        "error": null,
+        "counters_verified": true
+      },
+      "available": 24,
+      "catalog_evidence": {
+        "endpoint": "/commerce/products/873f8a2c-5bc8-59c6-9a44-54256a47b5c7",
+        "status": 200,
+        "source": "synthetic_merchant_observer",
+        "observed_at": "2026-10-17T17:17:21.704364+00:00",
+        "response": {
+          "product_id": "873f8a2c-5bc8-59c6-9a44-54256a47b5c7",
+          "version": 1,
+          "published_revision": 1
+        },
+        "error": null
+      },
+      "product_version": 1,
+      "published_revision": 1
+    },
+    "41644b90-9415-5fd6-a3e2-1bb19435dc25": {
+      "product_id": "41644b90-9415-5fd6-a3e2-1bb19435dc25",
+      "sku": "PF-DAILY-UMBRELLA-01",
+      "name": "折叠雨伞",
+      "price_minor": 7900,
+      "currency": "CNY",
+      "category": "daily",
+      "images": [
+        {
+          "asset_id": "95d258b4-2e5c-4ff7-a82c-e7952d317d18",
+          "alt": "收拢的鼠尾草绿折叠雨伞"
+        }
+      ],
+      "description": "方便收纳的轻巧雨伞。",
+      "specifications": {
+        "product_type": null,
+        "wearing_style": null,
+        "weight_g": null,
+        "battery_hours": null,
+        "noise_cancelling": null,
+        "use_cases": [],
+        "source": null
+      },
+      "inventory_evidence": {
+        "endpoint": "/commerce/inventory/41644b90-9415-5fd6-a3e2-1bb19435dc25",
+        "status": 200,
+        "observed_at": "2026-10-17T17:17:21.719273+00:00",
+        "source": "synthetic_merchant_observer",
+        "response": {
+          "product_id": "41644b90-9415-5fd6-a3e2-1bb19435dc25",
+          "on_hand": 24,
+          "reserved": 0,
+          "available": 24,
+          "version": 3
+        },
+        "error": null,
+        "counters_verified": true
+      },
+      "available": 24,
+      "catalog_evidence": {
+        "endpoint": "/commerce/products/41644b90-9415-5fd6-a3e2-1bb19435dc25",
+        "status": 200,
+        "source": "synthetic_merchant_observer",
+        "observed_at": "2026-10-17T17:17:21.726771+00:00",
+        "response": {
+          "product_id": "41644b90-9415-5fd6-a3e2-1bb19435dc25",
+          "version": 1,
+          "published_revision": 1
+        },
+        "error": null
+      },
+      "product_version": 1,
+      "published_revision": 1
+    },
+    "67e6645c-3737-55af-a030-4d05e431d1a6": {
+      "product_id": "67e6645c-3737-55af-a030-4d05e431d1a6",
+      "sku": "PF-DIG-CHARGER-01",
+      "name": "无线充电支架",
+      "price_minor": 13900,
+      "currency": "CNY",
+      "category": "digital",
+      "images": [
+        {
+          "asset_id": "0a3464aa-0418-42fa-9da1-cb7ad8ddb75c",
+          "alt": "米白色无线充电支架"
+        }
+      ],
+      "description": "为桌面留出清爽空间。",
+      "specifications": {
+        "product_type": null,
+        "wearing_style": null,
+        "weight_g": null,
+        "battery_hours": null,
+        "noise_cancelling": null,
+        "use_cases": [],
+        "source": null
+      },
+      "inventory_evidence": {
+        "endpoint": "/commerce/inventory/67e6645c-3737-55af-a030-4d05e431d1a6",
+        "status": 200,
+        "observed_at": "2026-10-17T17:17:21.743145+00:00",
+        "source": "synthetic_merchant_observer",
+        "response": {
+          "product_id": "67e6645c-3737-55af-a030-4d05e431d1a6",
+          "on_hand": 24,
+          "reserved": 0,
+          "available": 24,
+          "version": 1
+        },
+        "error": null,
+        "counters_verified": true
+      },
+      "available": 24,
+      "catalog_evidence": {
+        "endpoint": "/commerce/products/67e6645c-3737-55af-a030-4d05e431d1a6",
+        "status": 200,
+        "source": "synthetic_merchant_observer",
+        "observed_at": "2026-10-17T17:17:21.751197+00:00",
+        "response": {
+          "product_id": "67e6645c-3737-55af-a030-4d05e431d1a6",
+          "version": 1,
+          "published_revision": 1
+        },
+        "error": null
+      },
+      "product_version": 1,
+      "published_revision": 1
+    },
+    "def79e94-6884-5143-9878-fbcaaa20429b": {
+      "product_id": "def79e94-6884-5143-9878-fbcaaa20429b",
+      "sku": "PF-DIG-HEADPHONES-IN-EAR-01",
+      "name": "随行入耳耳机（合成样品）",
+      "price_minor": 19900,
+      "currency": "CNY",
+      "category": "digital",
+      "images": [
+        {
+          "asset_id": "ad5edc4c-f61f-4030-8a26-ecea1b2c1991",
+          "alt": "白色入耳耳机与充电盒实物照片（合成样品示意图）"
+        }
+      ],
+      "description": "作品集合成入耳耳机样品；降噪、重量和续航为演示规格，适用场景含运动和通勤。",
+      "specifications": {
+        "product_type": "headphones",
+        "wearing_style": "in_ear",
+        "weight_g": 46,
+        "battery_hours": 24,
+        "noise_cancelling": true,
+        "use_cases": [
+          "commute",
+          "sport",
+          "travel"
+        ],
+        "source": "synthetic demo specifications"
+      },
+      "inventory_evidence": {
+        "endpoint": "/commerce/inventory/def79e94-6884-5143-9878-fbcaaa20429b",
+        "status": 200,
+        "observed_at": "2026-10-17T17:17:21.765516+00:00",
+        "source": "synthetic_merchant_observer",
+        "response": {
+          "product_id": "def79e94-6884-5143-9878-fbcaaa20429b",
+          "on_hand": 24,
+          "reserved": 0,
+          "available": 24,
+          "version": 1
+        },
+        "error": null,
+        "counters_verified": true
+      },
+      "available": 24,
+      "catalog_evidence": {
+        "endpoint": "/commerce/products/def79e94-6884-5143-9878-fbcaaa20429b",
+        "status": 200,
+        "source": "synthetic_merchant_observer",
+        "observed_at": "2026-10-17T17:17:21.773415+00:00",
+        "response": {
+          "product_id": "def79e94-6884-5143-9878-fbcaaa20429b",
+          "version": 1,
+          "published_revision": 1
+        },
+        "error": null
+      },
+      "product_version": 1,
+      "published_revision": 1
+    },
+    "6277b01a-f08d-50b6-92f7-e3ccf162b3a0": {
+      "product_id": "6277b01a-f08d-50b6-92f7-e3ccf162b3a0",
+      "sku": "PF-DIG-HEADPHONES-LIGHT-01",
+      "name": "轻行头戴耳机（合成样品）",
+      "price_minor": 24900,
+      "currency": "CNY",
+      "category": "digital",
+      "images": [
+        {
+          "asset_id": "1d91b00f-514f-46c4-a508-78989df6e6f3",
+          "alt": "浅色头戴耳机实物照片（合成样品示意图）"
+        }
+      ],
+      "description": "作品集合成耳机样品；重量和续航为筛选与比较使用的演示规格。",
+      "specifications": {
+        "product_type": "headphones",
+        "wearing_style": "over_ear",
+        "weight_g": 210,
+        "battery_hours": 32,
+        "noise_cancelling": false,
+        "use_cases": [
+          "commute",
+          "office",
+          "travel"
+        ],
+        "source": "synthetic demo specifications"
+      },
+      "inventory_evidence": {
+        "endpoint": "/commerce/inventory/6277b01a-f08d-50b6-92f7-e3ccf162b3a0",
+        "status": 200,
+        "observed_at": "2026-10-17T17:17:21.788701+00:00",
+        "source": "synthetic_merchant_observer",
+        "response": {
+          "product_id": "6277b01a-f08d-50b6-92f7-e3ccf162b3a0",
+          "on_hand": 23,
+          "reserved": 0,
+          "available": 23,
+          "version": 3
+        },
+        "error": null,
+        "counters_verified": true
+      },
+      "available": 23,
+      "catalog_evidence": {
+        "endpoint": "/commerce/products/6277b01a-f08d-50b6-92f7-e3ccf162b3a0",
+        "status": 200,
+        "source": "synthetic_merchant_observer",
+        "observed_at": "2026-10-17T17:17:21.796962+00:00",
+        "response": {
+          "product_id": "6277b01a-f08d-50b6-92f7-e3ccf162b3a0",
+          "version": 1,
+          "published_revision": 1
+        },
+        "error": null
+      },
+      "product_version": 1,
+      "published_revision": 1
+    },
+    "65850e25-7864-5005-9c68-ccfb0ab0b3b4": {
+      "product_id": "65850e25-7864-5005-9c68-ccfb0ab0b3b4",
+      "sku": "PF-DIG-HEADPHONES-TRAVEL-01",
+      "name": "旅途头戴降噪耳机（合成样品）",
+      "price_minor": 34900,
+      "currency": "CNY",
+      "category": "digital",
+      "images": [
+        {
+          "asset_id": "62b0071b-6c61-4399-962c-7a730d0612ce",
+          "alt": "深色头戴耳机实物照片（合成样品示意图）"
+        }
+      ],
+      "description": "作品集合成耳机样品；降噪、重量和续航为演示规格，适用场景含通勤和旅行。",
+      "specifications": {
+        "product_type": "headphones",
+        "wearing_style": "over_ear",
+        "weight_g": 265,
+        "battery_hours": 48,
+        "noise_cancelling": true,
+        "use_cases": [
+          "commute",
+          "office",
+          "travel"
+        ],
+        "source": "synthetic demo specifications"
+      },
+      "inventory_evidence": {
+        "endpoint": "/commerce/inventory/65850e25-7864-5005-9c68-ccfb0ab0b3b4",
+        "status": 200,
+        "observed_at": "2026-10-17T17:17:21.812396+00:00",
+        "source": "synthetic_merchant_observer",
+        "response": {
+          "product_id": "65850e25-7864-5005-9c68-ccfb0ab0b3b4",
+          "on_hand": 24,
+          "reserved": 0,
+          "available": 24,
+          "version": 1
+        },
+        "error": null,
+        "counters_verified": true
+      },
+      "available": 24,
+      "catalog_evidence": {
+        "endpoint": "/commerce/products/65850e25-7864-5005-9c68-ccfb0ab0b3b4",
+        "status": 200,
+        "source": "synthetic_merchant_observer",
+        "observed_at": "2026-10-17T17:17:21.820028+00:00",
+        "response": {
+          "product_id": "65850e25-7864-5005-9c68-ccfb0ab0b3b4",
+          "version": 1,
+          "published_revision": 1
+        },
+        "error": null
+      },
+      "product_version": 1,
+      "published_revision": 1
+    },
+    "2fe8b1fe-54b2-513c-beba-b6a9cccd9346": {
+      "product_id": "2fe8b1fe-54b2-513c-beba-b6a9cccd9346",
+      "sku": "PF-DIG-KEYBOARD-01",
+      "name": "桌面机械键盘",
+      "price_minor": 39900,
+      "currency": "CNY",
+      "category": "digital",
+      "images": [
+        {
+          "asset_id": "bc9b0e79-8944-4385-b0c2-19544211156b",
+          "alt": "米白色与鼠尾草绿机械键盘"
+        }
+      ],
+      "description": "适合桌面工作与书写的键盘。",
+      "specifications": {
+        "product_type": null,
+        "wearing_style": null,
+        "weight_g": null,
+        "battery_hours": null,
+        "noise_cancelling": null,
+        "use_cases": [],
+        "source": null
+      },
+      "inventory_evidence": {
+        "endpoint": "/commerce/inventory/2fe8b1fe-54b2-513c-beba-b6a9cccd9346",
+        "status": 200,
+        "observed_at": "2026-10-17T17:17:21.834511+00:00",
+        "source": "synthetic_merchant_observer",
+        "response": {
+          "product_id": "2fe8b1fe-54b2-513c-beba-b6a9cccd9346",
+          "on_hand": 24,
+          "reserved": 0,
+          "available": 24,
+          "version": 1
+        },
+        "error": null,
+        "counters_verified": true
+      },
+      "available": 24,
+      "catalog_evidence": {
+        "endpoint": "/commerce/products/2fe8b1fe-54b2-513c-beba-b6a9cccd9346",
+        "status": 200,
+        "source": "synthetic_merchant_observer",
+        "observed_at": "2026-10-17T17:17:21.842661+00:00",
+        "response": {
+          "product_id": "2fe8b1fe-54b2-513c-beba-b6a9cccd9346",
+          "version": 1,
+          "published_revision": 1
+        },
+        "error": null
+      },
+      "product_version": 1,
+      "published_revision": 1
+    },
+    "d3bc6907-770a-5eed-853f-35a0974c2204": {
+      "product_id": "d3bc6907-770a-5eed-853f-35a0974c2204",
+      "sku": "PF-DIG-SPEAKER-01",
+      "name": "便携蓝牙音箱",
+      "price_minor": 21900,
+      "currency": "CNY",
+      "category": "digital",
+      "images": [
+        {
+          "asset_id": "bedc065f-4476-4230-8744-2fb74ba9f235",
+          "alt": "深灰色便携蓝牙音箱"
+        }
+      ],
+      "description": "轻巧随行的无线音箱。",
+      "specifications": {
+        "product_type": null,
+        "wearing_style": null,
+        "weight_g": null,
+        "battery_hours": null,
+        "noise_cancelling": null,
+        "use_cases": [],
+        "source": null
+      },
+      "inventory_evidence": {
+        "endpoint": "/commerce/inventory/d3bc6907-770a-5eed-853f-35a0974c2204",
+        "status": 200,
+        "observed_at": "2026-10-17T17:17:21.857252+00:00",
+        "source": "synthetic_merchant_observer",
+        "response": {
+          "product_id": "d3bc6907-770a-5eed-853f-35a0974c2204",
+          "on_hand": 24,
+          "reserved": 0,
+          "available": 24,
+          "version": 1
+        },
+        "error": null,
+        "counters_verified": true
+      },
+      "available": 24,
+      "catalog_evidence": {
+        "endpoint": "/commerce/products/d3bc6907-770a-5eed-853f-35a0974c2204",
+        "status": 200,
+        "source": "synthetic_merchant_observer",
+        "observed_at": "2026-10-17T17:17:21.864800+00:00",
+        "response": {
+          "product_id": "d3bc6907-770a-5eed-853f-35a0974c2204",
+          "version": 1,
+          "published_revision": 1
+        },
+        "error": null
+      },
+      "product_version": 1,
+      "published_revision": 1
+    },
+    "691d8d26-0219-56a4-a2af-1b36d7f10ad8": {
+      "product_id": "691d8d26-0219-56a4-a2af-1b36d7f10ad8",
+      "sku": "PF-HOME-CUSHION-01",
+      "name": "亚麻靠枕",
+      "price_minor": 8900,
+      "currency": "CNY",
+      "category": "home",
+      "images": [
+        {
+          "asset_id": "b0c3f754-5ace-4946-a0c4-2056d56916ec",
+          "alt": "沙发上的原色亚麻靠枕"
+        }
+      ],
+      "description": "自然触感的居家靠枕。",
+      "specifications": {
+        "product_type": null,
+        "wearing_style": null,
+        "weight_g": null,
+        "battery_hours": null,
+        "noise_cancelling": null,
+        "use_cases": [],
+        "source": null
+      },
+      "inventory_evidence": {
+        "endpoint": "/commerce/inventory/691d8d26-0219-56a4-a2af-1b36d7f10ad8",
+        "status": 200,
+        "observed_at": "2026-10-17T17:17:21.880217+00:00",
+        "source": "synthetic_merchant_observer",
+        "response": {
+          "product_id": "691d8d26-0219-56a4-a2af-1b36d7f10ad8",
+          "on_hand": 24,
+          "reserved": 0,
+          "available": 24,
+          "version": 1
+        },
+        "error": null,
+        "counters_verified": true
+      },
+      "available": 24,
+      "catalog_evidence": {
+        "endpoint": "/commerce/products/691d8d26-0219-56a4-a2af-1b36d7f10ad8",
+        "status": 200,
+        "source": "synthetic_merchant_observer",
+        "observed_at": "2026-10-17T17:17:21.888593+00:00",
+        "response": {
+          "product_id": "691d8d26-0219-56a4-a2af-1b36d7f10ad8",
+          "version": 1,
+          "published_revision": 1
+        },
+        "error": null
+      },
+      "product_version": 1,
+      "published_revision": 1
+    },
+    "71568b0f-d6ad-5bcb-bd25-69d6a5128ba4": {
+      "product_id": "71568b0f-d6ad-5bcb-bd25-69d6a5128ba4",
+      "sku": "PF-HOME-LAMP-01",
+      "name": "暖光阅读台灯",
+      "price_minor": 18900,
+      "currency": "CNY",
+      "category": "home",
+      "images": [
+        {
+          "asset_id": "6af9aea6-1ff3-448c-85da-45fe4f1088ec",
+          "alt": "亮着暖光的米白色阅读台灯"
+        }
+      ],
+      "description": "柔和光线陪伴阅读。",
+      "specifications": {
+        "product_type": null,
+        "wearing_style": null,
+        "weight_g": null,
+        "battery_hours": null,
+        "noise_cancelling": null,
+        "use_cases": [],
+        "source": null
+      },
+      "inventory_evidence": {
+        "endpoint": "/commerce/inventory/71568b0f-d6ad-5bcb-bd25-69d6a5128ba4",
+        "status": 200,
+        "observed_at": "2026-10-17T17:17:21.906202+00:00",
+        "source": "synthetic_merchant_observer",
+        "response": {
+          "product_id": "71568b0f-d6ad-5bcb-bd25-69d6a5128ba4",
+          "on_hand": 24,
+          "reserved": 0,
+          "available": 24,
+          "version": 1
+        },
+        "error": null,
+        "counters_verified": true
+      },
+      "available": 24,
+      "catalog_evidence": {
+        "endpoint": "/commerce/products/71568b0f-d6ad-5bcb-bd25-69d6a5128ba4",
+        "status": 200,
+        "source": "synthetic_merchant_observer",
+        "observed_at": "2026-10-17T17:17:21.915772+00:00",
+        "response": {
+          "product_id": "71568b0f-d6ad-5bcb-bd25-69d6a5128ba4",
+          "version": 1,
+          "published_revision": 1
+        },
+        "error": null
+      },
+      "product_version": 1,
+      "published_revision": 1
+    },
+    "59d1bf1a-096e-5965-ac1f-fca3dbc903fc": {
+      "product_id": "59d1bf1a-096e-5965-ac1f-fca3dbc903fc",
+      "sku": "PF-HOME-TABLE-01",
+      "name": "木质边几",
+      "price_minor": 49900,
+      "currency": "CNY",
+      "category": "home",
+      "images": [
+        {
+          "asset_id": "8dafb7e5-cd47-4638-b234-3fe87cb89868",
+          "alt": "浅橡木圆形边几"
+        }
+      ],
+      "description": "可放在沙发一侧的木质边几。",
+      "specifications": {
+        "product_type": null,
+        "wearing_style": null,
+        "weight_g": null,
+        "battery_hours": null,
+        "noise_cancelling": null,
+        "use_cases": [],
+        "source": null
+      },
+      "inventory_evidence": {
+        "endpoint": "/commerce/inventory/59d1bf1a-096e-5965-ac1f-fca3dbc903fc",
+        "status": 200,
+        "observed_at": "2026-10-17T17:17:21.932626+00:00",
+        "source": "synthetic_merchant_observer",
+        "response": {
+          "product_id": "59d1bf1a-096e-5965-ac1f-fca3dbc903fc",
+          "on_hand": 24,
+          "reserved": 0,
+          "available": 24,
+          "version": 1
+        },
+        "error": null,
+        "counters_verified": true
+      },
+      "available": 24,
+      "catalog_evidence": {
+        "endpoint": "/commerce/products/59d1bf1a-096e-5965-ac1f-fca3dbc903fc",
+        "status": 200,
+        "source": "synthetic_merchant_observer",
+        "observed_at": "2026-10-17T17:17:21.941118+00:00",
+        "response": {
+          "product_id": "59d1bf1a-096e-5965-ac1f-fca3dbc903fc",
+          "version": 1,
+          "published_revision": 1
+        },
+        "error": null
+      },
+      "product_version": 1,
+      "published_revision": 1
+    },
+    "1c8147e7-549c-5dd8-b250-7a50b9520995": {
+      "product_id": "1c8147e7-549c-5dd8-b250-7a50b9520995",
+      "sku": "PF-HOME-VASE-01",
+      "name": "陶瓷花瓶",
+      "price_minor": 12900,
+      "currency": "CNY",
+      "category": "home",
+      "images": [
+        {
+          "asset_id": "7a12c226-2f13-4750-8431-9387831cec81",
+          "alt": "木桌上的浅色陶瓷花瓶"
+        }
+      ],
+      "description": "适合单枝花材的陶瓷花瓶。",
+      "specifications": {
+        "product_type": null,
+        "wearing_style": null,
+        "weight_g": null,
+        "battery_hours": null,
+        "noise_cancelling": null,
+        "use_cases": [],
+        "source": null
+      },
+      "inventory_evidence": {
+        "endpoint": "/commerce/inventory/1c8147e7-549c-5dd8-b250-7a50b9520995",
+        "status": 200,
+        "observed_at": "2026-10-17T17:17:21.957696+00:00",
+        "source": "synthetic_merchant_observer",
+        "response": {
+          "product_id": "1c8147e7-549c-5dd8-b250-7a50b9520995",
+          "on_hand": 24,
+          "reserved": 0,
+          "available": 24,
+          "version": 1
+        },
+        "error": null,
+        "counters_verified": true
+      },
+      "available": 24,
+      "catalog_evidence": {
+        "endpoint": "/commerce/products/1c8147e7-549c-5dd8-b250-7a50b9520995",
+        "status": 200,
+        "source": "synthetic_merchant_observer",
+        "observed_at": "2026-10-17T17:17:21.965109+00:00",
+        "response": {
+          "product_id": "1c8147e7-549c-5dd8-b250-7a50b9520995",
+          "version": 1,
+          "published_revision": 1
+        },
+        "error": null
+      },
+      "product_version": 1,
+      "published_revision": 1
+    },
+    "e3000000-0000-4000-8000-000000000001": {
+      "product_id": "e3000000-0000-4000-8000-000000000001",
+      "sku": "QL-ANC-01",
+      "name": "青岚降噪耳机",
+      "price_minor": 32900,
+      "currency": "CNY",
+      "category": "digital",
+      "images": [
+        {
+          "asset_id": "6d7d1ae7-23a3-48ee-aaf5-93e0c084e75c",
+          "alt": "鼠尾草绿头戴式降噪耳机商品图"
+        }
+      ],
+      "description": "用于演示 Agent 查询、购物车提案和受控写入的稳定合成商品。",
+      "specifications": {
+        "product_type": null,
+        "wearing_style": null,
+        "weight_g": null,
+        "battery_hours": null,
+        "noise_cancelling": null,
+        "use_cases": [],
+        "source": null
+      },
+      "inventory_evidence": {
+        "endpoint": "/commerce/inventory/e3000000-0000-4000-8000-000000000001",
+        "status": 200,
+        "observed_at": "2026-10-17T17:17:21.978775+00:00",
+        "source": "synthetic_merchant_observer",
+        "response": {
+          "product_id": "e3000000-0000-4000-8000-000000000001",
+          "on_hand": 14,
+          "reserved": 0,
+          "available": 14,
+          "version": 25
+        },
+        "error": null,
+        "counters_verified": true
+      },
+      "available": 14,
+      "catalog_evidence": {
+        "endpoint": "/commerce/products/e3000000-0000-4000-8000-000000000001",
+        "status": 200,
+        "source": "synthetic_merchant_observer",
+        "observed_at": "2026-10-17T17:17:21.987063+00:00",
+        "response": {
+          "product_id": "e3000000-0000-4000-8000-000000000001",
+          "version": 21,
+          "published_revision": 12
+        },
+        "error": null
+      },
+      "product_version": 21,
+      "published_revision": 12
+    }
+  }
+}

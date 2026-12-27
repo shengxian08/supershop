@@ -1,0 +1,9 @@
+# Optional server-only configuration. Include explicitly for real-model Demo mode.
+services:
+  app-demo:
+    environment:
+      ECOMMERCE_AGENT_DEMO_PROVIDER: openai
+      ECOMMERCE_AGENT_OPENAI_API_KEY: ${ECOMMERCE_AGENT_OPENAI_API_KEY:?OpenAI Demo requires a server-side key.}
+      ECOMMERCE_AGENT_OPENAI_MODEL: ${ECOMMERCE_AGENT_OPENAI_MODEL:?OpenAI Demo requires a model.}
+      ECOMMERCE_AGENT_AGENT_TENANT_DAILY_TOKENS: ${ECOMMERCE_AGENT_AGENT_TENANT_DAILY_TOKENS:-100000000}
+      ECOMMERCE_AGENT_AGENT_OWNER_DAILY_TOKENS: ${ECOMMERCE_AGENT_AGENT_OWNER_DAILY_TOKENS:-30000000}

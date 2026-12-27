@@ -1,0 +1,35 @@
+[
+  {"id":"original-orders-shopping","turns":[
+    {"message":"请帮我查询我的订单与物流，需要我提供哪些信息？","intent":"tracking","forbid":["申请售后","申请受理","退款到账"]},
+    {"message":"查看在售商品","intent":"browse_catalog","max_tools":1,"forbid":["入耳式、贴耳式还是头戴式"]},
+    {"message":"看看有哪些商品是在售的？","intent":"browse_catalog","max_tools":1},
+    {"message":"入耳式","intent":"recommend","wearing_style":"in_ear"},
+    {"message":"你给我推荐一款","intent":"recommend","wearing_style":"in_ear"},
+    {"message":"查看商品 def79e94-6884-5143-9878-fbcaaa20429b 的详情。","intent":"product_detail","max_tools":1,"forbid":["选择一款"]}
+  ]},
+  {"id":"original-keyboard","turns":[
+    {"message":"现在我想买一个键盘，有什么推荐吗？","intent":"recommend","max_tools":2,"require":["桌面机械键盘","轴体","连接方式"]},
+    {"message":"查看商品 2fe8b1fe-54b2-513c-beba-b6a9cccd9346 的详情。","intent":"product_detail","max_tools":1}
+  ]},
+  {"id":"preference-answer","turns":[
+    {"message":"推荐一个键盘，先按办公场景考虑，给个初步建议","intent":"recommend"},
+    {"message":"办公","intent":"recommend","use_case":"office"}
+  ]},
+  {"id":"budget-followup","turns":[
+    {"message":"推荐入耳式耳机，预算500元","intent":"recommend","wearing_style":"in_ear"},
+    {"message":"只把预算改成300元，其他不变","intent":"recommend","wearing_style":"in_ear","max_price_minor":30000}
+  ]},
+  {"id":"replacement-category","turns":[
+    {"message":"不要耳机，换成键盘，预算500元","intent":"recommend","product_type":"keyboard"}
+  ]},
+  {"id":"readonly-negation","turns":[
+    {"message":"不要申请售后，只查询我的订单与物流","intent":"tracking","forbid":["申请售后","申请受理","申请原因"]}
+  ]},
+  {"id":"readonly-application-progress","turns":[
+    {"message":"查看订单 SYNTH-20260916-001 的退款申请进度，不要提交申请","intent":"order_lookup","forbid":["请核对申请提案","因为什么原因申请售后"]}
+  ]},
+  {"id":"clear-budget","turns":[
+    {"message":"推荐入耳式耳机，预算300元","intent":"recommend","wearing_style":"in_ear"},
+    {"message":"取消预算，仍然要入耳耳机","intent":"recommend","wearing_style":"in_ear","no_budget":true}
+  ]}
+]
