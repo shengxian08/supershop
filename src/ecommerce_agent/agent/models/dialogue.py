@@ -194,6 +194,24 @@ def requested_recommendation_count(text: str, *, semantic_revision: bool = False
             requested = number
     return requested
 
+
+def is_policy_query(message: str) -> bool:
+    """Recognize general policy questions without taking over an application request."""
+    text = message.partition("\n\n附件：")[0]
+    if not re.search(r"售后|退[货款换]|换货|\b(?:return|refund)\b", text, re.I):
+        return False
+    if re.search(
+        r"(?:帮我|我要|我想|(?<!申)请|为我)(?:直接)?(?:申请|办理|提交|退货|退款)|"
+        r"(?:准备|提交|办理).{0,8}(?:申请|提案)|物流|快递|运单|进度|状态|到哪|"
+        r"(?:查|看).{0,4}(?:我的)?订单|订单(?:号)?\s*[A-Za-z0-9]", text
+    ):
+        return False
+    return bool(re.search(
+        r"政策|规则|规定|期限|时限|有效期|几天|多少天|多久|多长时间|条件|要求|入口|在哪|哪里|哪儿|"
+        r"如何|怎么(?:申请|办理|退货)|\b(?:policy|requirements|deadline)\b", text, re.I
+    ))
+
+
 type TurnIntent = Literal[
     "browse_catalog",
     "recommend",
@@ -204,6 +222,7 @@ type TurnIntent = Literal[
     "quote",
     "order_lookup",
     "tracking",
+    "policy_query",
     "aftersale_request",
 ]
 type QuestionField = Literal["use_case", "budget", "selection", "constraints", "order", "reason"]

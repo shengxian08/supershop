@@ -18,6 +18,7 @@ from ecommerce_agent.agent.models.contracts import (
     ToolResultMessage,
     UserMessage,
 )
+from ecommerce_agent.agent.models.dialogue import is_policy_query
 from ecommerce_agent.agent.models.references import SessionReferences
 from ecommerce_agent.commerce.shopping import ProductFact, ProductFilter
 from ecommerce_agent.portfolio.fixtures import (
@@ -264,6 +265,7 @@ def task_demo(request: ModelRequest) -> ModelResponse | None:
         return None
     users = [m for m in request.messages if isinstance(m, UserMessage)]
     prompt = users[-1].content if users else ""
+    policy_only = mode == "aftersales" and is_policy_query(prompt)
     current_start = max(
         (index for index, m in enumerate(request.messages) if isinstance(m, UserMessage)),
         default=-1,
@@ -306,6 +308,7 @@ def task_demo(request: ModelRequest) -> ModelResponse | None:
             content=json.dumps(
                 {
                     "outcome": outcome,
+                    **({"intent": "policy_query"} if policy_only else {}),
                     "content": text,
                     "facts": list(facts)[:40],
                     "constraints": constraints or {},
@@ -711,6 +714,19 @@ def task_demo(request: ModelRequest) -> ModelResponse | None:
                 },
             )
         return answer(draft, facts=facts)
+
+    if policy_only:
+        policy = latest("search_policy")
+        if policy is None:
+            return call("search_policy", {"query": "退货 returns 售后", "limit": 3})
+        policy_facts = [
+            fact
+            for index, _ in enumerate(data(policy).get("items", [])[:3])
+            for fact in claims(policy, ("title", "source", "version", "text"), f"items.{index}.")
+        ]
+        if not policy_facts:
+            return answer("未查到相关政策。", outcome="unknown")
+        return answer("请参阅本次查询到的政策原文。", facts=policy_facts)
 
     number = re.search(
         r"(?:订单|\border)\s*(?:号)?\s*[:：#]?\s*([A-Za-z0-9_-]{1,64})", prompt, re.I

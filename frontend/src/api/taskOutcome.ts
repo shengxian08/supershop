@@ -1,4 +1,5 @@
-export type TurnIntent = 'browse_catalog' | 'recommend' | 'explain_recommendation' | 'revise_recommendation' | 'product_detail' | 'compare' | 'quote' | 'order_lookup' | 'tracking' | 'aftersale_request'
+const turnIntents = ['browse_catalog', 'recommend', 'explain_recommendation', 'revise_recommendation', 'product_detail', 'compare', 'quote', 'order_lookup', 'tracking', 'policy_query', 'aftersale_request'] as const
+export type TurnIntent = typeof turnIntents[number]
 export type TaskMode = 'shopping' | 'merchant_ops' | 'aftersales'
 export type TaskFact = { tool_call_id: string; tool_name: string; path: string; value: string | number | boolean;
   observed_at: string | null; label?: string | null; display_value?: string | null; subject?: string | null }
@@ -35,8 +36,7 @@ export function parseTaskOutcome(v: unknown): TaskOutcome {
   const clarifications = d.clarification_fields ?? []
   if (!Array.isArray(clarifications) || clarifications.length > 8) return fail()
   if (draft !== null && d.task_mode !== 'merchant_ops') return fail()
-  const intents = ['browse_catalog', 'recommend', 'explain_recommendation', 'revise_recommendation', 'product_detail', 'compare', 'quote', 'order_lookup', 'tracking', 'aftersale_request']
-  const intent = d.intent == null ? null : typeof d.intent === 'string' && intents.includes(d.intent) ? d.intent as TurnIntent : fail()
+  const intent = d.intent == null ? null : turnIntents.find(value => value === d.intent) ?? fail()
   const recommended = optionalText(d.recommended_product_id, 36)
   if (recommended && !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(recommended)) return fail()
   const reasons = d.recommendation_reasons ?? []

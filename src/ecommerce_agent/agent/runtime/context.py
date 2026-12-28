@@ -81,7 +81,8 @@ DIALOGUE_INSTRUCTIONS = (
     "用户明确条件必须保留，不能为了增加候选而放宽；旧商品缺少规格不代表不在售。"
     "推荐键盘等品类使用公开名称query检索；仅明确的规格要求使用硬条件。"
     "同一轮不要重复读取等价结果或换语言重搜，足够回答时立即结束。"
-    "订单查询与物流查询只读，只有明确申请售后才收集申请原因、查询政策及准备提案。"
+    "订单、物流与政策查询只读，纯政策问题直接查政策原文。"
+    "只有明确申请售后才收集申请原因及准备提案。"
     "订单查询按用户完整语义在本次本人订单摘要中核对商品、订单号、时间及状态条件；"
     "查询所有匹配订单的当前物流，无需为只读查询先选一笔，不展示不相关订单。"
     "工具参数可附dialogue={intent,updates,evidence}，每项条件增量需给出当前用户原文片段。"
@@ -481,6 +482,8 @@ class ContextBuilder:
                     }
                 enriched.append(tool.model_copy(update={"input_schema": to_json_object(schema)}))
             tools = tuple(enriched)
+            if state.dialogue.intent == "policy_query":
+                tools = tuple(t for t in tools if t.name == "search_policy")
             if (
                 state.dialogue.intent == "product_detail"
                 and (not state.dialogue.semantic_authority or state.dialogue.semantic_confirmed)

@@ -21,11 +21,13 @@ _AFTERSALES = re.compile(
     re.IGNORECASE,
 )
 _MERCHANT = re.compile(
+    r"店铺数据|待发货|库存偏低|补货|调价|经营|优先处理|"
     r"商品文案|店铺.*文案|营销文案|商品.*发布|修改商品|运营概览|上架|下架|改价|草稿修改|商品草稿|草稿商品|"
     r"商品.*草稿.*提案|商品.*修改.*提案|"
     r"\bmerchant\b|\bcatalog\b|marketing copy",
     re.IGNORECASE,
 )
+_PERSONAL_ORDER = re.compile(r"我的订单|本人订单|我买的|我购买的|my order|my purchase", re.I)
 _SHOPPING = re.compile(
     r"选购|挑选|推荐|比较|对比|预算|购物车|商品|详情|报价|耳机|音箱|台灯|键盘|"
     r"买什么|多少钱|现货|库存|"
@@ -67,6 +69,8 @@ def resolve_task_mode(
         # guarded proposal flow; discovery still grants no merchant permission.
         return None
     if _MERCHANT.search(message):
+        if re.search(r"待发货|优先处理", message) and _PERSONAL_ORDER.search(message):
+            return "aftersales"
         return "merchant_ops"
     if _AFTERSALES.search(message):
         return "aftersales"
@@ -154,7 +158,7 @@ def resolve_context_task_mode(
             "payment-reviews",
         }
         and _AFTERSALES.search(routing_message)
-        and not re.search(r"我的订单|本人订单|我买的|我购买的|my order|my purchase", message, re.I)
+        and not _PERSONAL_ORDER.search(message)
     ):
         return "merchant_ops"
     if explicit is not None or parse_purchase_intent(message) is not None:

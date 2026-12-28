@@ -14,6 +14,7 @@ from ecommerce_agent.agent.models.dialogue import (
     RevisionMode,
     RevisionTarget,
     TurnIntent,
+    is_policy_query,
     replacement_reference,
     requested_recommendation_count,
 )
@@ -1190,6 +1191,8 @@ class DialogueDecision:
                 return "product_detail"
             return "recommend"
         if self.mode == "aftersales":
+            if is_policy_query(text):
+                return "policy_query"
             if self.allow_aftersale_preparation is False:
                 return (
                     "tracking"
@@ -1211,7 +1214,8 @@ class DialogueDecision:
                 return "tracking"
             if "订单" in text:
                 return "order_lookup"
-            return references_intent(self.references) or "aftersale_request"
+            previous = references_intent(self.references)
+            return previous if previous and previous != "policy_query" else "aftersale_request"
         return None
 
     def _user_changes(self) -> None:
@@ -1484,7 +1488,7 @@ class DialogueDecision:
                     else set()
                 )
                 if self.mode == "shopping"
-                else {"order_lookup", "tracking", "aftersale_request"}
+                else {"order_lookup", "tracking", "policy_query", "aftersale_request"}
             )
             if metadata.intent not in valid:
                 raise ValueError("Dialogue intent outside this task")
@@ -1516,7 +1520,8 @@ class DialogueDecision:
                 or intent_evidence not in self.message
             ):
                 raise ValueError("Intent evidence must quote the current user")
-            if (self.mode == "aftersales" and metadata.intent in {"order_lookup", "tracking"}
+            if (self.mode == "aftersales"
+                    and metadata.intent in {"order_lookup", "tracking", "policy_query"}
                     and (intent_evidence is not None
                          or metadata.evidence_source == "current_user_message")) or (
                 not self.shopping_v2 and explicit is None
@@ -1693,7 +1698,7 @@ class DialogueDecision:
     def accept_answer_intent(self, value: object) -> None:
         """Let a final semantic answer refine an implicit read goal, never explicit limits."""
         if (self.mode == "aftersales" and isinstance(value, str)
-                and value in {"order_lookup", "tracking"}):
+                and value in {"order_lookup", "tracking", "policy_query"}):
             self.validate_metadata({"intent": value, "evidence_source": "current_user_message"})
             return
         if not self.shopping_v2 or not isinstance(value, str):

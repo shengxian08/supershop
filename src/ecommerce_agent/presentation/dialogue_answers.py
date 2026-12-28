@@ -72,6 +72,45 @@ def _products(
     return products
 
 
+def policy_rows(observations: list[ToolSuccess]) -> dict[tuple[str, str], Mapping[str, object]]:
+    """Index quotable policies by their original call and array position."""
+    rows: dict[tuple[str, str], Mapping[str, object]] = {}
+    for result in observations:
+        if result.tool_name != "search_policy" or not isinstance(result.output, Mapping):
+            continue
+        items = result.output.get("items")
+        if not isinstance(items, (tuple, list)):
+            continue
+        for index, row in enumerate(items):
+            if not isinstance(row, Mapping):
+                continue
+            text = row.get("text")
+            if isinstance(text, str) and text.strip():
+                rows[result.tool_call_id, f"items.{index}"] = row
+    return rows
+
+
+def _policy_answer(facts: list[TaskFact], observations: list[ToolSuccess]) -> tuple[str, str]:
+    # A verified citation selects a row, even when the text exceeds the scalar fact limit.
+    cited = {(f.tool_call_id, f.path.rpartition(".")[0]) for f in facts}
+    lines = []
+    for key, row in policy_rows(observations).items():
+        if key not in cited:
+            continue
+        title = _plain(str(row.get("title") or "售后政策"))
+        version = f"（第 {row['version']} 版）" if type(row.get("version")) is int else ""
+        source = f" 来源：{_plain(str(row['source']))}" if row.get("source") else ""
+        text = str(row["text"])
+        quote = _plain(text)
+        if len(quote) < len(text):
+            quote += "…"
+        lines.append(f"《{title}》{version}{source}\n“{quote}”")
+    if not lines:
+        missing = "本次未取得可引用的政策原文，暂时无法确认相关规定。"
+        return missing, missing
+    return "\n\n".join(lines), "以下为本次查询到的政策原文。"
+
+
 def compose_dialogue_answer(
     intent: TurnIntent,
     facts: list[TaskFact],
@@ -84,6 +123,9 @@ def compose_dialogue_answer(
     user_message: str = "",
     order_query_failed: bool = False,
 ) -> tuple[str, str, UUID | None, tuple[str, ...]]:
+    if intent == "policy_query":
+        text, summary = _policy_answer(facts, observations)
+        return text, summary, None, ()
     if intent in {"order_lookup", "tracking"}:
         text, summary = compose_order_query(facts, observations, failed=order_query_failed)
         return text, summary, None, ()

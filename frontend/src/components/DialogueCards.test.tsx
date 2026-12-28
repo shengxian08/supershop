@@ -31,6 +31,13 @@ describe('intent-aware customer dialogue cards', () => {
     expect(within(card).getByText('当前售价：299 元')).toBeVisible()
     expect(within(card).getByText(/暂按.*办公/)).toBeVisible()
   })
+  it('accepts a policy query without attaching application instructions', () => {
+    render(<TaskOutcomeCard data={parseTaskOutcome({ ...customerTaskData,
+      task_mode: 'aftersales', intent: 'policy_query',
+    })} />)
+    expect(screen.getByText('政策查询结果')).toBeVisible()
+    expect(screen.queryByText(/确认后才会提交申请/)).not.toBeInTheDocument()
+  })
   it('does not attach application warnings to an order lookup outcome', () => {
     render(<ResultCards presentation={parsePresentation(taskSnapshot('agent_task', { ...customerTaskData,
       task_mode: 'aftersales', intent: 'order_lookup',

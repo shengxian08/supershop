@@ -12,6 +12,15 @@ const normalizePath = (path: string) => path.replace(/\[(\d+)\]/g, '.$1')
 const fieldKey = (path: string) => normalizePath(path).split('.').at(-1) ?? ''
 const implementationFields = new Set(['product_version', 'published_revision', 'version'])
 
+function resultTitle({ task_mode, intent }: TaskOutcome) {
+  if (task_mode === 'shopping') return '选购查询结果'
+  if (task_mode === 'merchant_ops') return '商品与经营结果'
+  if (intent === 'tracking') return '物流查询结果'
+  if (intent === 'order_lookup') return '订单查询结果'
+  if (intent === 'policy_query') return '政策查询结果'
+  return '售后查询结果'
+}
+
 function factCurrency(fact: TaskFact, facts: TaskFact[]): string | null {
   const path = normalizePath(fact.path), prefix = path.includes('.') ? path.slice(0, path.lastIndexOf('.') + 1) : ''
   const currencyFact = facts.find(candidate => candidate.tool_call_id === fact.tool_call_id
@@ -55,7 +64,7 @@ export function TaskOutcomeCard({ data, catalogCompletion, dispatchCompletion }:
   })
   const missingFields = [...new Set((data.clarification_fields ?? []).map(field => clarificationLabels[field] ?? '相关信息'))]
   return <section className="result-card task-outcome-card" data-result-kind="agent_task" aria-label="任务核查结果">
-    <div className="result-heading"><h3>{data.task_mode === 'shopping' ? '选购查询结果' : data.task_mode === 'aftersales' ? data.intent === 'tracking' ? '物流查询结果' : data.intent === 'order_lookup' ? '订单查询结果' : '售后查询结果' : '商品与经营结果'}</h3><span className={`state-pill ${data.outcome === 'verified' ? '' : 'state-warning'}`}>{outcomeLabels[data.outcome]}</span></div>
+    <div className="result-heading"><h3>{resultTitle(data)}</h3><span className={`state-pill ${data.outcome === 'verified' ? '' : 'state-warning'}`}>{outcomeLabels[data.outcome]}</span></div>
     {data.summary && <div className="task-summary"><AssistantAnswer content={data.summary} /></div>}
     {!!data.recommended_product_id && !!data.recommendation_reasons?.length && <div className="task-recommendation"><h4>推荐依据</h4><ul>{data.recommendation_reasons.map((reason, index) => <li key={index}>{reason}</li>)}</ul></div>}
     {data.assumptions?.use_case && <p className="card-note">暂按{data.assumptions.use_case === 'office' ? '办公' : '游戏'}场景考虑，你可以调整；这不是已确认的需求。</p>}

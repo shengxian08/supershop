@@ -16,6 +16,7 @@ from ecommerce_agent.agent.models.dialogue import (
     _PRODUCT_ORDINAL,
     _RELATIVE_PRODUCT_ORDINAL,
     bounded_product_position,
+    is_policy_query,
 )
 from ecommerce_agent.agent.models.interaction import (
     EntityKind,
@@ -427,7 +428,9 @@ class InteractionDecision:
                     )
         # Batch authority is granted only after the owned dispatch context and
         # current amendment are checked below, never by general keyword discovery.
-        self._requested_mutations = self._authorized_mutations() - {BATCH_TOOL}
+        policy_only = mode == "aftersales" and is_policy_query(message)
+        if not policy_only:
+            self._requested_mutations = self._authorized_mutations() - {BATCH_TOOL}
         self._conditional_goal = (workflow_goal or message).partition("\n\n附件：")[0]
         self._conditional = bool(
             re.search(r"如果|假如|只有.{0,20}才|等.{0,16}(?:成功|完成)后", self._conditional_goal)
@@ -442,7 +445,7 @@ class InteractionDecision:
         self._read_goal_evidence: tuple[tuple[WorkflowKind, str], ...] = ()
         self._read_call_goals: dict[str, str] = {}
         self.dispatch: DispatchDecision | None = None
-        if not self.semantic_read_authority:
+        if not self.semantic_read_authority and not policy_only:
             self._discover()
         dispatch_preparation_allowed = self._dispatch_preparation_allowed()
         if synthetic_dispatch and (

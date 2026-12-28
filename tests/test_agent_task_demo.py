@@ -499,6 +499,27 @@ async def test_no_match_does_not_invent_a_quote_or_recommendation() -> None:
 
 
 @pytest.mark.asyncio
+@pytest.mark.parametrize("prompt", [
+    "签收后几天内可以退货？", "请问退货需要满足什么条件？", "在哪里申请退货？",
+])
+async def test_policy_query_quotes_current_policy_without_selecting_an_order(prompt: str) -> None:
+    result = await natural(prompt, mode="售后")
+    assert isinstance(result, ModelToolCall) and result.request.name == "search_policy"
+    policy = {
+        "title": "退货规则", "source": "服务中心", "version": 3,
+        "text": "签收后七天内，商品完好可从订单详情申请退货。",
+    }
+    observed = observation("search_policy", {"items": [policy]})
+    result = await natural(prompt, mode="售后", observations=(observed,))
+    assert isinstance(result, ModelAnswer)
+    text, block = verify_task_answer("aftersales", result.content, (observed.result,))
+    assert block.data.intent == "policy_query" and block.data.outcome == "verified"
+    assert not block.data.clarification_fields
+    assert all(str(value) in text for value in policy.values())
+    assert "确认" not in text and "请选择" not in text
+
+
+@pytest.mark.asyncio
 async def test_aftersales_without_order_lists_owned_orders_then_requests_selection() -> None:
     result = await natural("帮我退货，商品损坏", mode="售后")
     assert isinstance(result, ModelToolCall) and result.request.name == "list_customer_orders"

@@ -20,6 +20,7 @@ from ecommerce_agent.presentation.dialogue_answers import (
     compose_dialogue_answer,
     dialogue_question,
     observed_product_facts,
+    policy_rows,
 )
 from ecommerce_agent.presentation.order_queries import (
     OWN_ORDER_READS,
@@ -414,8 +415,17 @@ def verify_task_answer(
             facts = order_facts
             if order_query_failed:
                 issues.append("Order or logistics read failed; unavailable fields remain unknown")
-        if facts:
-            outcome = "verified"
+        elif intent == "policy_query":
+            policies = policy_rows(successful)
+            facts = [
+                fact for fact in facts
+                if fact.tool_name == "search_policy"
+                and fact.path.rsplit(".", 1)[-1] in {"title", "source", "version", "text"}
+                and (fact.tool_call_id, fact.path.rpartition(".")[0]) in policies
+            ]
+        if facts or intent == "policy_query":
+            if facts:
+                outcome = "verified"
             if mode == "merchant_ops":
                 draft = envelope.content
             if intent is not None:
@@ -443,6 +453,7 @@ def verify_task_answer(
             "quote",
             "order_lookup",
             "tracking",
+            "policy_query",
         }:
             outcome = "needs_input"
             # This is explicitly a question; no business execution claim is emitted.
@@ -472,7 +483,10 @@ def verify_task_answer(
             envelope is not None
             and envelope.outcome == "needs_input"
             and intent
-            not in {"browse_catalog", "recommend", "product_detail", "order_lookup", "tracking"}
+            not in {
+                "browse_catalog", "recommend", "product_detail", "order_lookup", "tracking",
+                "policy_query",
+            }
         ):
             outcome = "needs_input"
             answer, clarification_fields = customer_question(
